@@ -53,21 +53,19 @@
         git submodule update --init --recursive
         source ./hacking/env-setup -q
 
-6.  Ansible uses the following Python modules which need to be installed::
+6.  Ansible uses the following Python modules which need to be installed:
 
-        On RHEL 6.6 and RHEL 7.1:
-
+    On RHEL 6.6 and RHEL 7.1:
+  
         sudo pip install paramiko PyYAML jinja2 httplib2 passlib nose mock mercurial six patch django call coverage==3.7.1 coveralls funcsigs pycrypto
 
-
-        On SLES11:
+    On SLES11:
 
         sudo pip install paramiko PyYAML jinja2 httplib2 passlib nose mock mercurial six patch call coverage==3.7.1 coveralls funcsigs pycrypto
 
+    On SLES12:
 
-        On SLES12:
         sudo pip install paramiko PyYAML jinja2 httplib2 passlib nose mock mercurial six patch django call coverage==3.7.1 coveralls funcsigs pycrypto
-
       
 ## Installation
 
