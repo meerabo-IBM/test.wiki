@@ -61,7 +61,6 @@
 ## Testing (Optional)
 1. Install test pre-requisite
 
-        cd /<source_root>/ansible    
         cd /<source_root>/ansible
         pip install -r test-requirements.txt
         cd /<source_root>/ansible/hacking && source ./env-setup  
