@@ -17,11 +17,11 @@
       
     On SLES 11:
 
-         sudo zypper install -y  git tar bzip2 unzip python-devel sudo make autoconf net-tools wget python-devel python-setuptools python-lxml python-ldap python-devel libxslt-devel gcc libffi-devel openssl
+         sudo zypper install -y  git tar bzip2 unzip python-devel sudo make autoconf net-tools wget python-setuptools python-lxml python-ldap libxslt-devel gcc libffi-devel openssl
 
     On SLES 12:
 
-         sudo zypper install -y  git tar bzip2 unzip python-devel sudo make which autoconf net-tools wget python-devel python-setuptools python-lxml python-ldap python-devel libxslt-devel gcc openssl
+         sudo zypper install -y  git tar bzip2 unzip python-devel sudo make which autoconf net-tools wget python-setuptools python-lxml python-ldap libxslt-devel gcc openssl
 
              
 
