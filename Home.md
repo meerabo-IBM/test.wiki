@@ -74,7 +74,7 @@
         sudo make install
 
 ## Testing (Optional)
-1. Install test pre-requisite
+1. Install test pre-requisites
 
         cd /<source_root>/ansible
         sudo pip install -r test-requirements.txt
