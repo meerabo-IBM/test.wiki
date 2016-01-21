@@ -13,11 +13,16 @@
 
     On RHEL 6.6 and RHEL 7.1:
   
-        sudo yum install -y  git wget tar svn bzip2 unzip python-devel sudo make which autoconf net-tools ssh wget python-devel python-setuptools python-lxml python-ldap sqlite-devel openldap-devel python-devel libxslt-devel openssl-devel gcc libffi-devel which openssl
+        sudo yum install -y git wget tar svn bzip2 unzip gcc python-devel sudo make which autoconf net-tools ssh python-setuptools python-lxml python-ldap sqlite-devel openldap-devel libxslt-devel openssl-devel libffi-devel openssl
       
-    On SLES 11 and SLES 12:
+    On SLES 11:
 
-         sudo zypper install -y  git wget tar svn bzip2 unzip python-devel sudo make which autoconf net-tools ssh wget python-devel python-setuptools python-lxml python-ldap sqlite-devel openldap-devel python-devel libxslt-devel openssl-devel gcc libffi-devel which openssl
+         sudo zypper install -y  git tar bzip2 unzip python-devel sudo make autoconf net-tools wget python-devel python-setuptools python-lxml python-ldap python-devel libxslt-devel gcc libffi-devel openssl
+
+    On SLES 12:
+
+         sudo zypper install -y  git tar bzip2 unzip python-devel sudo make which autoconf net-tools wget python-devel python-setuptools python-lxml python-ldap python-devel libxslt-devel gcc openssl
+
              
 
 2. Building Ansible requires *easy_install*. easy_install is provided in the setuptools 18.0.1 Python package. This package can be installed like this:
@@ -49,8 +54,15 @@
         source ./hacking/env-setup -q
 
 6.  Ansible uses the following Python modules which need to be installed:
-  
+    On RHEL 6.6 and RHEL 7.1:
         sudo pip install paramiko PyYAML jinja2 httplib2 passlib nose mock mercurial six patch django call coverage==3.7.1 coveralls funcsigs pycrypto
+
+    On SLES 11:
+        sudo pip install paramiko PyYAML jinja2 httplib2 passlib nose mock mercurial six patch call coverage==3.7.1 coveralls funcsigs pycrypto
+
+    On SLES 12:
+        sudo pip install paramiko PyYAML jinja2 httplib2 passlib nose mock mercurial six patch django call coverage==3.7.1 coveralls funcsigs pycrypto
+
       
 ## Installation
 
@@ -62,8 +74,7 @@
 1. Install test pre-requisite
 
         cd /<source_root>/ansible
-        pip install -r test-requirements.txt
-        python setup.py install
+        sudo pip install -r test-requirements.txt
     
 2.  Now run the following command in ansible/ main directory :
 
