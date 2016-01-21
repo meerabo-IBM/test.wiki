@@ -59,9 +59,11 @@
 
         sudo pip install paramiko PyYAML jinja2 httplib2 passlib nose mock mercurial six patch django call coverage==3.7.1 coveralls funcsigs pycrypto
 
+
         On SLES11:
 
         sudo pip install paramiko PyYAML jinja2 httplib2 passlib nose mock mercurial six patch call coverage==3.7.1 coveralls funcsigs pycrypto
+
 
         On SLES12:
         sudo pip install paramiko PyYAML jinja2 httplib2 passlib nose mock mercurial six patch django call coverage==3.7.1 coveralls funcsigs pycrypto
