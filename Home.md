@@ -32,11 +32,11 @@
        
 3.  In order to install certain Python modules for Ansible later on, *pip* is required:
 
-    On RHEL 6.6, RHEL 7.1, and SLES 12:
+    On RHEL 6.6 and RHEL 7.1:
   
         sudo easy_install pip
       
-    On SLES 11:
+    On SLES 11 and SLES12:
 
         sudo easy_install pip==1.2.1
 
