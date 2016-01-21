@@ -37,8 +37,9 @@
 
 4.  Clone the latest stable Ansible 2.0 GitHub source tree.
 
+        cd /<source_root>/
         git clone https://github.com/ansible/ansible.git
-        cd ansible
+        cd /<source_root>/ansible
         git checkout stable-2.0
 
 5.  Setup the environment and get Ansible modules:
