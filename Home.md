@@ -1,18 +1,24 @@
 <!---PACKAGE:Ansible--->
-<!---DISTRO:RHEL 6:2.0--->
-<!---DISTRO:RHEL 7:2.0--->
+<!---DISTRO:RHEL 6.6:2.0--->
+<!---DISTRO:RHEL 7.1:2.0--->
 <!---DISTRO:SLES 11:2.0--->
 <!---DISTRO:SLES 12:2.0--->
-[Ansible](http://www.ansible.com/) 2.0 has been ported to Linux on IBM z Systems. The following build instructions have been tested on RHEL 6, RHEL 7.1, SLES 11.3, and SLES 12.0.
+[Ansible](http://www.ansible.com/) 2.0 has been ported to Linux on IBM z Systems. The following build instructions have been tested on RHEL 6.6, RHEL 7.1, SLES 11, and SLES 12.
 
-## Building Ansible on RHEL 6, RHEL 7.1, SLES 11.3, and SLES 12.0
+## Building Ansible on RHEL 6.6, RHEL 7.1, SLES 11, and SLES 12
 
 *Note: When following the steps below please use a standard permission user unless otherwise specified.*
 
 1. Install dependencies:
 
-    yum install -y  git wget tar svn bzip2 unzip python-devel sudo make which autoconf net-tools ssh wget python-devel python-setuptools python-lxml python-ldap sqlite-devel openldap-devel python-devel libxslt-devel openssl-devel gcc libffi-devel which openssl
-              
+    On RHEL 6.6 and RHEL 7.1:
+  
+        sudo yum install -y  git wget tar svn bzip2 unzip python-devel sudo make which autoconf net-tools ssh wget python-devel python-setuptools python-lxml python-ldap sqlite-devel openldap-devel python-devel libxslt-devel openssl-devel gcc libffi-devel which openssl
+      
+    On SLES 11 and SLES 12:
+
+         sudo zypper install -y  git wget tar svn bzip2 unzip python-devel sudo make which autoconf net-tools ssh wget python-devel python-setuptools python-lxml python-ldap sqlite-devel openldap-devel python-devel libxslt-devel openssl-devel gcc libffi-devel which openssl
+             
 
 2. Building Ansible requires *easy_install*. easy_install is provided in the setuptools 18.0.1 Python package. This package can be installed like this:
 
@@ -21,11 +27,11 @@
        
 3.  In order to install certain Python modules for Ansible later on, *pip* is required:
 
-    On RHEL 6, RHEL 7.1, and SLES 12.0:
+    On RHEL 6.6, RHEL 7.1, and SLES 12:
   
         sudo easy_install pip
       
-    On SLES 11.3:
+    On SLES 11:
 
         sudo easy_install pip==1.2.1
 
@@ -64,11 +70,4 @@
     
 2.  Now run the following command in ansible/ main directory :
 
-        make tests
-       
-3.  Integration Tests (Full exhaustive test suite):
-
-        cd test/
-        cd integration/
-        sudo -E make non_destructive
-       
+        make tests      
