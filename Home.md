@@ -63,10 +63,7 @@
 
         cd /<source_root>/ansible
         pip install -r test-requirements.txt
-        cd /<source_root>/ansible/hacking && source ./env-setup  
-        cd /<source_root>/ansible/ && git submodule update --init --recursive
-        cd /<source_root>/ansible/hacking && source ./env-setup -q
-        cd /<source_root>/ansible/ && python setup.py install
+        python setup.py install
     
 2.  Now run the following command in ansible/ main directory :
 
