@@ -106,17 +106,17 @@ _At present few test cases are failing, failed test cases are reproduced on x86 
 
 *  Patch the code to make it work correctly for Linux on Z. 
 ```
-     wget https://issues.apache.org/jira/secure/attachment/12783543/11054-3.0.patch
-     patch -p1 < 11054-3.0.patch 	
+        wget https://issues.apache.org/jira/secure/attachment/12783543/11054-3.0.patch
+        patch -p1 < 11054-3.0.patch 	
 ```  
 *  Uncomment and set the value of heap in /<source_root>/apache-cassandra-2.2.3-src/conf/cassandra-env.sh file.
 ```
-MAX_HEAP_SIZE="4G"
-HEAP_NEWSIZE="1G"
+        MAX_HEAP_SIZE="4G"
+        HEAP_NEWSIZE="1G"
 ```
 *  Set keycache size to 12 MB in /<source_root>/apache-cassandra-2.2.3-src/conf/cassandra.yaml file.
 ```
-key_cache_size_in_mb: 12
+        key_cache_size_in_mb: 12
 ``` 
 *  Try to run failed test case individually using below command.
 ```
