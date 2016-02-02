@@ -40,6 +40,7 @@ export PATH=$PATH:`pwd`
 ```
 ### Step 4: Install the latest version of Snappy-Java:
  ```
+
 cd /<source_root>/
 git clone https://github.com/xerial/snappy-java.git
 cd snappy-java
@@ -57,8 +58,7 @@ cd apache-cassandra-2.2.3-src
 ```        
 * Replace the original Snappy-Java jar file in the lib folder with installed Snappy-Java:
 ```
-mv /<source_root>/apache-cassandra-2.2.3-src/lib/snappy-java-1.1.1.7.jar /<source_root>/apache-cassandra-2.2.3-src/lib/snappy-java-1.1.1.7.jar_bkp
-
+rm /<source_root>/apache-cassandra-2.2.3-src/lib/snappy-java-1.1.1.7.jar
 cp /<source_root>/snappy-java/target/snappy-java-1.1.3-SNAPSHOT.jar /<source_root>/apache-cassandra-2.2.3-src/lib/snappy-java-1.1.3.jar
 ```    
 * Build Apache Cassandra:
@@ -77,10 +77,12 @@ git clone https://github.com/java-native-access/jna.git
 cd jna
 ant
 cp /<source_root>/jna/build/jna.jar  /<source_root>/apache-cassandra-2.2.3-src/lib/jna.jar
-mv /<source_root>/apache-cassandra-2.2.3-src/lib/jna-4.0.0.jar /<source_root>/apache-cassandra-2.2.3-src/lib/jna-4.0.0.jar_bkp
+rm /<source_root>/apache-cassandra-2.2.3-src/lib/jna-4.0.0.jar
+
 ```
 _*Note:*_ 
 Use below commands to install IBM Java 1.7 and set it to Java Runtime Environment (Optional).
+
 * RHEL 7:
 ```
 sudo yum install java-1.7.1-ibm-devel.s390x
@@ -93,6 +95,7 @@ sudo zypper install java-1_7_1-ibm-devel java-1_7_1-ibm-jdbc java-1_7_1-ibm
 export JAVA_HOME=/usr/lib64/jvm/java-1.7.1-ibm
 sudo update-alternatives --config java   (Enter number to select IBM Java 1.7)
 ```
+
 Run the Cassandra test suite         
 ```
 cd /<source_root>/apache-cassandra-2.2.3-src/
@@ -106,9 +109,15 @@ _At present few test cases are failing, failed test cases are reproduced on x86 
      wget https://issues.apache.org/jira/secure/attachment/12783543/11054-3.0.patch
      patch -p1 < 11054-3.0.patch 	
 ```  
-*  Uncomment and set the value of heap (for keycache size) in /<source_root>/apache-cassandra-2.2.3-src/conf/cassandra-env.sh to 4GB and key_cache_size_in_mb to 12 in /<source_root>/apache-cassandra-2.2.3-src/conf/cassandra.yaml file.
+*  Uncomment and set the value of heap in /<source_root>/apache-cassandra-2.2.3-src/conf/cassandra-env.sh file.
 ```
-```  
+MAX_HEAP_SIZE="4G"
+HEAP_NEWSIZE="1G"
+```
+*  Set keycache size to 12 MB in /<source_root>/apache-cassandra-2.2.3-src/conf/cassandra.yaml file.
+```
+key_cache_size_in_mb: 12
+``` 
 *  Try to run failed test case individually using below command.
 ```
         e.g.
