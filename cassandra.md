@@ -2,8 +2,10 @@
 
 Apache Cassandra is a scalable and fault-tolerant distributed NoSQL database with support for column indexes and denormalized collections. The stable release of Cassandra 2.2.3 has been built and tested on Linux on z Systems.
 
-_**General Notes:**_ 	 
-_When following the steps below please use a standard permission user unless otherwise specified._
+_**General Notes:**_  
+i) _When following the steps below please use a standard permission user unless otherwise specified._
+
+ii) _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
 
 ### Building Apache Cassandra 2.2.3 with OpenJDK
 
@@ -109,12 +111,12 @@ _At present few test cases are failing, failed test cases are reproduced on x86 
         wget https://issues.apache.org/jira/secure/attachment/12783543/11054-3.0.patch
         patch -p1 < 11054-3.0.patch 	
 ```  
-*  Uncomment and set the value of heap in /<source_root>/apache-cassandra-2.2.3-src/conf/cassandra-env.sh file.
+*  Uncomment and set the value of heap in `/<source_root>/apache-cassandra-2.2.3-src/conf/cassandra-env.sh` file.
 ```
         MAX_HEAP_SIZE="4G"
         HEAP_NEWSIZE="1G"
 ```
-*  Set keycache size to 12 MB in /<source_root>/apache-cassandra-2.2.3-src/conf/cassandra.yaml file.
+*  Set keycache size to 12 MB in `/<source_root>/apache-cassandra-2.2.3-src/conf/cassandra.yaml` file.
 ```
         key_cache_size_in_mb: 12
 ``` 
