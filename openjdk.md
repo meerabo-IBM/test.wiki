@@ -25,6 +25,6 @@ zypper install -y git-core mercurial zip bzip2 unzip tar ccache make gcc gcc-c++
 ```
 ### Step 3: Building OpenJDK
 ```
-cd ~/openjdkathome
+cd /<source_root>/openjdkathome
 XUSE_NEW_BUILD_SYSTEM=true XBUILD=true ./obuildfactory/openjdk8/linux/standalone-job.sh  
 ```
