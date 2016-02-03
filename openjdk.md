@@ -1,6 +1,6 @@
-# Building openJDK 1.8
+# Building OpenJDK 8
 
-openJDK version 1.8 has been successfully built and tested for Linux on z Systems. The following instructions can be used for SLES 12.
+OpenJDK version 1.8 has been successfully built and tested for Linux on z Systems. The following instructions can be used for SLES 12.
 
 _**General Notes:**_  
 i) _When following the steps below please use a standard permission user unless otherwise specified._
@@ -9,7 +9,7 @@ ii) _A directory `/<source_root>/` will be referred to in these instructions, th
 
 ### Step 1: Install the build dependencies:
 ```
-zypper install -y git-core mercurial zip bzip2 unzip tar ccache make gcc gcc-c++ ca-certificates-cacert ca-certificates-mozilla libstdc++-devel alsa-devel cups-devel xorg-x11-devel libjpeg62-devel giflib-devel curl rpm-build gpg java-1_7_0-openjdk-devel libffi48-devel
+sudo zypper install -y git-core mercurial zip bzip2 unzip tar ccache make gcc gcc-c++ ca-certificates-cacert ca-certificates-mozilla libstdc++-devel alsa-devel cups-devel xorg-x11-devel libjpeg62-devel giflib-devel curl rpm-build gpg java-1_7_0-openjdk-devel libffi48-devel
 ```
 ### Step 2: Prepare Environment:
  ```
@@ -32,7 +32,7 @@ zypper install -y git-core mercurial zip bzip2 unzip tar ccache make gcc gcc-c++
 ### Step 3: Building OpenJDK
 ```
 cd /<source_root>/openjdkathome
-XUSE_NEW_BUILD_SYSTEM=true XBUILD=true ./obuildfactory/openjdk8/linux/standalone-job.sh  
+sudo XUSE_NEW_BUILD_SYSTEM=true XBUILD=true ./obuildfactory/openjdk8/linux/standalone-job.sh  
 ```
 #### References:
 https://github.com/hgomez/obuildfactory/wiki/How-to-build-and-package-OpenJDK-8-on-Linux
