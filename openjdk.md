@@ -1,7 +1,13 @@
-### Steps to build OpenJDK 1.8.0 on SLES12
+# Building openJDK 1.8
 
-### Step 1: Install the dependencies:
+openJDK version 1.8 has been successfully built and tested for Linux on z Systems. The following instructions can be used for SLES 12.
 
+_**General Notes:**_  
+i) _When following the steps below please use a standard permission user unless otherwise specified._
+
+ii) _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
+
+### Step 1: Install the build dependencies:
 ```
 zypper install -y git-core mercurial zip bzip2 unzip tar ccache make gcc gcc-c++ ca-certificates-cacert ca-certificates-mozilla libstdc++-devel alsa-devel cups-devel xorg-x11-devel libjpeg62-devel giflib-devel curl rpm-build gpg java-1_7_0-openjdk-devel libffi48-devel
 ```
