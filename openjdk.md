@@ -17,24 +17,24 @@ sudo zypper install -y git-core mercurial zip bzip2 unzip tar ccache make gcc gc
     cd /<source_root>/openjdkathome
     git clone https://github.com/hgomez/obuildfactory.git
 ```
-* Add the cpu architecture with debug option for z, so it will build on z. Edit the file `/<source_root>/openjdkathome/obuildfactory/openjdk8/linux/build.sh`, and add elif block after 218 line with the following in function build_new():
+* Add cpu architecture for z Systems. Edit the file `/<source_root>/openjdkathome/obuildfactory/openjdk8/linux/build.sh`, and add elif block after line no 218 in build_new() function:
 ```
         elif [ "$CPU_BUILD_ARCH" = "s390x" ]; then
             BUILD_PROFILE=linux-s390x-normal-server-release
             EXTRA_FLAGS=$XEXTRA_FLAGS "--with-jvm-variants=zero --with-jvm-interpreter=cpp"
 ```
-* Add elif block after 240 line with the following in function build_new():
+* Add elif block after line no 240 in build_new() function:
 ```
         elif [ "$CPU_BUILD_ARCH" = "s390x" ]; then
             BUILD_PROFILE=linux-s390x-normal-server-release
             EXTRA_FLAGS="--with-jvm-variants=zero --with-jvm-interpreter=cpp"
 ```
-### Step 3: Building OpenJDK
+### Step 3: Build OpenJDK:
 ```
 cd /<source_root>/openjdkathome
 sudo XUSE_NEW_BUILD_SYSTEM=true XBUILD=true ./obuildfactory/openjdk8/linux/standalone-job.sh  
 ```
-### Step 4: Export required java environment variables
+### Step 4: Export environment variables for java:
 ```
  export JAVA_HOME=/<source_root>/openjdkathome/sources/openjdk8/build/linux-s390x-normal-server-release/jdk
  export PATH=/<source_root>/openjdkathome/sources/openjdk8/build/linux-s390x-normal-server-release/jdk/bin/:$PATH
