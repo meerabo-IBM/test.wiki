@@ -11,13 +11,13 @@ zypper install -y git-core mercurial zip bzip2 unzip tar ccache make gcc gcc-c++
     cd /<source_root>/openjdkathome
     git clone https://github.com/hgomez/obuildfactory.git
 ```
+* Add the cpu architecture with debug option for z, so it will build on z. Edit the file `/<source_root>/openjdkathome/obuildfactory/openjdk8/linux/build.sh`, and add elif block after 218 line with the following in function build_new():
 ```
-Add the cpu architecture with debug option for z, so it will build on z. Edit the file /<source_root>/openjdkathome/obuildfactory/openjdk8/linux/build.sh, and add elif block after 218 line with the following in function build_new():
         elif [ "$CPU_BUILD_ARCH" = "s390x" ]; then
             BUILD_PROFILE=linux-s390x-normal-server-release
             EXTRA_FLAGS=$XEXTRA_FLAGS "--with-jvm-variants=zero --with-jvm-interpreter=cpp"
 ```
-Add elif block after 240 line with the following in function build_new():
+* Add elif block after 240 line with the following in function build_new():
 ```
         elif [ "$CPU_BUILD_ARCH" = "s390x" ]; then
             BUILD_PROFILE=linux-s390x-normal-server-release
