@@ -34,3 +34,5 @@ zypper install -y git-core mercurial zip bzip2 unzip tar ccache make gcc gcc-c++
 cd /<source_root>/openjdkathome
 XUSE_NEW_BUILD_SYSTEM=true XBUILD=true ./obuildfactory/openjdk8/linux/standalone-job.sh  
 ```
+#### References:
+https://github.com/hgomez/obuildfactory/wiki/How-to-build-and-package-OpenJDK-8-on-Linux
