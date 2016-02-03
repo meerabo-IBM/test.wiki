@@ -34,5 +34,10 @@ sudo zypper install -y git-core mercurial zip bzip2 unzip tar ccache make gcc gc
 cd /<source_root>/openjdkathome
 sudo XUSE_NEW_BUILD_SYSTEM=true XBUILD=true ./obuildfactory/openjdk8/linux/standalone-job.sh  
 ```
+### Step 4: Export required java environment variables
+```
+ export JAVA_HOME=/<source_root>/openjdkathome/sources/openjdk8/build/linux-s390x-normal-server-release/jdk
+ export PATH=/<source_root>/openjdkathome/sources/openjdk8/build/linux-s390x-normal-server-release/jdk/bin/:$PATH
+```
 #### References:
 https://github.com/hgomez/obuildfactory/wiki/How-to-build-and-package-OpenJDK-8-on-Linux
