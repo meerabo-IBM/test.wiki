@@ -118,7 +118,7 @@ _Run below steps to avoid test case failure in similar situation described below
 ```
 *  To avoid timeout error for IndexSummaryManagerTest replace timeout value as shown below.
 ```
-        e.g. In IndexSummaryManagerTest.java test for function testRedistributeSummaries replace
+        e.g. Replace timeout value in IndexSummaryManagerTest.java test for testRedistributeSummaries function.
         
         Old Value:
         @Test(timeout = 10000) 
@@ -130,7 +130,7 @@ _Run below steps to avoid test case failure in similar situation described below
         e.g.
         ant test -Dtest.name=LeveledCompactionStrategyTest
 ```
-*  Apply below patch to in case of TimeTypeTest and CompressorTest failed for Linux on Z.
+*  Apply below patch in case of TimeTypeTest and CompressorTest failed.
 ```
         wget https://issues.apache.org/jira/secure/attachment/12783543/11054-3.0.patch
         patch -p1 < 11054-3.0.patch	
