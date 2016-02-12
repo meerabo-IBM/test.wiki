@@ -129,7 +129,7 @@ _Run below steps to avoid test case failure in similar situation described below
         e.g.
         ant test -Dtest.name=LeveledCompactionStrategyTest
 ```
-*  Patch the code to make it work correctly for Linux on Z. 
+*  Apply below patch to in case of TimeTypeTest and CompressorTest failed for Linux on Z.
 ```
         wget https://issues.apache.org/jira/secure/attachment/12783543/11054-3.0.patch
         patch -p1 < 11054-3.0.patch	
