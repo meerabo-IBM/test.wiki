@@ -65,8 +65,9 @@ cp /<source_root>/snappy-java/target/snappy-java-1.1.3-SNAPSHOT.jar /<source_roo
 ```
 cd /<source_root>/apache-cassandra-2.2.3-src
 ant
-```
-    * The Apache Cassandra jar file is available under the bin folder.
+```  
+
+_*Note:* The Apache Cassandra jar file is available under the bin folder._
     
 ### Step 6: (Optional) Run the unit tests:
 
@@ -137,11 +138,11 @@ _Run below steps to avoid test case failure in similar situation described below
 *  In case of KeyCacheCqlTest and ScrubTest failed due to key_cache size and memory issue, follow below steps.
 
     Uncomment and set the value of heap in `/<source_root>/apache-cassandra-2.2.3-src/conf/cassandra-env.sh` file.
-```
+  ```
         MAX_HEAP_SIZE="4G"
         HEAP_NEWSIZE="1G"
-```
+```  
     Set keycache size to 12 MB in `/<source_root>/apache-cassandra-2.2.3-src/conf/cassandra.yaml` file.
-```
+  ```
         key_cache_size_in_mb: 12
 ```
