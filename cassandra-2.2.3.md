@@ -103,7 +103,7 @@ cd /<source_root>/apache-cassandra-2.2.3-src/
 ant test
 ```        
 _**Note:**_ 
-_Run below steps to avoid test case failure in similar situation described below_.
+_Run below steps to avoid test case failure in similar situation described below_. Also avoid LegacySSTableTest failure as it is not related to system Z.
 
 *  Replace time out value in build.xml file as shown below to avoid timeout error for multiple test cases.
 ```
