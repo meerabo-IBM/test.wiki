@@ -131,6 +131,11 @@ _Run below steps to avoid test case failure in similar situation described below
         e.g.
         ant test -Dtest.name=LeveledCompactionStrategyTest
 ```
+*  Apply below patch in case of TimeTypeTest and CompressorTest failed.
+```
+        wget https://issues.apache.org/jira/secure/attachment/12783543/11054-3.0.patch
+        patch -p1 < 11054-3.0.patch	
+```
 *  In case of NativeCellTest failed, add unaligned support for Linux on z Systems in `/<source_root>/cassandra/src/java/org/apache/cassandra/utils/memory/MemoryUtil.java` file as shown below on line number 54. 
 ```
         UNALIGNED = arch.equals("i386") || arch.equals("x86") || arch.equals("amd64") || arch.equals("x86_64") || arch.equals("s390x")  ;        
