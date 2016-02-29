@@ -52,24 +52,22 @@ make IBM_JDK_7=1 USE_GIT=1 GIT_SNAPPY_BRANCH=master GIT_REPO_URL=https://github.
 ### Step 5: Build and install Apache Cassandra 2.2.3:
 ```
 cd /<source_root>/
-wget https://archive.apache.org/dist/cassandra/2.2.3/apache-cassandra-2.2.3-src.tar.gz
-tar -xvf apache-cassandra-2.2.3-src.tar.gz
-cd apache-cassandra-2.2.3-src
+git clone https://github.com/apache/cassandra.git
+cd cassandra
+git checkout cassandra-2.2.3
 ```        
 * Replace the original Snappy-Java jar file in the lib folder with installed Snappy-Java:
 ```
-rm /<source_root>/apache-cassandra-2.2.3-src/lib/snappy-java-1.1.1.7.jar
-cp /<source_root>/snappy-java/target/snappy-java-1.1.3-SNAPSHOT.jar /<source_root>/apache-cassandra-2.2.3-src/lib/snappy-java-1.1.3.jar
+rm /<source_root>/cassandra/lib/snappy-java-1.1.1.7.jar
+cp /<source_root>/snappy-java/target/snappy-java-1.1.3-SNAPSHOT.jar /<source_root>/cassandra/lib/snappy-java-1.1.3.jar
 ```    
 * Build Apache Cassandra:
 ```
-cd /<source_root>/apache-cassandra-2.2.3-src
+cd /<source_root>/cassandra
 ant
 ```  
 
 _*Note:* The Apache Cassandra jar file is available under the bin folder._
-    
-### Step 6: (Optional) Run the unit tests:
 
 * Build jna:
 ```
@@ -77,10 +75,13 @@ cd /<source_root>/
 git clone https://github.com/java-native-access/jna.git
 cd jna
 ant
-cp /<source_root>/jna/build/jna.jar  /<source_root>/apache-cassandra-2.2.3-src/lib/jna.jar
-rm /<source_root>/apache-cassandra-2.2.3-src/lib/jna-4.0.0.jar
+cp /<source_root>/jna/build/jna.jar  /<source_root>/cassandra/lib/jna.jar
+rm /<source_root>/cassandra/lib/jna-4.0.0.jar
 
 ```
+    
+### Step 6: (Optional) Run the unit tests:
+
 _*Note:*_ 
 Use below commands to install IBM Java 1.7 and set it to Java Runtime Environment (Optional).
 
@@ -99,11 +100,11 @@ sudo update-alternatives --config java   (Enter number to select IBM Java 1.7)
 
 Run the Cassandra test suite         
 ```
-cd /<source_root>/apache-cassandra-2.2.3-src/
+cd /<source_root>/cassandra/
 ant test
 ```        
 _**Note:**_ 
-_Run below steps to avoid test case failure in similar situation described below. Ignore `LegacySSTableTest` failure as it is not related to system Z_.
+_Run below steps to avoid test case failure in similar situation described below. Ignore `LegacySSTableTest` failure as it is not related to system Z, also ScrubTest failure is fixed in Apache Cassandra 2.2.6,3.0 versions_.
 
 *  Replace time out value in build.xml file as shown below to avoid timeout error for multiple test cases.
 ```
@@ -135,14 +136,11 @@ _Run below steps to avoid test case failure in similar situation described below
         wget https://issues.apache.org/jira/secure/attachment/12783543/11054-3.0.patch
         patch -p1 < 11054-3.0.patch	
 ```  
-*  In case of KeyCacheCqlTest and ScrubTest failed due to key_cache size and memory issue, follow below steps.  
-
-    * Uncomment and set the value of heap in `/<source_root>/apache-cassandra-2.2.3-src/conf/cassandra-env.sh` file.
-  ```
-        MAX_HEAP_SIZE="4G"
-        HEAP_NEWSIZE="1G"
+*  In case of NativeCellTest failed, add unaligned support for Linux on z Systems in `/<source_root>/cassandra/src/java/org/apache/cassandra/utils/memory/MemoryUtil.java` file as shown below on line number 54. 
+```
+        UNALIGNED = arch.equals("i386") || arch.equals("x86") || arch.equals("amd64") || arch.equals("x86_64") || arch.equals("s390x")  ;        
 ```  
-    * Set keycache size to 12 MB in `/<source_root>/apache-cassandra-2.2.3-src/conf/cassandra.yaml` file.
-  ```
+*  In case of KeyCacheCqlTest failed due to key_cache size and memory issue, follow below steps add below content in `/<source_root>/cassandra/test/conf/cassandra.yaml` file.
+```
         key_cache_size_in_mb: 12
 ```
