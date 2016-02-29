@@ -68,8 +68,6 @@ ant
 ```  
 
 _*Note:* The Apache Cassandra jar file is available under the bin folder._
-    
-### Step 6: (Optional) Run the unit tests:
 
 * Build jna:
 ```
@@ -81,6 +79,9 @@ cp /<source_root>/jna/build/jna.jar /<source_root>/cassandra/lib/jna.jar
 rm /<source_root>/cassandra/lib/jna-4.0.0.jar
 
 ```
+    
+### Step 6: (Optional) Run the unit tests:
+
 _*Note:*_ 
 Use below commands to install IBM Java 1.7 and set it to Java Runtime Environment (Optional).
 
@@ -130,15 +131,9 @@ _Run below steps to avoid test case failure in similar situation described below
         e.g.
         ant test -Dtest.name=LeveledCompactionStrategyTest
 ```
-*  Apply below patch in case of TimeTypeTest and CompressorTest failed.
+*  In case of NativeCellTest failed, add unaligned support for Linux on z Systems in `/<source_root>/cassandra/src/java/org/apache/cassandra/utils/memory/MemoryUtil.java` file as shown below on line number 54. 
 ```
-        wget https://issues.apache.org/jira/secure/attachment/12783543/11054-3.0.patch
-        patch -p1 < 11054-3.0.patch	
-```  
-*  Apply below patch in case of NativeCellTest failed.
-```
-        wget https://issues.apache.org/jira/secure/attachment/12783543/11054-3.0.patch
-        patch -p1 < ??????.patch	
+        UNALIGNED = arch.equals("i386") || arch.equals("x86") || arch.equals("amd64") || arch.equals("x86_64") || arch.equals("s390x")  ;        
 ```  
 *  In case of KeyCacheCqlTest failed due to key_cache size and memory issue, follow below steps add below content in `/<source_root>/cassandra/test/conf/cassandra.yaml` file.
 ```
