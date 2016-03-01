@@ -136,10 +136,11 @@ _Run below steps to avoid test case failure in similar situation described below
         wget https://issues.apache.org/jira/secure/attachment/12783543/11054-3.0.patch
         patch -p1 < 11054-3.0.patch	
 ```
-*  In case of NativeCellTest failed, add unaligned support for Linux on z Systems in `/<source_root>/cassandra/src/java/org/apache/cassandra/utils/memory/MemoryUtil.java` file as shown below on line number 54. 
+*  Apply below patch in case of NativeCellTest failed.
 ```
-        UNALIGNED = arch.equals("i386") || arch.equals("x86") || arch.equals("amd64") || arch.equals("x86_64") || arch.equals("s390x")  ;        
-```  
+         wget https://issues.apache.org/jira/secure/attachment/12789190/11214-cassandra-3.0.txt        
+         patch -p1 < 11214-cassandra-3.0.txt	
+```
 *  In case of KeyCacheCqlTest failed due to key_cache size and memory issue, follow below steps add below content in `/<source_root>/cassandra/test/conf/cassandra.yaml` file.
 ```
         key_cache_size_in_mb: 12
