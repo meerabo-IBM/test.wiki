@@ -44,7 +44,7 @@ cd snappy-java
 git checkout develop
 export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk (Only for RHEL7)
 export JAVA_HOME=/usr/lib64/jvm/java-1.7.0 (Only for SLES12)
-sudo make IBM_JDK_7=1 USE_GIT=1 GIT_SNAPPY_BRANCH=master GIT_REPO_URL=https://github.com/google/snappy.git
+make IBM_JDK_7=1 USE_GIT=1 GIT_SNAPPY_BRANCH=master GIT_REPO_URL=https://github.com/google/snappy.git
 ```        
 ### Step 5: Build and install Apache Cassandra 2.1.11:
 ```
