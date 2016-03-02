@@ -80,10 +80,10 @@ rm /<source_root>/cassandra/lib/jna-4.0.0.jar
 
 ```
     
-### Step 6: (Optional) Run the unit tests:
+### Step 6: (Optional) Set IBM java at run time:
 
 _*Note:*_ 
-Use below commands to install IBM Java 1.7 and set it to Java Runtime Environment (Optional).
+Use below commands to install IBM Java 1.7 and set it to Java Runtime Environment.
 
 * RHEL 7:
 ```
@@ -97,6 +97,8 @@ sudo zypper install java-1_7_1-ibm-devel java-1_7_1-ibm-jdbc java-1_7_1-ibm
 export JAVA_HOME=/usr/lib64/jvm/java-1.7.1-ibm
 sudo update-alternatives --config java   (Enter number to select IBM Java 1.7)
 ```
+
+### Step 7: (Optional) Run the unit tests:
 
 Run the Cassandra test suite         
 ```
