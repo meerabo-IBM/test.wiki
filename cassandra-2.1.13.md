@@ -46,7 +46,7 @@ export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk (Only for RHEL7)
 export JAVA_HOME=/usr/lib64/jvm/java-1.7.0 (Only for SLES12)
 make IBM_JDK_7=1 USE_GIT=1 GIT_SNAPPY_BRANCH=master GIT_REPO_URL=https://github.com/google/snappy.git
 ```        
-### Step 5: Build and install Apache Cassandra 2.1.11:
+### Step 5: Build and install Apache Cassandra 2.1.13:
 ```
 cd /<source_root>/
 git clone https://github.com/apache/cassandra.git
@@ -64,7 +64,8 @@ ant
 ```
     * The Apache Cassandra jar file is available under the bin folder.
     
-### Step 6: (Optional) Run the unit tests:
+### Step 6: (Optional) Set IBM java at run time:
+
 _*Note:*_ 
 Use below commands to install IBM Java 1.7 and set it to Java Runtime Environment (Optional).
 
@@ -81,6 +82,8 @@ export JAVA_HOME=/usr/lib64/jvm/java-1.7.1-ibm
 update-alternatives --config java   (Enter number to select IBM Java 1.7)
 ```
 
+### Step 7: (Optional) Run the unit tests:
+
 Run the Cassandra test suite         
 ```
 ant test
@@ -96,7 +99,7 @@ _At present few test cases are failing, failed test cases are reproduced on x86 
 *  Replace time out value in build.xml file as shown below
 ```
         Older Value:
-        <property name="test.timeout" value="60000" />
+        <property name="test.timeout" value="240000" />
         <property name="test.long.timeout" value="600000" />
         <property name="test.burn.timeout" value="600000" /> 
         New Value:
