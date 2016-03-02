@@ -80,7 +80,7 @@ rm /<source_root>/cassandra/lib/jna-4.0.0.jar
 
 ```
     
-### Step 6: (Optional) Run the unit tests:
+### Step 6: (Optional) Set IBM java at run time:
 
 _*Note:*_ 
 Use below commands to install IBM Java 1.7 and set it to Java Runtime Environment (Optional).
@@ -98,6 +98,8 @@ export JAVA_HOME=/usr/lib64/jvm/java-1.7.1-ibm
 sudo update-alternatives --config java   (Enter number to select IBM Java 1.7)
 ```
 
+### Step 7: (Optional) Run the unit tests:
+
 Run the Cassandra test suite         
 ```
 cd /<source_root>/cassandra/
@@ -109,7 +111,7 @@ _Run below steps to avoid test case failure in similar situation described below
 *  Replace time out value in build.xml file as shown below to avoid timeout error for multiple test cases.
 ```
         Older Value:
-        <property name="test.timeout" value="60000" />
+        <property name="test.timeout" value="240000" />
         <property name="test.long.timeout" value="600000" />
         <property name="test.burn.timeout" value="600000" /> 
         New Value:
