@@ -67,7 +67,7 @@ ant
 ### Step 6: (Optional) Set IBM java at run time:
 
 _*Note:*_ 
-Use below commands to install IBM Java 1.7 and set it to Java Runtime Environment (Optional).
+_Use below commands to install IBM Java 1.7 and set it to Java Runtime Environment. Test case results shown in step 7 are executed using openjdk , results may vary by using IBM java_.
 
 * RHEL 7:
 ```
@@ -82,7 +82,7 @@ export JAVA_HOME=/usr/lib64/jvm/java-1.7.1-ibm
 update-alternatives --config java   (Enter number to select IBM Java 1.7)
 ```
 
-### Step 7: (Optional) Run the unit tests:
+### Step 7: Run the unit tests:
 
 Run the Cassandra test suite         
 ```
@@ -116,3 +116,12 @@ _At present few test cases are failing, failed test cases are reproduced on x86 
         New Value:
         @Test(timeout = 30000)
 ``` 
+*  Apply below patch in case of NativeCellTest failed.
+```
+         wget https://issues.apache.org/jira/secure/attachment/12789190/11214-cassandra-3.0.txt        
+         patch -p1 < 11214-cassandra-3.0.txt	
+```
+*  In case of KeyCacheCqlTest failed due to key_cache size and memory issue, follow below steps add below content in `/<source_root>/cassandra/test/conf/cassandra.yaml` file.
+```
+        key_cache_size_in_mb: 12
+```
