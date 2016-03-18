@@ -71,25 +71,29 @@ _v) At the time of writing Recipe for Ubuntu version 2.0.2 has been tested for M
      ```    
 **UBUNTU**:
     1. Install apache server  
+ 
         ```
         sudo apt-get install apache2
         ```
     2. Add "ServerName localhost" to `/etc/apache2/apache2.conf` at EOF.
     3. To enable Apache 2.4 rewrite module execute the below command.  
+
          ```
         a2enmod rewrite
         ```
     4. Add following lines in Apache 2.4 server's default site configuration file `/etc/apache2/sites-available/000-default.conf`.  
-    ```
+ 
+        ```  
         <Directory "/var/www/html">
         AllowOverride  All
         </Directory>
-    ```
+        ```
     5. Restart Apache and check status.  
-    ```
+  
+        ```
         sudo service apache2 restart
         sudo service apache2 status
-    ```
+        ```
 4. **RHEL and SLES12 platforms only** libmcrypt
 
     First download and extract the correct version of libmcrypt:
