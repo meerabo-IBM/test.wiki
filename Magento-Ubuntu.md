@@ -55,12 +55,12 @@ deb-src http://ports.ubuntu.com/ubuntu-ports/ xenial-updates main restricted uni
    ```
         Finally ensure that the MySQL server instance is started and start instance if not running:
     ```shell
-    sudo service MySQL status
-    sudo service MySQL start
+    sudo service mysql status
+    sudo service mysql start
     ```	
         Continue with the MySQL Security installation with the following command:
     ```
-    mysql_secure_installation 
+    sudo mysql_secure_installation 
     ```
     _**Note:** You will be prompted with a series of questions. Just type N for the change root password and Y for yes on all of the rest, see the screen shot below:_
 
