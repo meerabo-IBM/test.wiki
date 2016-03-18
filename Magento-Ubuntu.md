@@ -62,8 +62,20 @@ deb-src http://ports.ubuntu.com/ubuntu-ports/ xenial-updates main restricted uni
     ```
     sudo mysql_secure_installation 
     ```
-    _**Note:** You will be prompted with a series of questions. Just type N for the change root password and Y for yes on all of the rest, see the screen shot below:_
+    _**Note:** You will be prompted with a series of questions. Just type N for the change root password and Y for yes on all of the rest, see the screen shot below:_ 
 
+    **Configure a MySQL database instance:**
+    1. Enter the following command to get to a MySQL command prompt:  
+
+     ```
+        mysql -u root -p
+    ```
+    2. Enter the MySQL root user’s password when prompted.  
+    3. Enter the following commands in the order shown to create a database instance named `magento` with user name `magento`:
+    ```
+        create database magento;
+        GRANT ALL ON magento.* TO magento@localhost IDENTIFIED BY 'magento';
+    ```
 3. Apache HTTP server 
 	
 	Please refer to the [Apache HTTP Server recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Apache-HTTP-Server) and install the Apache HTTP Server into the default location.
