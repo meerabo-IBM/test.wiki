@@ -37,8 +37,9 @@ _iv) For convenience `vi` has been used in the instructions below when editing f
 	Finally ensure that the MySQL server instance is started:
     ```shell
     sudo /usr/local/mysql/bin/mysqld_safe --user=mysql &
-    ```	
-    * UBUNTU:
+     ```	
+**UBUNTU**: 
+ 
         _**Note:** Hit enter to when it asks “Do you want to continue?” during the install. During the install, it will prompt you to enter a MySQL root password. Set any password that you would like. It should be a strong password._
     ```
     sudo apt-get install mysql-server php7.0-mysql 
@@ -49,7 +50,9 @@ _iv) For convenience `vi` has been used in the instructions below when editing f
     sudo service MySQL start
     ```	
         Continue with the MySQL Security installation with the following command:
+    ```
     mysql_secure_installation 
+    ```
     _**Note:** You will be prompted with a series of questions. Just type N for the change root password and Y for yes on all of the rest, see the screen shot below:_
 
 3. Apache HTTP server 
@@ -64,8 +67,8 @@ _iv) For convenience `vi` has been used in the instructions below when editing f
     Finally start the apache2 server:
     ```shell
     <apache2-build-location>/bin/apachectl -k start
-    ```
-    * UBUNTU:
+     ```    
+**UBUNTU**: 
     ```
     sudo apt-get install apache2 
     ```
@@ -91,6 +94,7 @@ _iv) For convenience `vi` has been used in the instructions below when editing f
     export LD_LIBRARY_PATH=/usr/local/lib:/usr/lib:$LD_LIBRARY_PATH
     ```
     _**Note:** The `LD_LIBRARY_PATH` needs to be set correctly, if you have issues later please ensure this is set_
+
 5. **RHEL and SLES12 platforms only** Download and build php 5.5.9 
     
     _**Note:**  In this section it is assumed that the Apache HTTP and MySQL servers have been installed into their default locations. If this is not the case then substitute your Apache HTTP server install location to `/usr/local/apache2` and your MySQL server install location to `/usr/local/mysql` in the steps below._
@@ -123,7 +127,7 @@ _iv) For convenience `vi` has been used in the instructions below when editing f
         make
         sudo make install
         ```
-6. Update the configuration
+6. **RHEL and SLES12 platforms only** Update the configuration
 
     Firstly provide a php configuration:
     ```shell
@@ -183,15 +187,28 @@ _iv) For convenience `vi` has been used in the instructions below when editing f
     ```shell
     sudo /usr/local/apache2/bin/apachectl -k restart
     ```
-7. Install Magento CE 
-    * UBUNTU:
+7. **UBUNTU**: Install php and its dependencies.    
+ 
     ```
     sudo apt-get install php libapache2-mod-php7.0 php7.0-mysql php7.0-curl php7.0-json php7.0-xsl php7.0-xml php7.0-mcrypt php7.0-mbstring php7.0-intl php7.0-zip php7.0-gd
     ```
-        Finally ensure that the MySQL server instance is started and start instance if not running:
-    ```shell
-    sudo service MySQL status
-    sudo service MySQL start
+    Create a test PHP file called info.php in /var/www/html/. In this how-to, we will be using the text editor vi with the following command:
+    ```
+    vi /var/www/html/info.php
+    ```
+    Insert the following code in the text editor then save and exit:
+    ```
+    <?php 
+    phpinfo(); 
+    ?> 
+    ```
+    Since we made changes, we need to restart Apache so that the changes take effect:
+    ```
+    service apache2 restart
+    ```
+    Test your page in your browser with the following hyperlink changed with your IP address:
+    ```
+    http://youripaddress/info.php
     ```
 8. Install Magento CE
 
@@ -244,8 +261,6 @@ Update the file `vendor/magento/zendframework1/library/Zend/Validate/StringLengt
     
     ```
     _**Note:** We changed `$length = iconv_strlen($value);` to `$length = strlen($value);`_
-
-
 
 9. **Optionally** Clean up
 
