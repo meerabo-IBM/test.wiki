@@ -83,13 +83,17 @@ deb-src http://ports.ubuntu.com/ubuntu-ports/ xenial-updates main restricted uni
         ```
         sudo apt-get install apache2
         ```
-    2. Add "ServerName localhost" to `/etc/apache2/apache2.conf` at EOF.
+    2. Add "ServerName localhost" to `/etc/apache2/apache2.conf` at EOF.  
+
+        ```
+        sudo vi /etc/apache2/apache2.conf
+        ```
     3. To enable Apache 2.4 rewrite module execute the below command.  
 
          ```
-        a2enmod rewrite
+        sudo a2enmod rewrite
         ```
-    4. Add following lines in Apache 2.4 server's default site configuration file `/etc/apache2/sites-available/000-default.conf`.  
+    4. Add following lines in Apache 2.4 server's default site configuration file `/etc/apache2/sites-available/000-default.conf`,use sudo to open the mentioned file.  
  
         ```  
         <Directory "/var/www/html">
@@ -219,7 +223,7 @@ deb-src http://ports.ubuntu.com/ubuntu-ports/ xenial-updates main restricted uni
     ```
     Create a test PHP file called info.php in /var/www/html/. In this how-to, we will be using the text editor vi with the following command:
     ```
-    vi /var/www/html/info.php
+    sudo vi /var/www/html/info.php
     ```
     Insert the following code in the text editor then save and exit:
     ```
@@ -229,7 +233,7 @@ deb-src http://ports.ubuntu.com/ubuntu-ports/ xenial-updates main restricted uni
     ```
     Since we made changes, we need to restart Apache so that the changes take effect:
     ```
-    service apache2 restart
+    sudo service apache2 restart
     ```
     Test your page in your browser with the following hyperlink changed with your IP address:
     ```
