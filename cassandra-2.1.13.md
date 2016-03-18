@@ -46,7 +46,7 @@ export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk (Only for RHEL7)
 export JAVA_HOME=/usr/lib64/jvm/java-1.7.0 (Only for SLES12)
 make IBM_JDK_7=1 USE_GIT=1 GIT_SNAPPY_BRANCH=master GIT_REPO_URL=https://github.com/google/snappy.git
 ```        
-### Step 5: Build and install Apache Cassandra 2.1.13:
+### Step 5: Build Apache Cassandra:
 ```
 cd /<source_root>/
 git clone https://github.com/apache/cassandra.git
@@ -57,12 +57,11 @@ git checkout cassandra-2.1.13
 ```
 rm /cassandra/lib/snappy-java-1.0.5.2.jar
 cp /snappy-java/target/snappy-java-1.1.3-SNAPSHOT.jar /cassandra/lib/snappy-java-1.1.3.jar
-```    
-* Build Apache Cassandra:
+``` 
 ```
 ant
-```
-    * The Apache Cassandra jar file is available under the bin folder.
+```  
+**The Apache Cassandra jar file is available under the bin folder.**
     
 ### Step 6: (Optional) Set IBM java at run time:
 
@@ -121,7 +120,7 @@ _At present few test cases are failing, failed test cases are reproduced on x86 
          wget https://issues.apache.org/jira/secure/attachment/12789190/11214-cassandra-3.0.txt        
          patch -p1 < 11214-cassandra-3.0.txt	
 ```
-*  In case of KeyCacheCqlTest failed due to key_cache size and memory issue, follow below steps add below content in `/<source_root>/cassandra/test/conf/cassandra.yaml` file.
+*  In case of KeyCacheCqlTest failed due to key_cache size and memory issue, add below content in `/<source_root>/cassandra/test/conf/cassandra.yaml` file.
 ```
         key_cache_size_in_mb: 12
 ```
