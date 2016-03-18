@@ -9,12 +9,12 @@ _iv) For convenience `vi` has been used in the instructions below when editing f
 _v) At the time of writing Recipe for Ubuntu version 2.0.2 has been tested for Magento._  
 _vi) Add following repos in `/etc/apt/sources.list` file and upgrade the system, if any of the mentioned package on Ubuntu is missing._  
 ```
-    deb http://ports.ubuntu.com/ubuntu-ports/ xenial main restricted universe multiverse  
-    deb-src http://ports.ubuntu.com/ubuntu-ports/ xenial main restricted universe multiverse  
-    deb http://ports.ubuntu.com/ubuntu-ports/ xenial-security main restricted universe multiverse  
-    deb http://ports.ubuntu.com/ubuntu-ports/ xenial-updates main restricted universe multiverse  
-    deb-src http://ports.ubuntu.com/ubuntu-ports/ xenial-security main restricted universe multiverse  
-    deb-src http://ports.ubuntu.com/ubuntu-ports/ xenial-updates main restricted universe multiverse
+deb http://ports.ubuntu.com/ubuntu-ports/ xenial main restricted universe multiverse  
+deb-src http://ports.ubuntu.com/ubuntu-ports/ xenial main restricted universe multiverse  
+deb http://ports.ubuntu.com/ubuntu-ports/ xenial-security main restricted universe multiverse  
+deb http://ports.ubuntu.com/ubuntu-ports/ xenial-updates main restricted universe multiverse  
+deb-src http://ports.ubuntu.com/ubuntu-ports/ xenial-security main restricted universe multiverse  
+deb-src http://ports.ubuntu.com/ubuntu-ports/ xenial-updates main restricted universe multiverse
 ```
 ## Building / Installing Magento CE
 1. Install build dependencies
@@ -49,7 +49,7 @@ _vi) Add following repos in `/etc/apt/sources.list` file and upgrade the system,
      ```	
 **UBUNTU**: 
  
-        _**Note:** Hit enter to when it asks “Do you want to continue?” during the install. During the install, it will prompt you to enter a MySQL root password. Set any password that you would like. It should be a strong password._
+    _**Note:** Hit enter to when it asks “Do you want to continue?” during the install. During the install, it will prompt you to enter a MySQL root password. Set any password that you would like. It should be a strong password._  
     ```
     sudo apt-get install mysql-server php7.0-mysql 
    ```
