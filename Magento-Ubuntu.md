@@ -1,11 +1,12 @@
 ## Building Magento
-The following build instructions have been tested with Magento 2.0.1 on RHEL 7.1 & 6.6 and SLES 12 & 11 on IBM Linux on z Systems.
+The following build instructions have been tested with Magento 2.0.x on RHEL 7.1 & 6.6, SLES 12 & 11 and Ubuntu on IBM Linux on z Systems.
 
 _**General Notes:**_  
 _i) The solution has been built utilising MySQL as the database layer without any storage or cache storage extensions._  
 _ii) When following the steps below please use a standard permission user unless otherwise specified._  
 _iii) A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._  
 _iv) For convenience `vi` has been used in the instructions below when editing files, replace with your desired editing program if required._
+_v) At the time of writing Recipe for Ubuntu version 2.0.2 has been tested for Magento._
 
 ## Building / Installing Magento CE
 1. Install build dependencies
