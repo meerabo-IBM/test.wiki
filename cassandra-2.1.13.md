@@ -57,16 +57,16 @@ git checkout cassandra-2.1.13
 ```
 rm /cassandra/lib/snappy-java-1.0.5.2.jar
 cp /snappy-java/target/snappy-java-1.1.3-SNAPSHOT.jar /cassandra/lib/snappy-java-1.1.3.jar
-``` 
+```
+* Run ant command to create Apache Cassandra jar file in bin folder: 
 ```
 ant
 ```  
-**The Apache Cassandra jar file is available under the bin folder.**
     
 ### Step 6: (Optional) Set IBM java at run time:
 
 _*Note:*_ 
-_Use below commands to install IBM Java 1.7 and set it to Java Runtime Environment. Test case results shown in step 7 are executed using openjdk , results may vary by using IBM java_.
+_Use below commands to install IBM Java 1.7 and set it to Java Runtime Environment. Test case results shown in step 7 are executed using openjdk , results may vary if using IBM java_.
 
 * RHEL 7:
 ```
