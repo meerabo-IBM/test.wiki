@@ -1,6 +1,6 @@
 # Building Kubernetes
 
-Kubernetes can be built for Linux on z Systems running RHEL 7.1 and SLES12 by following these instructions. Version 1.1.0 has been successfully built & tested this way. More information on the Kubernetes is available at http://kubernetes.io/ and the source code can be obtained from https://github.com/kubernetes/kubernetes.
+Kubernetes can be built for Linux on z Systems running RHEL 7.1, SLES12 and Ubuntu by following these instructions. Version 1.1.0 has been successfully built & tested this way. More information on the Kubernetes is available at http://kubernetes.io/ and the source code can be obtained from https://github.com/kubernetes/kubernetes.
 
 ### Prerequisites:
   * Go
@@ -24,6 +24,10 @@ ii) _A directory /\<source_root\>/ will be referred to in these instructions, th
     ```
         $ sudo zypper install -y git gcc-c++ which iptables make
     ```
+   For Ubuntu
+    ```
+        $ sudo apt-get install -y git make iptables gcc wget tar flex subversion binutils-dev bzip2 build-essential golang-go
+    ```
 
 2. Checkout the code from repository.
     ``` 
@@ -33,10 +37,18 @@ ii) _A directory /\<source_root\>/ will be referred to in these instructions, th
     ```
 
 3. Build and test(optional) Kubernetes.
+  * Follow below steps to install kubernetes on Z platform.
     ```
+    i) Remove !s390x from netlink_linux_notarm.go file `/<source_root>/kubernetes/Godeps/_workspace/src/github.com/docker/libcontainer/netlink/netlink_linux_notarm.go`.
+  
+    ii) Delete unwanted netlink_linux_arms390x file before kubernetes build `/<source_root>/kubernetes/Godeps/_workspace/src/github.com/docker/libcontainer/netlink/netlink_linux_arms390x.go` file.        
+    ```
+  * Install kubernetes
+
+      ```
         $ make
         $ make test
-    ```
+      ```
 
 ### Running Kubernetes on a single host machine
 
