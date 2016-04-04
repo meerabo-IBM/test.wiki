@@ -107,6 +107,7 @@ i) Create a directory with name "pause" and change a working directory to this n
    ```
 ii) Create a file name called Dockerfile. Copy and paste the following content into the file and save it. 
 
+   For RHEL7.1/SLES12
    ```console
       # Build pause image.
       FROM go_image
@@ -139,18 +140,46 @@ ii) Create a file name called Dockerfile. Copy and paste the following content i
       # Set the entry point for pause image.
       ENTRYPOINT ["/pause"]
    ```
-iii) Create a base image i.e. go_image mentioned in the above docker file.
+   For UBUNTU
+   ```console
+      # Build pause image.
+      FROM ubuntu
+
+      # Change the workdir to home
+      WORKDIR /home
+
+      # Clone the kubernetes from github
+      RUN git clone -b release-1.1 https://github.com/linux-on-ibm-z/kubernetes
+
+      # Set the work directory to pause 
+      WORKDIR /home/kubernetes/build/pause
+
+      # Build pause
+      RUN go build --ldflags '-extldflags "-static" -s' pause.go
+
+      # copy pause to root and bin directory
+      RUN cp pause /
+      RUN cp pause /bin/
+
+      # Set the entry point for pause image.
+      ENTRYPOINT ["/pause"]
+   ```
+
+iii) (Only for rhel7/sles12) Create a base image i.e. go_image mentioned in the above docker file.
 
 _*Note:*_  It is assumed that rhel7/sles12 docker image is present in the docker library. If not, follow this [link](http://containerz.blogspot.co.uk/2015/03/creating-base-images.html) to create rhel7/sles12 docker image.
+
+   For RHEL7.1
    ```
-        $ docker run -it --name=go_install rhel7:latest bash
-                                 OR
+        $ docker run -it --name=go_install rhel7:latest bash                           
+   ```
+   For SLES12
+   ```
         $ docker run -it --name=go_install sles12:latest bash
    ```
+iv) (Only for rhel7/sles12) After getting a bash shell of a running container, follow [Go recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go) file to install Go in the container.
 
-iv) After getting a bash shell of a running container, follow [Go recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go) file to install Go in the container.
-
-v) Save the above created container.
+v) (Only for rhel7/sles12) Save the above created container.
    ```
         $ docker commit go_install go_image
    ```
