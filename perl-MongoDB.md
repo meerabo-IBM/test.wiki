@@ -1,6 +1,6 @@
 ### Building Perl MongoDB Driver
 
-The Perl MongoDB Driver v1.2 can be built for Linux on z Systems for the distributions RHEL 6.6/7.1 and SLES 11/12 by following the below instructions.
+The Perl MongoDB Driver v1.2 can be built for Linux on z Systems for the distributions RHEL 6.6/7.1, SLES 11/12 and UBUNTU by following the below instructions.
 Version  v1.2 has been successfully built and tested using this method.
 More information on MongoDB_Perl_Driver can be found on http://docs.mongodb.org/ecosystem/drivers/perl/ and the source code can be obtained from the Perl code repository, CPAN, at http://search.cpan.org/dist/MongoDB/.
 
@@ -31,6 +31,12 @@ iv) _**Note:** A directory `/<source_root>/` will be referred to in these instru
    ```shell
    sudo zypper install -y make gcc tar zip perl perl-YAML
    ```
+
+   For UBUNTU
+   ```shell
+   sudo apt-get install make gcc tar zip perl-modules-5.22 libyaml-perl libtest-yaml-perl
+   ```
+
 
 ### **OPTIONAL** Dependency Build - Install latest CPAN.
 
