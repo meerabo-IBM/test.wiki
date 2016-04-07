@@ -7,15 +7,6 @@ _ii) When following the steps below please use a standard permission user unless
 _iii) A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._  
 _iv) For convenience `vi` has been used in the instructions below when editing files, replace with your desired editing program if required._  
 _v) At the time of writing Recipe for Ubuntu version 2.0.2 has been tested for Magento._  
-_vi) Add following repos in `/etc/apt/sources.list` file and upgrade the system, if any of the mentioned package on Ubuntu is missing._  
-```
-deb http://ports.ubuntu.com/ubuntu-ports/ xenial main restricted universe multiverse  
-deb-src http://ports.ubuntu.com/ubuntu-ports/ xenial main restricted universe multiverse  
-deb http://ports.ubuntu.com/ubuntu-ports/ xenial-security main restricted universe multiverse  
-deb http://ports.ubuntu.com/ubuntu-ports/ xenial-updates main restricted universe multiverse  
-deb-src http://ports.ubuntu.com/ubuntu-ports/ xenial-security main restricted universe multiverse  
-deb-src http://ports.ubuntu.com/ubuntu-ports/ xenial-updates main restricted universe multiverse
-```
 ## Building / Installing Magento CE
 1. Install build dependencies
 
@@ -34,6 +25,8 @@ deb-src http://ports.ubuntu.com/ubuntu-ports/ xenial-updates main restricted uni
     _**Note:** This recipe assumes that you will be building the MySQL and Apache HTTP servers and will therefore install all of the build dependencies for these._ 
 2. MySQL server 
 
+    RHEL 7.1/6.6 and SLES 12/11: 
+
 	Please refer to the [MySQL server recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-MySQL) and install the MySQL Server into the default location.
 	
 	_**Note:** Magento requires that the MySQL environment be configured and initialized, which can be achieved by following steps **1, 2 and 3** in the optional post install setup and testing section of the recipe._  
@@ -47,10 +40,20 @@ deb-src http://ports.ubuntu.com/ubuntu-ports/ xenial-updates main restricted uni
     ```shell
     sudo /usr/local/mysql/bin/mysqld_safe --user=mysql &
      ```	
-**UBUNTU**: 
+    UBUNTU 16.04: 
+
+    _**Note:** Add following repos in `/etc/apt/sources.list` file and upgrade the system, if any of the mentioned package on Ubuntu is missing._ 
  
-    _**Note:** Hit enter to when it asks “Do you want to continue?” during the install. During the install, it will prompt you to enter a MySQL root password. Set any password that you would like. It should be a strong password._  
     ```
+    deb http://ports.ubuntu.com/ubuntu-ports/ xenial main restricted universe multiverse  
+    deb-src http://ports.ubuntu.com/ubuntu-ports/ xenial main restricted universe multiverse  
+    deb http://ports.ubuntu.com/ubuntu-ports/ xenial-security main restricted universe multiverse  
+    deb http://ports.ubuntu.com/ubuntu-ports/ xenial-updates main restricted universe multiverse  
+    deb-src http://ports.ubuntu.com/ubuntu-ports/ xenial-security main restricted universe multiverse  
+    deb-src http://ports.ubuntu.com/ubuntu-ports/ xenial-updates main restricted universe multiverse
+    ```
+    Follow below steps to configure and install MySQL on UBUNTU 16.04 
+   ```
     sudo apt-get install mysql-server php7.0-mysql 
    ```
         Finally ensure that the MySQL server instance is started and start instance if not running:
@@ -77,7 +80,9 @@ deb-src http://ports.ubuntu.com/ubuntu-ports/ xenial-updates main restricted uni
         GRANT ALL ON magento.* TO magento@localhost IDENTIFIED BY 'magento';
     ```
 3. Apache HTTP server 
-	
+
+    RHEL 7.1/6.6 and SLES 12/11:
+ 	
 	Please refer to the [Apache HTTP Server recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Apache-HTTP-Server) and install the Apache HTTP Server into the default location.
 
 	Whilst Magento can utilise the Apache HTTP as installed from the recipe above, additional information on configuration can be found on the Apache website and community pages below if required.
@@ -88,8 +93,8 @@ deb-src http://ports.ubuntu.com/ubuntu-ports/ xenial-updates main restricted uni
     Finally start the apache2 server:
     ```shell
     <apache2-build-location>/bin/apachectl -k start
-     ```    
-**UBUNTU**:
+     ```
+    UBUNTU 16.04:     
     1. Install apache server  
  
         ```
@@ -118,7 +123,9 @@ deb-src http://ports.ubuntu.com/ubuntu-ports/ xenial-updates main restricted uni
         sudo service apache2 restart
         sudo service apache2 status
         ```
-4. **RHEL and SLES12 platforms only** libmcrypt
+4. Install libmcrypt
+
+    RHEL 7.1/6.6 and SLES 12/11: 
 
     First download and extract the correct version of libmcrypt:
     ```shell
@@ -136,7 +143,9 @@ deb-src http://ports.ubuntu.com/ubuntu-ports/ xenial-updates main restricted uni
     ```
     _**Note:** The `LD_LIBRARY_PATH` needs to be set correctly, if you have issues later please ensure this is set_
 
-5. **RHEL and SLES12 platforms only** Download and build php 5.5.9 
+5. Build and configure php 5.5.9 
+
+    RHEL 7.1/6.6 and SLES 12/11: 
     
     _**Note:**  In this section it is assumed that the Apache HTTP and MySQL servers have been installed into their default locations. If this is not the case then substitute your Apache HTTP server install location to `/usr/local/apache2` and your MySQL server install location to `/usr/local/mysql` in the steps below._
     1. Download and extract
@@ -168,7 +177,7 @@ deb-src http://ports.ubuntu.com/ubuntu-ports/ xenial-updates main restricted uni
         make
         sudo make install
         ```
-6. **RHEL and SLES12 platforms only** Update the configuration
+    **Update the configuration**:
 
     Firstly provide a php configuration:
     ```shell
@@ -228,7 +237,8 @@ deb-src http://ports.ubuntu.com/ubuntu-ports/ xenial-updates main restricted uni
     ```shell
     sudo /usr/local/apache2/bin/apachectl -k restart
     ```
-7. **UBUNTU**: Install php and its dependencies.    
+7. Install php and its dependencies.    
+    UBUNTU 16.04:  
  
     ```
     sudo apt-get install php libapache2-mod-php7.0 php7.0-mysql php7.0-curl php7.0-json php7.0-xsl php7.0-xml php7.0-mcrypt php7.0-mbstring php7.0-intl php7.0-zip php7.0-gd
