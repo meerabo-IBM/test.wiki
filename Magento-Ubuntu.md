@@ -1,5 +1,5 @@
 ## Building Magento
-The following build instructions have been tested with Magento 2.0.x on RHEL 7.1 & 6.6, SLES 12 & 11 and Ubuntu on IBM Linux on z Systems.
+The following build instructions have been tested with Magento 2.0.x on RHEL 7.1 & 6.6, SLES 12 & 11 and UBUNTU 16.04 on IBM Linux on z Systems.
 
 _**General Notes:**_  
 _i) The solution has been built utilising MySQL as the database layer without any storage or cache storage extensions._  
@@ -36,7 +36,7 @@ deb-src http://ports.ubuntu.com/ubuntu-ports/ xenial-updates main restricted uni
 
 	Please refer to the [MySQL server recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-MySQL) and install the MySQL Server into the default location.
 	
-	_**Note:** Magento requires that the MySQL environment be configured and initialised, which can be achieved by following steps **1, 2 and 3** in the optional post install setup and testing section of the recipe._  
+	_**Note:** Magento requires that the MySQL environment be configured and initialized, which can be achieved by following steps **1, 2 and 3** in the optional post install setup and testing section of the recipe._  
 	
 	Additional information can be found on the MySQL website and community pages below if required.
 	
