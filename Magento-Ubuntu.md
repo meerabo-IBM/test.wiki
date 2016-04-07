@@ -6,7 +6,6 @@ _i) The solution has been built utilising MySQL as the database layer without an
 _ii) When following the steps below please use a standard permission user unless otherwise specified._  
 _iii) A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._  
 _iv) For convenience `vi` has been used in the instructions below when editing files, replace with your desired editing program if required._  
-_v) At the time of writing Recipe for Ubuntu version 2.0.2 has been tested for Magento._  
 ## Building / Installing Magento CE
 1. Install build dependencies
 
@@ -25,9 +24,9 @@ _v) At the time of writing Recipe for Ubuntu version 2.0.2 has been tested for M
     _**Note:** This recipe assumes that you will be building the MySQL and Apache HTTP servers and will therefore install all of the build dependencies for these._ 
 2. MySQL server 
 
-    RHEL 7.1/6.6 and SLES 12/11: 
-
-	Please refer to the [MySQL server recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-MySQL) and install the MySQL Server into the default location.
+    * RHEL 7.1/6.6 and SLES 12/11: 
+ 
+    Please refer to the [MySQL server recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-MySQL) and install the MySQL Server into the default location.
 	
 	_**Note:** Magento requires that the MySQL environment be configured and initialized, which can be achieved by following steps **1, 2 and 3** in the optional post install setup and testing section of the recipe._  
 	
@@ -40,9 +39,13 @@ _v) At the time of writing Recipe for Ubuntu version 2.0.2 has been tested for M
     ```shell
     sudo /usr/local/mysql/bin/mysqld_safe --user=mysql &
      ```	
-    UBUNTU 16.04: 
+    * UBUNTU 16.04:  
 
-    _**Note:** Add following repos in `/etc/apt/sources.list` file and upgrade the system, if any of the mentioned package on Ubuntu is missing._ 
+	Install dependencies:
+    ```
+    sudo apt-get install mysql-server php7.0-mysql 
+    ```
+_**Note:** Add following repos in `/etc/apt/sources.list` file and upgrade the system, if any of the mentioned package on Ubuntu is missing._ 
  
     ```
     deb http://ports.ubuntu.com/ubuntu-ports/ xenial main restricted universe multiverse  
@@ -51,37 +54,35 @@ _v) At the time of writing Recipe for Ubuntu version 2.0.2 has been tested for M
     deb http://ports.ubuntu.com/ubuntu-ports/ xenial-updates main restricted universe multiverse  
     deb-src http://ports.ubuntu.com/ubuntu-ports/ xenial-security main restricted universe multiverse  
     deb-src http://ports.ubuntu.com/ubuntu-ports/ xenial-updates main restricted universe multiverse
-    ```
-    Follow below steps to configure and install MySQL on UBUNTU 16.04 
-   ```
-    sudo apt-get install mysql-server php7.0-mysql 
-   ```
-        Finally ensure that the MySQL server instance is started and start instance if not running:
+    ``` 
+ 
+	Ensure that the MySQL server instance is started ( start the instance if not started ):
     ```shell
     sudo service mysql status
     sudo service mysql start
-    ```	
-        Continue with the MySQL Security installation with the following command:
+    ```  
+	
+	Secure the installation.
     ```
     sudo mysql_secure_installation 
     ```
-    _**Note:** You will be prompted with a series of questions. Just type N for the change root password and Y for yes on all of the rest, see the screen shot below:_ 
+	**Configure a MySQL database instance:**  
 
-    **Configure a MySQL database instance:**
-    1. Enter the following command to get to a MySQL command prompt:  
-
+    1. Test the installation by entering the following command:  
+  
      ```
         mysql -u root -p
     ```
-    2. Enter the MySQL root user’s password when prompted.  
-    3. Enter the following commands in the order shown to create a database instance named `magento` with user name `magento`:
-    ```
-        create database magento;
-        GRANT ALL ON magento.* TO magento@localhost IDENTIFIED BY 'magento';
-    ```
-3. Apache HTTP server 
+    2. Create a database instance named `magento` with user name `magento`: 
 
-    RHEL 7.1/6.6 and SLES 12/11:
+     ```
+        create database magento;
+        GRANT ALL ON magento.* TO magento@localhost IDENTIFIED BY 'magento'; 
+    ```  
+
+3. Apache HTTP server   
+
+    * RHEL 7.1/6.6 and SLES 12/11:
  	
 	Please refer to the [Apache HTTP Server recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Apache-HTTP-Server) and install the Apache HTTP Server into the default location.
 
@@ -94,47 +95,47 @@ _v) At the time of writing Recipe for Ubuntu version 2.0.2 has been tested for M
     ```shell
     <apache2-build-location>/bin/apachectl -k start
      ```
-    UBUNTU 16.04:     
-    1. Install apache server  
- 
-        ```
-        sudo apt-get install apache2
-        ```
-    2. Add "ServerName localhost" to `/etc/apache2/apache2.conf` at EOF.  
+    * UBUNTU 16.04: 
+    
+	Install apache server   
+	```
+	sudo apt-get install apache2
+	``` 
 
-        ```
-        sudo vi /etc/apache2/apache2.conf
-        ```
-    3. To enable Apache 2.4 rewrite module execute the below command.  
+	Modify apache2.conf file to add domain name 
 
-         ```
+        Add "ServerName localhost" to `/etc/apache2/apache2.conf` at EOF. 
+
+	Enable Apache 2.4 rewrite module  
+
+    ```
         sudo a2enmod rewrite
-        ```
-    4. Add following lines in Apache 2.4 server's default site configuration file `/etc/apache2/sites-available/000-default.conf`,use sudo to open the mentioned file.  
- 
-        ```  
+    ```
+	Add following lines in Apache 2.4 server's default site configuration file `/etc/apache2/sites-available/000-default.conf`,use sudo to open the mentioned file.  
+
+    ```  
         <Directory "/var/www/html">
         AllowOverride  All
         </Directory>
-        ```
-    5. Restart Apache and check status.  
+    ```
+	Restart Apache and check status.  
   
-        ```
-        sudo service apache2 restart
-        sudo service apache2 status
-        ```
+    ```
+    sudo service apache2 restart
+    sudo service apache2 status
+    ```
 4. Install libmcrypt
 
-    RHEL 7.1/6.6 and SLES 12/11: 
+	* RHEL 7.1/6.6 and SLES 12/11: 
 
-    First download and extract the correct version of libmcrypt:
+	First download and extract the correct version of libmcrypt:
     ```shell
     cd /<source_root>/
     wget http://sourceforge.net/projects/mcrypt/files/Libmcrypt/2.5.8/libmcrypt-2.5.8.tar.gz
     tar -xzvf libmcrypt-2.5.8.tar.gz
     cd libmcrypt-2.5.8
     ```
-    Then configure, build and install it:
+	Then configure, build and install it:
     ```shell
     ./configure
     make
@@ -143,9 +144,9 @@ _v) At the time of writing Recipe for Ubuntu version 2.0.2 has been tested for M
     ```
     _**Note:** The `LD_LIBRARY_PATH` needs to be set correctly, if you have issues later please ensure this is set_
 
-5. Build and configure php 5.5.9 
+5. Build and configure php 
 
-    RHEL 7.1/6.6 and SLES 12/11: 
+	* RHEL 7.1/6.6 and SLES 12/11: 
     
     _**Note:**  In this section it is assumed that the Apache HTTP and MySQL servers have been installed into their default locations. If this is not the case then substitute your Apache HTTP server install location to `/usr/local/apache2` and your MySQL server install location to `/usr/local/mysql` in the steps below._
     1. Download and extract
@@ -176,19 +177,22 @@ _v) At the time of writing Recipe for Ubuntu version 2.0.2 has been tested for M
         ```shell
         make
         sudo make install
-        ```
-    **Update the configuration**:
+        ```  
 
-    Firstly provide a php configuration:
-    ```shell
+	**Update the configuration**:
+
+    1. Provide a php configuration:
+     ```shell
     sudo cp php.ini-production /usr/local/lib/php.ini
-    ```
-    Secondly update the Apache configuration to support php:
-    ```shell
+    ``` 
+
+    2. Update Apache configuration to support php:
+     ```shell
     sudo vi /usr/local/apache2/conf/httpd.conf
-    ```
-    Update the config file to have the below section:
-    ```shell
+    ``` 
+
+    3. Update the config file to have the below section:
+     ```shell
     #
     # DirectoryIndex: sets the file that Apache will serve if a directory
     # is requested.
@@ -197,10 +201,10 @@ _v) At the time of writing Recipe for Ubuntu version 2.0.2 has been tested for M
     DirectoryIndex index.php
     </IfModule>
     ```
-    _**Note:** We changed `index.html` to `index.php`_  
+    _**Note:** Change `index.html` to `index.php`_  
     
-    Update the config file to have the below section:
-    ```shell
+    4. Update the config file to have the below section:
+     ```shell
    #
    # DocumentRoot: The directory out of which you will serve your
    # documents. By default, all requests are taken from this directory, but
@@ -216,52 +220,40 @@ _v) At the time of writing Recipe for Ubuntu version 2.0.2 has been tested for M
     Require all granted 
     </Directory>
     ```
-    _**Note:** We changed `AllowOverride None` to `AllowOverride All`. This will enable the apache server rewrites._
+    _**Note:** Change `AllowOverride None` to `AllowOverride All`. This will enable the apache server rewrites._
    
-   Update the config file to have the below line change:
+    5. Update the config file to have the below line change:
    
-   ```shell
-   LoadModule rewrite_module modules/mod_rewrite.so 
-   ```
-   _**Note:** We uncommented the line. This will load module for apache server rewrites._
-   
-    Also append the following to the end of the config file:
     ```shell
+   LoadModule rewrite_module modules/mod_rewrite.so 
+   ```  
+
+    _**Note:** Uncomment above line will load module for apache server rewrites._ 
+   
+	Also append the following to the end of the config file:  
+
+     ```shell
     <FilesMatch \.php$>
     SetHandler application/x-httpd-php    
     </FilesMatch>
     ```
     _**Note:** This section tells apache how to handle `.php` files, like `index.php` above_
         
-    Finally restart the Apache HTTP server to make the configuration take effect:
-    ```shell
+	Finally restart the Apache HTTP server to make the configuration take effect: 
+
+     ```shell
     sudo /usr/local/apache2/bin/apachectl -k restart
-    ```
-7. Install php and its dependencies.    
-    UBUNTU 16.04:  
+    ```  
+	* UBUNTU 16.04:  
  
     ```
     sudo apt-get install php libapache2-mod-php7.0 php7.0-mysql php7.0-curl php7.0-json php7.0-xsl php7.0-xml php7.0-mcrypt php7.0-mbstring php7.0-intl php7.0-zip php7.0-gd
     ```
-    Create a test PHP file called info.php in /var/www/html/. In this how-to, we will be using the text editor vi with the following command:
-    ```
-    sudo vi /var/www/html/info.php
-    ```
-    Insert the following code in the text editor then save and exit:
-    ```
-    <?php 
-    phpinfo(); 
-    ?> 
-    ```
-    Since we made changes, we need to restart Apache so that the changes take effect:
+	Restart apache server:
     ```
     sudo service apache2 restart
     ```
-    Test your page in your browser with the following hyperlink changed with your IP address:
-    ```
-    http://youripaddress/info.php
-    ```
-8. Install Magento CE
+6. Install Magento CE
 
     To install Magento CE refer to the [Magento getting started guide](http://devdocs.magento.com/guides/v2.0/install-gde/prereq/zip_install.html#zip-prereq).
     
@@ -313,7 +305,7 @@ Update the file `vendor/magento/zendframework1/library/Zend/Validate/StringLengt
     ```
     _**Note:** We changed `$length = iconv_strlen($value);` to `$length = strlen($value);`_
 
-9. **Optionally** Clean up
+7. **Optionally** Clean up
 
     Remove (or empty) the ` /<source_root>/` directory to tidy up:
     ```shell
