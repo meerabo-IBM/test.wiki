@@ -1,7 +1,7 @@
 ### Building Perl MongoDB Driver
 
-The Perl MongoDB Driver v1.2 can be built for Linux on z Systems for the distributions RHEL 6.6/7.1, SLES 11/12 and UBUNTU by following the below instructions.
-Version  v1.2 has been successfully built and tested using this method.
+The Perl MongoDB Driver v1.2.2 can be built for Linux on z Systems for the distributions RHEL 6.6/7.1, SLES 11/12 and UBUNTU 16.04 by following the below instructions.
+Version  v1.2.2 has been successfully built and tested using this method.
 More information on MongoDB_Perl_Driver can be found on http://docs.mongodb.org/ecosystem/drivers/perl/ and the source code can be obtained from the Perl code repository, CPAN, at http://search.cpan.org/dist/MongoDB/.
 
 _**General Notes:**_
@@ -34,6 +34,7 @@ iv) _**Note:** A directory `/<source_root>/` will be referred to in these instru
 
    For UBUNTU
    ```shell
+   sudo apt-get update
    sudo apt-get install make gcc tar zip perl-modules-5.22 libyaml-perl libtest-yaml-perl
    ```
 
@@ -82,6 +83,9 @@ Recommended - Update CPAN (Currently upgrade to  version 2.10) and also two modu
       ii) _**Note:** The CPAN repository is subjected to continual updates which leads to occasional intermittent build, and test failures, possibly leading to a dependent module not being installed. Where a module has not been installed, it will first become apparent at run time, or in the testing (below) should a script attempt to access missing code. In such circumstances you can, try to reload the failed module with `sudo cpan <moduleName>`, or find the CPAN build directory (default=`/root/.cpan/build/`) to install it 'by hand', or try to install an older/later module version, or consult the documentation or 'the web' for further advice._
 
       iii) _**Note:** On completion more than 100 Perl modules may have been loaded into the CPAN build directory and installed on the system._
+
+      iv) _**Note:** Installed Perl MongoDB version on UBUNTU 16.04 is 1.2.3 at the time of installation._
+
 
 ### Post Installation  Testing.
 
