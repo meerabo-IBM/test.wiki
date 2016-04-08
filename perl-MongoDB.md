@@ -1,7 +1,7 @@
 ### Building Perl MongoDB Driver
 
-The Perl MongoDB Driver v1.2.2 can be built for Linux on z Systems for the distributions RHEL 6.6/7.1, SLES 11/12 and UBUNTU 16.04 by following the below instructions.
-Version  v1.2.2 has been successfully built and tested using this method.
+The Perl MongoDB Driver v1.2.3 can be built for Linux on z Systems for the distributions RHEL 6.6/7.1, SLES 11/12 and UBUNTU 16.04 by following the below instructions.
+Version  v1.2.3 has been successfully built and tested using this method.
 More information on MongoDB_Perl_Driver can be found on http://docs.mongodb.org/ecosystem/drivers/perl/ and the source code can be obtained from the Perl code repository, CPAN, at http://search.cpan.org/dist/MongoDB/.
 
 _**General Notes:**_
@@ -32,7 +32,7 @@ iv) _**Note:** A directory `/<source_root>/` will be referred to in these instru
    sudo zypper install -y make gcc tar zip perl perl-YAML
    ```
 
-   For UBUNTU
+   For UBUNTU 16.04
    ```shell
    sudo apt-get update
    sudo apt-get install make gcc tar zip perl-modules-5.22 libyaml-perl libtest-yaml-perl
@@ -84,9 +84,7 @@ Recommended - Update CPAN (Currently upgrade to  version 2.10) and also two modu
 
       iii) _**Note:** On completion more than 100 Perl modules may have been loaded into the CPAN build directory and installed on the system._
 
-      iv) _**Note:** Installed Perl MongoDB version on UBUNTU 16.04 is 1.2.3 at the time of installation._
-
-
+      
 ### Post Installation  Testing.
 
    This testing is based on information on https://metacpan.org/pod/distribution/MongoDB/lib/MongoDB/Tutorial.pod and demonstrates a MongoDB connection to a remote host.  A script (shown below) connects to the host and port (must be set to suit the target environment), and uses a database 'tutorial' and collection 'users' (which can also be edited). Information on MongoDB Installation is available at http://docs.mongodb.org/manual/installation/ .
@@ -550,11 +548,11 @@ Dropped Database - 'tutorial' = $VAR1 = {
 ```
 ### References:
 
-http://search.cpan.org/dist/MongoDB - Source Code download site for MongDB Perl Driver.
+http://search.cpan.org/dist/MongoDB - Source Code download site for MongoDB Perl Driver.
 
 http://www.cpan.org/misc/cpan-faq.html - CPAN Frequently asked questions.
 
-http://docs.mongodb.org/manual/installation - Installation manual for MongDB database.
+http://docs.mongodb.org/manual/installation - Installation manual for MongoDB database.
 
 http://docs.mongodb.org/ecosystem/drivers/perl - Source  For information about the MongoDB Perl Driver.
 
