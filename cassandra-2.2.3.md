@@ -1,6 +1,6 @@
 ### Building Apache Cassandra
 
-Apache Cassandra is a scalable and fault-tolerant distributed NoSQL database with support for column indexes and denormalized collections. The stable release of Cassandra 2.2.3 has been built and tested on Linux on z Systems.
+Apache Cassandra is a scalable and fault-tolerant distributed NoSQL database with support for column indexes and denormalized collections. The stable release of Cassandra 2.2.3 has been built and tested on Linux on z Systems. The following instructions can be used for RHEL 7, SLES 12 and Ubuntu 16.04.
 
 _**General Notes:**_  
 i) _When following the steps below please use a standard permission user unless otherwise specified._
@@ -23,6 +23,12 @@ sudo yum install -y git which java-1.8.0-openjdk-devel.s390x gcc-c++ make automa
 sudo zypper install -y java-1_7_0-openjdk-devel git which gcc-c++ make automake autoconf libtool libstdc++-devel tar wget patch words libXt-devel libX11-devel unzip xorg-x11-proto-devel xorg-x11-devel alsa-devel cups-devel
  
 ```
+* Ubuntu 16.04:
+```
+sudo apt-get install git tar g++ make automake autoconf libtool  wget patch libx11-dev libxt-dev openjdk-8-jre openjdk-8-jdk pkg-config texinfo 
+ 
+```
+
 ### Step 2: Set environment variables:
 ```    
 unset JAVA_TOOL_OPTIONS
@@ -47,6 +53,7 @@ cd snappy-java
 git checkout develop
 export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk (Only for RHEL7)
 export JAVA_HOME=/usr/lib64/jvm/java-1.7.0 (Only for SLES12)
+export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-s390x (Only for Ubuntu 16.04)
 make IBM_JDK_7=1 USE_GIT=1 GIT_SNAPPY_BRANCH=master GIT_REPO_URL=https://github.com/google/snappy.git
 ```        
 ### Step 5: Build and install Apache Cassandra 2.2.3:
@@ -67,7 +74,7 @@ cd /<source_root>/cassandra
 ant
 ```  
 
-_*Note:* The Apache Cassandra jar file is available under the bin folder._
+_*Note:* The Apache Cassandra jar file is available under the bin folder. Please ignore libraryLoadTest error in case of jna build for SLES12, Copy generated jar to respected folder and run the test case._
 
 * Build jna:
 ```
@@ -83,7 +90,7 @@ rm /<source_root>/cassandra/lib/jna-4.0.0.jar
 ### Step 6: (Optional) Set IBM java at run time:
 
 _*Note:*_ 
-Use below commands to install IBM Java 1.7 and set it to Java Runtime Environment.
+_Use below commands to install IBM Java 1.7 and set it to Java Runtime Environment. Test case results shown in step 7 are executed using openjdk , results may vary by using IBM java_.
 
 * RHEL 7:
 ```
@@ -98,7 +105,7 @@ export JAVA_HOME=/usr/lib64/jvm/java-1.7.1-ibm
 sudo update-alternatives --config java   (Enter number to select IBM Java 1.7)
 ```
 
-### Step 7: (Optional) Run the unit tests:
+### Step 7: Run the unit tests:
 
 Run the Cassandra test suite         
 ```
@@ -141,7 +148,7 @@ _Run below steps to avoid test case failure in similar situation described below
 *  Apply below patch in case of NativeCellTest failed.
 ```
          wget https://issues.apache.org/jira/secure/attachment/12789190/11214-cassandra-3.0.txt        
-        patch -p1 < 11214-cassandra-3.0.txt	
+         patch -p1 < 11214-cassandra-3.0.txt	
 ```  
 *  In case of KeyCacheCqlTest failed due to key_cache size and memory issue, follow below steps add below content in `/<source_root>/cassandra/test/conf/cassandra.yaml` file.
 ```
