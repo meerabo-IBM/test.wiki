@@ -1,6 +1,6 @@
 # Building Kubernetes
 
-Kubernetes can be built for Linux on z Systems running RHEL 7.1, SLES12 and UBUNTU by following these instructions. Version 1.1.0 has been successfully built & tested this way. More information on the Kubernetes is available at http://kubernetes.io/ and the source code can be obtained from https://github.com/kubernetes/kubernetes.
+Kubernetes can be built for Linux on z Systems running RHEL 7.1, SLES12 and Ubuntu 16.04 by following these instructions. Version 1.1.0 has been successfully built & tested this way. More information on the Kubernetes is available at http://kubernetes.io/ and the source code can be obtained from https://github.com/kubernetes/kubernetes.
 
 ### Prerequisites:
   * Go
@@ -24,7 +24,7 @@ ii) A directory /\<source_root\>/ will be referred to in these instructions, thi
     ```
         $ sudo zypper install -y git gcc-c++ which iptables make
     ```
-   For Ubuntu
+   For Ubuntu 16.04
     ```
         $ sudo apt-get install -y git make iptables gcc wget tar flex subversion binutils-dev bzip2 build-essential golang-go
     ```
@@ -38,11 +38,12 @@ ii) A directory /\<source_root\>/ will be referred to in these instructions, thi
     ```
 
 3. Build and test(optional) Kubernetes.
- * Follow below steps on ubuntu to install kubernetes on Z platform.
+
+ * Changes required only on Ubuntu 16.04 to install kubernetes on Z platform.
     ```
-    i) Remove !s390x from netlink_linux_notarm.go file `/<source_root>/kubernetes/Godeps/_workspace/src/github.com/docker/libcontainer/netlink/netlink_linux_notarm.go`.
+    i) Remove !s390x keyword from netlink_linux_notarm.go file first step `/<source_root>/kubernetes/Godeps/_workspace/src/github.com/docker/libcontainer/netlink/netlink_linux_notarm.go`.
   
-    ii) Delete unwanted netlink_linux_arms390x file before kubernetes build `/<source_root>/kubernetes/Godeps/_workspace/src/github.com/docker/libcontainer/netlink/netlink_linux_arms390x.go` file.        
+    ii) Delete unwanted netlink_linux_arms390x.go file before kubernetes build, file is located at `/<source_root>/kubernetes/Godeps/_workspace/src/github.com/docker/libcontainer/netlink/netlink_linux_arms390x.go`.      
     ```
   * Install kubernetes
 
