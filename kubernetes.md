@@ -1,6 +1,6 @@
 # Building Kubernetes
 
-Kubernetes can be built for Linux on z Systems running RHEL 7.1, SLES12 and Ubuntu 16.04 by following these instructions. Version 1.1.0 has been successfully built & tested this way. More information on the Kubernetes is available at http://kubernetes.io/ and the source code can be obtained from https://github.com/kubernetes/kubernetes.
+Kubernetes can be built for Linux on z Systems running RHEL7, SLES12 and Ubuntu 16.04 by following these instructions. Version 1.1.0 has been successfully built & tested this way. More information on the Kubernetes is available at http://kubernetes.io/ and the source code can be obtained from https://github.com/kubernetes/kubernetes.
 
 ### Prerequisites:
   * Go
@@ -16,7 +16,7 @@ ii) A directory /\<source_root\>/ will be referred to in these instructions, thi
 ### Building and Installing Kubernetes
 1. Install following dependencies.
    
-   For RHEL7.1
+   For RHEL7
     ```
         $ sudo yum install --nogpgcheck -y git gcc-c++ which iptables make
     ```
@@ -53,6 +53,8 @@ ii) A directory /\<source_root\>/ will be referred to in these instructions, thi
     ```
 
 ### Running Kubernetes on a single host machine
+
+**Note:** *Please use a root permission user to run services.* 
 
 **Step 1:** To run Kubernetes, it needs etcd service running. Please follow the steps below to run etcd service.
 
