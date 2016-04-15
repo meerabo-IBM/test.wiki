@@ -36,19 +36,21 @@ ii) A directory /\<source_root\>/ will be referred to in these instructions, thi
         $ git clone -b release-1.1 https://github.com/linux-on-ibm-z/kubernetes
         $ cd kubernetes
     ```
-
-3. Build and test(optional) Kubernetes.
-
- * Changes required only on Ubuntu 16.04 to install kubernetes on Z platform.
+* Changes required only on Ubuntu 16.04 to install kubernetes on Linux on z.
     ```
     i) Remove !s390x keyword from netlink_linux_notarm.go file first step `/<source_root>/kubernetes/Godeps/_workspace/src/github.com/docker/libcontainer/netlink/netlink_linux_notarm.go`.
   
     ii) Delete unwanted netlink_linux_arms390x.go file before kubernetes build, file is located at `/<source_root>/kubernetes/Godeps/_workspace/src/github.com/docker/libcontainer/netlink/netlink_linux_arms390x.go`.      
     ```
-  * Install kubernetes
+
+3. Build Kubernetes.
 
     ```
         $ make
+    ```
+
+4. Test Kubernetes (Optional).
+    ```
         $ make test
     ```
 
@@ -56,7 +58,7 @@ ii) A directory /\<source_root\>/ will be referred to in these instructions, thi
 
 **Note:** *Please use a root permission user to run services.* 
 
-**Step 1:** To run Kubernetes, it needs etcd service running. Please follow the steps below to run etcd service.
+**Step 1:** Kubernetes have a dependency on etcd service. Please follow the below steps to run etcd service.
 
 i) Checkout the etcd source code from repository.
    ```
@@ -71,7 +73,7 @@ ii) Build and run etcd service.
         $ ./bin/etcd --addr=127.0.0.1:4001 --bind-addr=0.0.0.0:4001 --data-dir=/var/etcd/data&
    ```
 
-**Step 2:** To start Kubernetes follow the commands below.
+**Step 2:** Start Kubernetes services.
   
 
 i) Start api server service.
