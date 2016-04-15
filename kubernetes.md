@@ -122,4 +122,4 @@ v) Start `proxy` service.
         $ make build
    ```
 
-After performing all the above steps, kubectl(binary will be found at `/<source_root>/kubernetes/_output/local/go/bin/` ) command can be used for various purpose like deploying application, getting cluster nodes etc. More info about kubectl can be found [here](http://kubernetes.io/v1.0/docs/user-guide/kubectl/kubectl.html).
+After performing all the above steps, kubectl (binary will be found at `/<source_root>/kubernetes/_output/local/go/bin/`) command can be used for various purpose like deploying application, getting cluster nodes etc. More info about kubectl can be found [here](http://kubernetes.io/v1.0/docs/user-guide/kubectl/kubectl.html).
