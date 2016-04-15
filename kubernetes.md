@@ -1,6 +1,6 @@
 # Building Kubernetes
 
-Kubernetes can be built for Linux on z Systems running RHEL7, SLES12 and Ubuntu 16.04 by following these instructions. Version 1.1.0 has been successfully built & tested this way. More information on the Kubernetes is available at http://kubernetes.io/ and the source code can be obtained from https://github.com/kubernetes/kubernetes.
+Kubernetes can be built for Linux on z running RHEL7, SLES12 and Ubuntu 16.04 by following these instructions. Version 1.1.0 has been successfully built & tested this way. More information on the Kubernetes is available at http://kubernetes.io/ and the source code can be obtained from https://github.com/kubernetes/kubernetes.
 
 ### Prerequisites:
   * Go
@@ -102,7 +102,7 @@ v) Start proxy service.
         $ ./hyperkube proxy --master=http://127.0.0.1:8080 --v=2&
    ```
 
-**Step 3:** Kubernetes requires gcr.io/google_containers/pause:0.8.0 image present in docker library. To create pause image for z Systems follow the steps below.
+**Step 3:** Kubernetes requires gcr.io/google_containers/pause:0.8.0 image present in docker library. To create pause image for Linux on z follow the steps below.
 
 
    ```
