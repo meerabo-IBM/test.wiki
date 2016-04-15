@@ -38,20 +38,20 @@ ii) A directory /\<source_root\>/ will be referred to in these instructions, thi
     ```
     **Note:** *Below changes required only on Ubuntu 16.04 to install kubernetes on Linux on z.*
 
-    i). Change first line in `/<source_root>/kubernetes/Godeps/_workspace/src/github.com/docker/libcontainer/netlink/netlink_linux_notarm.go` file.
+    i) Modify below changes in  `/<source_root>/kubernetes/Godeps/_workspace/src/github.com/docker/libcontainer/netlink/netlink_linux_notarm.go` file.
  
-        From
+    From  
     ```
     // +build !arm,!s390x,!ppc64,!ppc64le
     ```  
 
-        to  
+    to  
 
     ```
     // +build !arm,!ppc64,!ppc64le
     ```  
 
-    ii). Delete netlink_linux_arms390x.go file located at `/<source_root>/kubernetes/Godeps/_workspace/src/github.com/docker/libcontainer/netlink/netlink_linux_arms390x.go`.  
+    ii) rm `/<source_root>/kubernetes/Godeps/_workspace/src/github.com/docker/libcontainer/netlink/netlink_linux_arms390x.go`.  
 
 
 3. Build Kubernetes.
@@ -60,7 +60,7 @@ ii) A directory /\<source_root\>/ will be referred to in these instructions, thi
         $ make
     ```
 
-4. Test Kubernetes (Optional).
+4. Run test suits (Optional).
     ```
         $ make test
     ```
@@ -69,7 +69,7 @@ ii) A directory /\<source_root\>/ will be referred to in these instructions, thi
 
 **Note:** *Please use a root permission user to run services.* 
 
-**Step 1:** Kubernetes have a dependency on etcd service. Please follow the below steps to run etcd service.
+**Step 1:** Kubernetes have a dependency on etcd service. Please follow below steps to run etcd service.
 
 i) Checkout the etcd source code from repository.
    ```
@@ -87,28 +87,28 @@ ii) Build and run etcd service.
 **Step 2:** Start Kubernetes services.
   
 
-i) Start api server service.
+i) Start `apiserver` service.
    ``` 
         $ cd /<source_root>/kubernetes/_output/local/go/bin/
         $ ./hyperkube apiserver --portal_net=10.0.0.1/24 --address=0.0.0.0 --insecure-bind-address=0.0.0.0 --etcd_servers=http://127.0.0.1:4001 --cluster_name=kubernetes --v=2&
    ```
 
-ii) Start kubelet service.
+ii) Start `kubelet` service.
    ```
         $ ./hyperkube kubelet --containerized --root-dir=/var/data/kubelet --hostname-override="127.0.0.1" --address="0.0.0.0" --api-servers=http://localhost:8080 --config=/etc/kubernetes/manifests&
    ```
 
-iii) Start controller service.
+iii) Start `controller` service.
    ``` 
         $ ./hyperkube controller-manager --master=127.0.0.1:8080 --v=2&
    ```
 
-iv) Start scheduler service.
+iv) Start `scheduler` service.
    ```
         $ ./hyperkube scheduler --master=127.0.0.1:8080 --v=2&
    ```
 
-v) Start proxy service.
+v) Start `proxy` service.
    ``` 
         $ ./hyperkube proxy --master=http://127.0.0.1:8080 --v=2&
    ```
