@@ -1,6 +1,6 @@
 # Building Kubernetes
 
-Kubernetes can be built for Linux on z running RHEL7, SLES12 and Ubuntu 16.04 by following these instructions. Version 1.1.0 has been successfully built & tested this way. More information on the Kubernetes is available at http://kubernetes.io/ and the source code can be obtained from https://github.com/kubernetes/kubernetes.
+Kubernetes can be built for Linux on z running on RHEL7, SLES12 and Ubuntu 16.04 by following these instructions. Version 1.1.0 has been successfully built & tested this way. More information on the Kubernetes is available at http://kubernetes.io/ and the source code can be obtained from https://github.com/kubernetes/kubernetes.
 
 ### Prerequisites:
   * Go
@@ -36,12 +36,23 @@ ii) A directory /\<source_root\>/ will be referred to in these instructions, thi
         $ git clone -b release-1.1 https://github.com/linux-on-ibm-z/kubernetes
         $ cd kubernetes
     ```
-* Changes required only on Ubuntu 16.04 to install kubernetes on Linux on z.
+    **Note:** *Below changes required only on Ubuntu 16.04 to install kubernetes on Linux on z.*
+
+    i). Change first line in `/<source_root>/kubernetes/Godeps/_workspace/src/github.com/docker/libcontainer/netlink/netlink_linux_notarm.go` file.
+ 
+        From
     ```
-    i) Remove !s390x keyword from netlink_linux_notarm.go file first step `/<source_root>/kubernetes/Godeps/_workspace/src/github.com/docker/libcontainer/netlink/netlink_linux_notarm.go`.
-  
-    ii) Delete unwanted netlink_linux_arms390x.go file before kubernetes build, file is located at `/<source_root>/kubernetes/Godeps/_workspace/src/github.com/docker/libcontainer/netlink/netlink_linux_arms390x.go`.      
+    // +build !arm,!s390x,!ppc64,!ppc64le
+    ```  
+
+        to  
+
     ```
+    // +build !arm,!ppc64,!ppc64le
+    ```  
+
+    ii). Delete netlink_linux_arms390x.go file located at `/<source_root>/kubernetes/Godeps/_workspace/src/github.com/docker/libcontainer/netlink/netlink_linux_arms390x.go`.  
+
 
 3. Build Kubernetes.
 
