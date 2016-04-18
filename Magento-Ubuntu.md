@@ -130,7 +130,7 @@ _iv) For convenience `vi` has been used in the instructions below when editing f
      Restart Apache and check status.  
      ```shell
         sudo service apache2 restart
-        sudo service apache2 status_
+        sudo service apache2 status
      ```
 
 4. Install libmcrypt
