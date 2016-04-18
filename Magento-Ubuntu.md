@@ -23,17 +23,17 @@ _iv) For convenience `vi` has been used in the instructions below when editing f
     ```shell
     sudo zypper install libjpeg-devel libpng-devel curl-devel cron openssh libmcrypt-devel libicu-devel pkg-config
     libxslt-devel
-    ```
+    ```  
+    _**Note:** This recipe assumes that you will be building the MySQL and Apache HTTP servers and will therefore install 
+               all of the build dependencies for these._  
+
     Ubuntu 16.04
     ```shell
     sudo apt-get install mysql-server php7.0-mysql apache2 php libapache2-mod-php7.0 php7.0-mysql php7.0-curl php7.0-json php7.0-xsl php7.0-xml php7.0-mcrypt php7.0-mbstring php7.0-intl php7.0-zip php7.0-gd
     ```
 
-    _**Note:** This recipe assumes that you will be building the MySQL and Apache HTTP servers and will therefore install 
-               all of the build dependencies for these._  
-
     _**Note:** Add following repos in `/etc/apt/sources.list` file and upgrade the system, if any of the mentioned
-      package on Ubuntu is missing._ 
+      package on Ubuntu 16.04 is missing._ 
       ```shell
          deb http://ports.ubuntu.com/ubuntu-ports/ xenial main restricted universe multiverse  
          deb-src http://ports.ubuntu.com/ubuntu-ports/ xenial main restricted universe multiverse  
@@ -50,7 +50,7 @@ _iv) For convenience `vi` has been used in the instructions below when editing f
      Please refer to the [MySQL server recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-MySQL) and
      install the MySQL Server into the default location.
 
-     _ **Note:** Magento requires that the MySQL environment be configured and initialized, which can be achieved by
+     _**Note:** Magento requires that the MySQL environment be configured and initialized, which can be achieved by
      following steps **1, 2 and 3** in the optional post install setup and testing section of the recipe._
 
      Additional information can be found on the MySQL website and community pages below if required.
@@ -273,8 +273,7 @@ _iv) For convenience `vi` has been used in the instructions below when editing f
   
 6. Install Magento CE
 
-   To install Magento CE refer to the [Magento getting started guide](http://devdocs.magento.com/guides/v2.0/install-
-   gde/prereq/zip_install.html#zip-prereq).
+   To install Magento CE refer to the [Magento getting started guide](http://devdocs.magento.com/guides/v2.0/install-gde/prereq/zip_install.html#zip-prereq).
     
    _Notes:_  
    _i) If this Magento installation is for testing purposes then it is recommended that you also install the sample data - 
