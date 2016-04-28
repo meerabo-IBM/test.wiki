@@ -20,7 +20,7 @@ sudo yum install -y git which java-1.8.0-openjdk-devel.s390x gcc-c++ make automa
 ```
 * SLES12:
 ```
-sudo zypper install -y java-1_7_0-openjdk-devel git which gcc-c++ make automake autoconf libtool libstdc++-devel tar wget patch words libXt-devel libX11-devel unzip xorg-x11-proto-devel xorg-x11-devel alsa-devel cups-devel
+sudo zypper install -y java-1_7_0-openjdk-devel git which gcc-c++ make automake autoconf libtool libstdc++-devel tar wget patch words libXt-devel libX11-devel unzip xorg-x11-proto-devel xorg-x11-devel alsa-devel cups-devel libstdc++6-locale glibc-locale
  
 ```
 ### Step 2: Set environment variables:
@@ -28,6 +28,7 @@ sudo zypper install -y java-1_7_0-openjdk-devel git which gcc-c++ make automake 
 unset JAVA_TOOL_OPTIONS
 export LANG="en_US.UTF-8"
 export JAVA_TOOL_OPTIONS="-Dfile.encoding=UTF8"
+export ANT_OPTS="-Xms4G -Xmx4G"
 ```        
 ### Step 3: Install Ant:
 ```
@@ -83,7 +84,7 @@ rm /<source_root>/cassandra/lib/jna-4.0.0.jar
 ### Step 6: (Optional) Set IBM java at run time:
 
 _*Note:*_ 
-Use below commands to install IBM Java 1.7 and set it to Java Runtime Environment (Optional).
+_Use below commands to install IBM Java 1.7 and set it to Java Runtime Environment. Test case results shown in step 7 are executed using openjdk , results may vary by using IBM java_.
 
 * RHEL 7:
 ```
@@ -98,27 +99,68 @@ export JAVA_HOME=/usr/lib64/jvm/java-1.7.1-ibm
 sudo update-alternatives --config java   (Enter number to select IBM Java 1.7)
 ```
 
-### Step 7: (Optional) Run the unit tests:
+### Step 7: Run unit tests:
 
-Run the Cassandra test suite         
+Run Cassandra test suite         
 ```
 cd /<source_root>/cassandra/
 ant test
 ```        
 _**Note:**_ 
-_Run below steps to avoid test case failure in similar situation described below. Ignore `LegacySSTableTest` failure as it is not related to system Z, also ScrubTest failure is fixed in Apache Cassandra 2.2.6,3.0 versions_.
+_Run below steps to avoid test case failure in similar situation described below. Ignore `LegacySSTableTest` failure as it is not related to Linux on z systems, also `ScrubTest` failure is fixed in Apache Cassandra 2.2.6,3.0 versions_.
 
 *  Replace time out value in build.xml file as shown below to avoid timeout error for multiple test cases.
-```
-        Older Value:
+
+    `vi /<source_root>/casssandra/build.xml`
+
+    Older Value:
+    ```
         <property name="test.timeout" value="240000" />
         <property name="test.long.timeout" value="600000" />
         <property name="test.burn.timeout" value="600000" /> 
-        New Value:
+    ```
+    New Value:
+    ```
         <property name="test.timeout" value="3600000" />
         <property name="test.long.timeout" value="3600000" />
         <property name="test.burn.timeout" value="3600000" /> 
-```
+    ```
+* Set per thread memory to higher value for cql-tests to execute smoothly or to avoid test case failure due to timeout and memory error (Set -Xss value to 512k)
+
+    `vi /<source_root>/casssandra/build.xml`
+    
+    Change the following 2 occurence(line 1423 and 1467 the ones related to CQL) of Xss to higher value. 
+  
+    From 
+
+   ``` 
+        <jvmarg value="-ea"/>
+        <jvmarg value="-Xss256k"/>
+        <jvmarg value="-Dcassandra.memtable_row_overhead_computation_step=100"/>
+   ```  
+
+    To 
+
+   ```
+        <jvmarg value="-ea"/>
+        <jvmarg value="-Xss512k"/>
+        <jvmarg value="-Dcassandra.memtable_row_overhead_computation_step=100"/>
+   ```        
+    and from  
+
+   ```     
+        <jvmarg value="-ea"/>
+        <jvmarg value="-Xss256k"/>
+        <jvmarg value="-Dcassandra.test.use_prepared=${cassandra.test.use_prepared}"/>
+   ```  
+
+    To 
+
+   ```
+        <jvmarg value="-ea"/>
+        <jvmarg value="-Xss512k"/>
+        <jvmarg value="-Dcassandra.test.use_prepared=${cassandra.test.use_prepared}"/>
+   ```
 *  To avoid timeout error for IndexSummaryManagerTest replace timeout value as shown below.
 ```
         e.g. Replace timeout value in IndexSummaryManagerTest.java test for testRedistributeSummaries function.
@@ -131,7 +173,7 @@ _Run below steps to avoid test case failure in similar situation described below
 *  Try to run failed test case individually using below command.
 ```
         e.g.
-        ant test -Dtest.name=LeveledCompactionStrategyTest
+        ant test -Dtest.name=IndexSummaryManagerTest
 ```
 *  Apply below patch in case of TimeTypeTest and CompressorTest failed.
 ```
