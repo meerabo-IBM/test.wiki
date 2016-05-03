@@ -107,24 +107,8 @@ cd /<source_root>/cassandra/
 ant test
 ```        
 _**Note:**_ 
-_Run below steps to avoid test case failure in similar situation described below. Ignore `LegacySSTableTest`, ClientModeSSTableTest, CompactionAwareWriterTest, JsonTest   failure as it is not related to Linux on z systems.
+_Run below steps to avoid test case failure in similar situation described below. Ignore `LegacySSTableTest`, ClientModeSSTableTest, CompactionAwareWriterTest, JsonTest failure as it is not related to Linux on z systems. Also increase the timeout appropriately in `/<source_root>/casssandra/build.xml` file incase of timeout issue.
 
-*  Replace time out value in build.xml file as shown below to avoid timeout error for multiple test cases.
-
-    `vi /<source_root>/casssandra/build.xml`
-
-    Older Value:
-    ```
-        <property name="test.timeout" value="240000" />
-        <property name="test.long.timeout" value="600000" />
-        <property name="test.burn.timeout" value="600000" /> 
-    ```
-    New Value:
-    ```
-        <property name="test.timeout" value="3600000" />
-        <property name="test.long.timeout" value="3600000" />
-        <property name="test.burn.timeout" value="3600000" /> 
-    ```
 * Set per thread memory to higher value for cql-tests to execute smoothly or to avoid test case failure due to timeout and memory error (Set -Xss value to 512k)
 
     `vi /<source_root>/casssandra/build.xml`
