@@ -80,26 +80,7 @@ cp /<source_root>/jna/build/jna.jar /<source_root>/cassandra/lib/jna.jar
 rm /<source_root>/cassandra/lib/jna-4.0.0.jar
 
 ```
-    
-### Step 6: (Optional) Set IBM java at run time:
-
-_*Note:*_ 
-_Use below commands to install IBM Java 1.7 and set it to Java Runtime Environment. Test case results shown in step 7 are executed using openjdk , results may vary by using IBM java_.
-
-* RHEL 7:
-```
-sudo yum install java-1.7.1-ibm-devel.s390x
-export JAVA_HOME=/usr/lib/jvm/java-1.7.1-ibm-1.7.1.3.10-1jpp.1.el7_1.s390x
-sudo update-alternatives --config java    (Enter number to select IBM Java 1.7) 
-```
-* SLES 12:
-```
-sudo zypper install java-1_7_1-ibm-devel java-1_7_1-ibm-jdbc java-1_7_1-ibm
-export JAVA_HOME=/usr/lib64/jvm/java-1.7.1-ibm
-sudo update-alternatives --config java   (Enter number to select IBM Java 1.7)
-```
-
-### Step 7: Run unit tests:
+### Step 6: Run unit tests:
 
 Run Cassandra test suite         
 ```
@@ -107,7 +88,7 @@ cd /<source_root>/cassandra/
 ant test
 ```        
 _**Note:**_ 
-_Run below steps to avoid test case failure in similar situation described below. Ignore `LegacySSTableTest`, ClientModeSSTableTest, CompactionAwareWriterTest, JsonTest failure as it is not related to Linux on z systems. Also increase the timeout appropriately in `/<source_root>/casssandra/build.xml` file incase of timeout issue.
+_Run below steps to avoid test case failure in similar situation described below. Ignore `LegacySSTableTest`, `ClientModeSSTableTest` failure as it is not related to Linux on z systems. Also `CompactionAwareWriterTest` and `JsonTest` may fails due to lack of enough resources. Increase timeout appropriately in `/<source_root>/casssandra/build.xml` file or set per thread memory shown below to avoid timeout and resource error.
 
 * Set per thread memory to higher value for cql-tests to execute smoothly or to avoid test case failure due to timeout and memory error (Set -Xss value to 512k)
 
