@@ -88,7 +88,7 @@ cd /<source_root>/cassandra/
 ant test
 ```        
 _**Note:**_ 
-_Run below steps to avoid test case failure in similar situation described below. Ignore `LegacySSTableTest`, `ClientModeSSTableTest` failure as it is not related to Linux on z systems. Also `CompactionAwareWriterTest` and `JsonTest` may fails due to lack of enough resources. Increase timeout appropriately in `/<source_root>/casssandra/build.xml` file and set per thread memory shown below to avoid timeout and resource error.
+_Run below steps to avoid test case failures. Ignore `LegacySSTableTest`, `ClientModeSSTableTest` failure as it is not related to Linux on z systems. Also `CompactionAwareWriterTest` and `JsonTest` may fail due to lack of enough resources. Increase timeout appropriately in `/<source_root>/casssandra/build.xml` file and set per thread memory shown below to avoid test case failures._
 
 * Set per thread memory to higher value for cql-tests to execute smoothly or to avoid test case failure due to timeout and memory error (Set -Xss value to 512k)
 
@@ -140,7 +140,7 @@ _Run below steps to avoid test case failure in similar situation described below
         e.g.
         ant test -Dtest.name=IndexSummaryManagerTest
 ```
-*  In case of KeyCacheCqlTest failed due to key_cache size and memory issue, follow below steps add below content in `/<source_root>/cassandra/test/conf/cassandra.yaml` file.
+*  Add below content in `/<source_root>/cassandra/test/conf/cassandra.yaml` file in case of KeyCacheCqlTest failed.
 ```
         key_cache_size_in_mb: 12
 ```
