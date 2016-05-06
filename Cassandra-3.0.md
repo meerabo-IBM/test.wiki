@@ -13,12 +13,12 @@ The following build instructions have been tested with Apache Cassandra 3.0 on L
 
 ### Step 1: Install the dependencies:
 
-* RHEL 7:
+* RHEL 7.1:
 ```
 sudo yum install -y git which java-1.8.0-openjdk-devel.s390x gcc-c++ make automake autoconf libtool libstdc++-static tar wget patch words libXt-devel libX11-devel
 
 ```
-* SLES12:
+* SLES12 (sp-1):
 ```
 sudo zypper in -y git which make wget tar zip unzip words gcc-c++ patch libtool automake autoconf ccache java-1_8_0-openjdk-devel xorg-x11-proto-devel xorg-x11-devel alsa-devel cups-devel libffi48-devel libstdc++6-locale glibc-locale libstdc++-devel libXt-devel libX11-devel 
  
@@ -46,8 +46,8 @@ cd /<source_root>/
 git clone https://github.com/xerial/snappy-java.git
 cd snappy-java
 git checkout develop
-export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk (Only for RHEL7)
-export JAVA_HOME=/usr/lib64/jvm/java-1.8.0-openjdk-1.8.0 (Only for SLES12)
+export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk (Only for RHEL7.1)
+export JAVA_HOME=/usr/lib64/jvm/java-1.8.0-openjdk-1.8.0 (Only for SLES12(sp-1))
 make IBM_JDK_7=1 USE_GIT=1 GIT_SNAPPY_BRANCH=master GIT_REPO_URL=https://github.com/google/snappy.git
 ```        
 ### Step 5: Build and install Apache Cassandra 3.0:
@@ -139,11 +139,6 @@ _Run below steps to avoid test case failure in similar situation described below
 ```
         e.g.
         ant test -Dtest.name=IndexSummaryManagerTest
-```
-*  Apply below patch in case of TimeTypeTest and CompressorTest failed.
-```
-        wget https://issues.apache.org/jira/secure/attachment/12783543/11054-3.0.patch
-        patch -p1 < 11054-3.0.patch	
 ```
 *  In case of KeyCacheCqlTest failed due to key_cache size and memory issue, follow below steps add below content in `/<source_root>/cassandra/test/conf/cassandra.yaml` file.
 ```
