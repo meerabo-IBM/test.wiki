@@ -62,14 +62,6 @@ git checkout cassandra-3.0
 rm /<source_root>/cassandra/lib/snappy-java-1.1.1.7.jar
 cp /<source_root>/snappy-java/target/snappy-java-1.1.3-SNAPSHOT.jar /<source_root>/cassandra/lib/snappy-java-1.1.3.jar
 ```    
-* Build Apache Cassandra:
-```
-cd /<source_root>/cassandra
-ant
-```  
-
-_*Note:* The Apache Cassandra jar file is available under the bin folder._
-
 * Build jna:
 ```
 cd /<source_root>/
@@ -80,6 +72,14 @@ cp /<source_root>/jna/build/jna.jar /<source_root>/cassandra/lib/jna.jar
 rm /<source_root>/cassandra/lib/jna-4.0.0.jar
 
 ```
+* Build Apache Cassandra:
+```
+cd /<source_root>/cassandra
+ant
+```  
+
+_*Note:* The Apache Cassandra jar file is available under the bin folder._
+
 ### Step 6: Run unit tests:
 
 Run Cassandra test suite         
@@ -88,7 +88,7 @@ cd /<source_root>/cassandra/
 ant test
 ```        
 _**Note:**_ 
-_Run below steps to avoid test case failure in similar situation described below. Ignore `LegacySSTableTest`, `ClientModeSSTableTest` failure as it is not related to Linux on z systems. Also `CompactionAwareWriterTest` and `JsonTest` may fails due to lack of enough resources. Increase timeout appropriately in `/<source_root>/casssandra/build.xml` file or set per thread memory shown below to avoid timeout and resource error.
+_Run below steps to avoid test case failure in similar situation described below. Ignore `LegacySSTableTest`, `ClientModeSSTableTest` failure as it is not related to Linux on z systems. Also `CompactionAwareWriterTest` and `JsonTest` may fails due to lack of enough resources. Increase timeout appropriately in `/<source_root>/casssandra/build.xml` file and set per thread memory shown below to avoid timeout and resource error.
 
 * Set per thread memory to higher value for cql-tests to execute smoothly or to avoid test case failure due to timeout and memory error (Set -Xss value to 512k)
 
