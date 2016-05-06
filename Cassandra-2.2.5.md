@@ -62,14 +62,6 @@ git checkout cassandra-2.2.5
 rm /<source_root>/cassandra/lib/snappy-java-1.1.1.7.jar
 cp /<source_root>/snappy-java/target/snappy-java-1.1.3-SNAPSHOT.jar /<source_root>/cassandra/lib/snappy-java-1.1.3.jar
 ```    
-* Build Apache Cassandra:
-```
-cd /<source_root>/cassandra
-ant
-```  
-
-_*Note:* The Apache Cassandra jar file is available under the bin folder._
-
 * Build jna:
 ```
 cd /<source_root>/
@@ -80,6 +72,14 @@ cp /<source_root>/jna/build/jna.jar /<source_root>/cassandra/lib/jna.jar
 rm /<source_root>/cassandra/lib/jna-4.0.0.jar
 
 ```
+* Build Apache Cassandra:
+```
+cd /<source_root>/cassandra
+ant
+```  
+
+_*Note:* The Apache Cassandra jar file is available under the bin folder._
+
     
 ### Step 6: Run unit tests:
 
