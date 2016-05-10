@@ -47,7 +47,6 @@ cd bin
 export PATH=$PATH:`pwd`
 ```
 ### Step 4: Install the latest version of Snappy-Java:
-* RHEL 7.1/SLES12:
 ```
 cd /<source_root>/
 git clone https://github.com/xerial/snappy-java.git
@@ -55,6 +54,7 @@ cd snappy-java
 git checkout develop
 export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk (Only for RHEL 7.1)
 export JAVA_HOME=/usr/lib64/jvm/java-1.7.0 (Only for SLES12)
+export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-s390x (Only for Ubuntu 16.04)
 make IBM_JDK_7=1 USE_GIT=1 GIT_SNAPPY_BRANCH=master GIT_REPO_URL=https://github.com/google/snappy.git
 ```        
 ### Step 5: Build and install Apache Cassandra 2.2.5:
@@ -65,23 +65,20 @@ cd cassandra
 git checkout cassandra-2.2.5
 ```        
 * Replace the original Snappy-Java jar file in the lib folder with installed Snappy-Java:
-
-    * RHEL 7.1/SLES12:
-    ```
-    rm /<source_root>/cassandra/lib/snappy-java-1.1.1.7.jar
-    cp /<source_root>/snappy-java/target/snappy-java-1.1.3-SNAPSHOT.jar /<source_root>/cassandra/lib/snappy-java-1.1.3.jar
-    ```    
+```
+rm /<source_root>/cassandra/lib/snappy-java-1.1.1.7.jar
+cp /<source_root>/snappy-java/target/snappy-java-1.1.3-SNAPSHOT.jar /<source_root>/cassandra/lib/snappy-java-1.1.3.jar
+```    
 * Build jna:
 
-    * RHEL 7.1/SLES12:
-    ```
-    cd /<source_root>/
-    git clone https://github.com/java-native-access/jna.git
-    cd jna
-    ant
-    cp /<source_root>/jna/build/jna.jar /<source_root>/cassandra/lib/jna.jar
-    rm /<source_root>/cassandra/lib/jna-4.0.0.jar
-    ```
+```
+cd /<source_root>/
+git clone https://github.com/java-native-access/jna.git
+cd jna
+ant
+cp /<source_root>/jna/build/jna.jar /<source_root>/cassandra/lib/jna.jar
+rm /<source_root>/cassandra/lib/jna-4.0.0.jar
+```
 * Build Apache Cassandra:
 ```
 cd /<source_root>/cassandra
@@ -91,7 +88,7 @@ ant
 _*Note:* The Apache Cassandra jar file is available under the bin folder._
 
     
-### Step 6: Run unit tests:
+### Step 6: Run unit tests: (Optional)
 
 Run Cassandra test suite         
 ```
@@ -99,57 +96,27 @@ cd /<source_root>/cassandra/
 ant test
 ```        
 _**Note:**_ 
-_Run below steps to avoid test case failure in similar situation described below. Ignore `LegacySSTableTest` failure as it is not related to Linux on z systems, also `ScrubTest` failure is fixed in Apache Cassandra 2.2.6,3.0 versions. Increase timeout appropriately in `/<source_root>/casssandra/build.xml` file and set per thread memory shown below to avoid timeout and resource error._
+_Ignore `LegacySSTableTest` failure as it is not related to Linux on z systems, also `ScrubTest` failure is fixed in Apache Cassandra 2.2.6,3.0 versions. You may try to increase the value of timeout, per thread memory, key_cache and apply patch as shown below to avoid test case failures._
 
-* Set per thread memory to higher value for cql-tests to execute smoothly or to avoid test case failure due to timeout and memory error (Set -Xss value to 512k)
-
-    `vi /<source_root>/casssandra/build.xml`
-    
-    Change the following 2 occurence(line 1423 and 1467 the ones related to CQL) of Xss to higher value. 
-  
-    From 
-
-   ``` 
-        <jvmarg value="-ea"/>
-        <jvmarg value="-Xss256k"/>
-        <jvmarg value="-Dcassandra.memtable_row_overhead_computation_step=100"/>
-   ```  
-
-    To 
-
-   ```
-        <jvmarg value="-ea"/>
-        <jvmarg value="-Xss512k"/>
-        <jvmarg value="-Dcassandra.memtable_row_overhead_computation_step=100"/>
-   ```        
-    and from  
-
-   ```     
-        <jvmarg value="-ea"/>
-        <jvmarg value="-Xss256k"/>
-        <jvmarg value="-Dcassandra.test.use_prepared=${cassandra.test.use_prepared}"/>
-   ```  
-
-    To 
-
-   ```
-        <jvmarg value="-ea"/>
-        <jvmarg value="-Xss512k"/>
-        <jvmarg value="-Dcassandra.test.use_prepared=${cassandra.test.use_prepared}"/>
-   ```
-*  To avoid timeout error for IndexSummaryManagerTest replace timeout value as shown below.
+*  Replace time out value in build.xml file as shown below to avoid timeout error for multiple test cases.
 ```
-        e.g. Replace timeout value in IndexSummaryManagerTest.java test for testRedistributeSummaries function.
-        
-        Old Value:
-        @Test(timeout = 10000) 
+        Older Value:
+        <property name="test.timeout" value="240000" />
+        <property name="test.long.timeout" value="600000" />
+        <property name="test.burn.timeout" value="600000" /> 
         New Value:
-        @Test(timeout = 30000)
+        <property name="test.timeout" value="600000" />
+        <property name="test.long.timeout" value="600000" />
+        <property name="test.burn.timeout" value="600000" /> 
 ```
+
+* Set per thread memory to higher value for cql-tests to execute smoothly or to avoid test case failure due to timeout and memory error 
+    `Edit the file /<source_root>/casssandra/build.xml`, and change jvmarg value (`<jvmarg value="-Xss256k"/> to <jvmarg value="-Xss512k"/>`)
+
 *  Try to run failed test case individually using below command.
 ```
         e.g.
-        ant test -Dtest.name=IndexSummaryManagerTest
+        ant test -Dtest.name=KeyCacheCqlTest
 ```
 *  Apply below patch in case of TimeTypeTest and CompressorTest failed.
 ```
