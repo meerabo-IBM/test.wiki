@@ -96,7 +96,8 @@ Run the Cassandra test suite
 ```
 cd /<source_root>/cassandra/
 ant test
-```        
+``` 
+       
 _**Note:**_ 
 _Ignore `LegacySSTableTest` failure as it is not related to system Z, also ScrubTest failure is fixed in Apache Cassandra 2.2.6,3.0 versions. You may try to increase the value of timeout, per thread memory, key_cache and apply patch as shown below to avoid test case failures._.
 
@@ -110,9 +111,11 @@ _Ignore `LegacySSTableTest` failure as it is not related to system Z, also Scrub
         <property name="test.timeout" value="600000" />
         <property name="test.long.timeout" value="3600000" />
         <property name="test.burn.timeout" value="3600000" /> 
-```
+``` 
+
 * Set per thread memory to higher value for cql-tests to execute smoothly or to avoid test case failure due to timeout and memory error 
-    `Edit the file /<source_root>/casssandra/build.xml`, and change jvmarg value (`<jvmarg value="-Xss256k"/> to <jvmarg value="-Xss512k"/>`)
+
+    `Edit the file /<source_root>/casssandra/build.xml`, and change jvmarg value (`<jvmarg value="-Xss256k"/> to <jvmarg value="-Xss512k"/>`) 
 
 *  Try to run failed test case individually using below command.
 ```
