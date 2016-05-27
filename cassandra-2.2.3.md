@@ -89,8 +89,25 @@ ant
 
 _*Note:* The Apache Cassandra jar file is available under the bin folder._
 
-    
-### Step 6: Run the unit tests: (Optional)
+### Step 6: (Optional) Set IBM java at run time:
+
+_*Note:*_ 
+_Use below commands to install IBM Java 1.7 and set it to Java Runtime Environment. Setting IBM Java for tests will be needed if user needs speed in executing the test suite. User may get affected by lack of Oracle's GC functionality in IBM Java and may get additional test failures or issues while running Cassandra. Test case results shown in step 7 are executed using openjdk , results may vary if using IBM java_.
+
+* RHEL 7:
+```
+yum install java-1.7.1-ibm-devel.s390x
+export JAVA_HOME=/usr/lib/jvm/java-1.7.1-ibm-1.7.1.3.10-1jpp.1.el7_1.s390x
+update-alternatives --config java    (Enter number to select IBM Java 1.7) 
+```
+* SLES 12:
+```
+zypper install java-1_7_1-ibm-devel java-1_7_1-ibm-jdbc java-1_7_1-ibm
+export JAVA_HOME=/usr/lib64/jvm/java-1.7.1-ibm
+update-alternatives --config java   (Enter number to select IBM Java 1.7)
+```
+ 
+### Step 7: Run the unit tests: (Optional)
 
 Run the Cassandra test suite         
 ```
