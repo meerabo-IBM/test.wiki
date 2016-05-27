@@ -86,8 +86,9 @@ cp /snappy-java/target/snappy-java-1.1.3-SNAPSHOT.jar /apache-cassandra-2.1.11-s
 * Build Apache Cassandra:
 ```
 ant
-```
-    _*Note:* The Apache Cassandra jar file is available under the bin folder._
+```  
+  
+_*Note:* The Apache Cassandra jar file is available under the bin folder._
 
 ### Step 6: (Optional) Set IBM java at run time:
 
