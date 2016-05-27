@@ -87,11 +87,12 @@ cp /snappy-java/target/snappy-java-1.1.3-SNAPSHOT.jar /apache-cassandra-2.1.11-s
 ```
 ant
 ```
-    * The Apache Cassandra jar file is available under the bin folder.
-    
-### Step 6: (Optional) Run the unit tests:
+    _*Note:* The Apache Cassandra jar file is available under the bin folder._
+
+### Step 6: (Optional) Set IBM java at run time:
+
 _*Note:*_ 
-Use below commands to install IBM Java 1.7 and set it to Java Runtime Environment (Optional).
+_Use below commands to install IBM Java 1.7 and set it to Java Runtime Environment. Setting IBM Java for tests will be needed if user needs speed in executing the test suite. User may get affected by lack of Oracle's GC functionality in IBM Java and may get additional test failures or issues while running Cassandra. Test case results shown in step 7 are executed using openjdk , results may vary if using IBM java_.
 
 * RHEL 7:
 ```
@@ -105,11 +106,13 @@ zypper install java-1_7_1-ibm-devel java-1_7_1-ibm-jdbc java-1_7_1-ibm
 export JAVA_HOME=/usr/lib64/jvm/java-1.7.1-ibm
 update-alternatives --config java   (Enter number to select IBM Java 1.7)
 ```
+    
+### Step 7: (Optional) Run the unit tests:
 
-Run the Cassandra test suite         
 ```
 ant test
 ```        
+
 _**Note:**_ 
 _At present few test cases are failing, failed test cases are reproduced on x86 except ScrubTest and LegacySSTableTest. Try below changes related to system Z to avoid test case failures due to timeout._
     
@@ -138,9 +141,3 @@ _At present few test cases are failing, failed test cases are reproduced on x86 
         New Value:
         @Test(timeout = 30000)
 ``` 
-  
-
-
-
-
-
