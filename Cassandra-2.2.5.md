@@ -23,6 +23,12 @@ sudo yum install -y git which java-1.8.0-openjdk-devel.s390x gcc-c++ make automa
 sudo zypper install -y java-1_7_0-openjdk-devel git which gcc-c++ make automake autoconf libtool libstdc++-devel tar wget patch words libXt-devel libX11-devel unzip xorg-x11-proto-devel xorg-x11-devel alsa-devel cups-devel libstdc++6-locale glibc-locale
  
 ```
+* Ubuntu 16.04:
+```
+sudo apt-get install git tar g++ make automake autoconf libtool  wget patch libx11-dev libxt-dev openjdk-8-jre openjdk-8-jdk pkg-config texinfo locales-all
+ 
+```
+
 ### Step 2: Set environment variables
 ```    
 unset JAVA_TOOL_OPTIONS
@@ -41,13 +47,14 @@ cd bin
 export PATH=$PATH:`pwd`
 ```
 ### Step 4: Install the latest version of Snappy-Java
- ```
+```
 cd /<source_root>/
 git clone https://github.com/xerial/snappy-java.git
 cd snappy-java
 git checkout develop
 export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk (Only for RHEL 7.1)
 export JAVA_HOME=/usr/lib64/jvm/java-1.7.0 (Only for SLES12)
+export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-s390x (Only for Ubuntu 16.04)
 make IBM_JDK_7=1 USE_GIT=1 GIT_SNAPPY_BRANCH=master GIT_REPO_URL=https://github.com/google/snappy.git
 ```        
 ### Step 5: Build and install Apache Cassandra 2.2.5
@@ -63,6 +70,7 @@ rm /<source_root>/cassandra/lib/snappy-java-1.1.1.7.jar
 cp /<source_root>/snappy-java/target/snappy-java-1.1.3-SNAPSHOT.jar /<source_root>/cassandra/lib/snappy-java-1.1.3.jar
 ```    
 * Build jna:
+
 ```
 cd /<source_root>/
 git clone https://github.com/java-native-access/jna.git
@@ -70,7 +78,6 @@ cd jna
 ant
 cp /<source_root>/jna/build/jna.jar /<source_root>/cassandra/lib/jna.jar
 rm /<source_root>/cassandra/lib/jna-4.0.0.jar
-
 ```
 * Build Apache Cassandra:
 ```
@@ -80,8 +87,25 @@ ant
 
 _*Note:* The Apache Cassandra jar file is available under the bin folder._
 
-    
-### Step 6: Run unit tests (Optional)
+### Step 6: (Optional) Set IBM java at run time:
+
+_*Note:*_ 
+_Use below commands to install IBM Java 1.7 and set it to Java Runtime Environment. Setting IBM Java for tests will be needed if user needs speed in executing the test suite. User may get affected by lack of Oracle's GC functionality in IBM Java and may get additional test failures or issues while running Cassandra. Test case results shown in step 7 are executed using openjdk , results may vary if using IBM java_.
+
+* RHEL 7:
+```
+yum install java-1.7.1-ibm-devel.s390x
+export JAVA_HOME=/usr/lib/jvm/java-1.7.1-ibm-1.7.1.3.10-1jpp.1.el7_1.s390x
+update-alternatives --config java    (Enter number to select IBM Java 1.7) 
+```
+* SLES 12:
+```
+zypper install java-1_7_1-ibm-devel java-1_7_1-ibm-jdbc java-1_7_1-ibm
+export JAVA_HOME=/usr/lib64/jvm/java-1.7.1-ibm
+update-alternatives --config java   (Enter number to select IBM Java 1.7)
+```
+
+### Step 7: Run unit tests (Optional)
 
 Run Cassandra test suite         
 ```
@@ -104,10 +128,8 @@ _Ignore `LegacySSTableTest` failure as it is not related to Linux on z systems, 
 ```
 
 * Set per thread memory to higher value for cql-tests to execute smoothly or to avoid test case failure due to timeout and memory error 
-
     `Edit the file /<source_root>/casssandra/build.xml`, and change jvmarg value (`<jvmarg value="-Xss256k"/> to <jvmarg value="-Xss512k"/>`)
-    
-    
+
 *  Try to run failed test case individually using below command.
 ```
         e.g.
@@ -123,7 +145,7 @@ _Ignore `LegacySSTableTest` failure as it is not related to Linux on z systems, 
          wget https://issues.apache.org/jira/secure/attachment/12789190/11214-cassandra-3.0.txt        
          patch -p1 < 11214-cassandra-3.0.txt	
 ```
-*  Add below content in `/<source_root>/cassandra/test/conf/cassandra.yaml` to change the key cache size as per requirement
+*  Add below content in `/<source_root>/cassandra/test/conf/cassandra.yaml` to change the key cache size as per requirement.
 ```
         key_cache_size_in_mb: 12
 ```
