@@ -11,7 +11,7 @@ ii) _A directory `/<source_root>/` will be referred to in these instructions, th
 
 The following build instructions have been tested with Apache Cassandra 2.2.5 on Linux on Z Systems with Java OpenJDK.
 
-### Step 1: Install the dependencies:
+### Step 1: Install the dependencies
 
 * RHEL 7.1:
 ```
@@ -29,14 +29,14 @@ sudo apt-get install git tar g++ make automake autoconf libtool  wget patch libx
  
 ```
 
-### Step 2: Set environment variables:
+### Step 2: Set environment variables
 ```    
 unset JAVA_TOOL_OPTIONS
 export LANG="en_US.UTF-8"
 export JAVA_TOOL_OPTIONS="-Dfile.encoding=UTF8"
 export ANT_OPTS="-Xms4G -Xmx4G"
 ```        
-### Step 3: Install Ant:
+### Step 3: Install Ant
 ```
 cd /<source_root>/
 wget http://archive.apache.org/dist/ant/binaries/apache-ant-1.9.2-bin.tar.gz
@@ -46,7 +46,7 @@ export ANT_HOME=`pwd`
 cd bin
 export PATH=$PATH:`pwd`
 ```
-### Step 4: Install the latest version of Snappy-Java:
+### Step 4: Install the latest version of Snappy-Java
 ```
 cd /<source_root>/
 git clone https://github.com/xerial/snappy-java.git
@@ -57,7 +57,7 @@ export JAVA_HOME=/usr/lib64/jvm/java-1.7.0 (Only for SLES12)
 export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-s390x (Only for Ubuntu 16.04)
 make IBM_JDK_7=1 USE_GIT=1 GIT_SNAPPY_BRANCH=master GIT_REPO_URL=https://github.com/google/snappy.git
 ```        
-### Step 5: Build and install Apache Cassandra 2.2.5:
+### Step 5: Build and install Apache Cassandra 2.2.5
 ```
 cd /<source_root>/
 git clone https://github.com/apache/cassandra.git
@@ -87,10 +87,27 @@ ant
 
 _*Note:* The Apache Cassandra jar file is available under the bin folder._
 
-    
-### Step 6: Run unit tests: (Optional)
+### Step 6: Run unit tests
 
-Run Cassandra test suite         
+**Set IBM java at run time (Optional)**
+
+_*Note:*_ 
+_Use below commands to install IBM Java 1.7 and set it to Java Runtime Environment. Setting IBM Java for tests will be needed if user needs speed in executing the test suite. User may get affected by lack of Oracle's GC functionality in IBM Java and may get additional test failures or issues while running Cassandra. Test case results shown below are executed using openjdk , results may vary if using IBM java_.
+
+* RHEL 7:
+```
+yum install java-1.7.1-ibm-devel.s390x
+export JAVA_HOME=/usr/lib/jvm/java-1.7.1-ibm-1.7.1.3.10-1jpp.1.el7_1.s390x
+update-alternatives --config java    (Enter number to select IBM Java 1.7) 
+```
+* SLES 12:
+```
+zypper install java-1_7_1-ibm-devel java-1_7_1-ibm-jdbc java-1_7_1-ibm
+export JAVA_HOME=/usr/lib64/jvm/java-1.7.1-ibm
+update-alternatives --config java   (Enter number to select IBM Java 1.7)
+```
+
+**Run Cassandra test suite**
 ```
 cd /<source_root>/cassandra/
 ant test
@@ -128,7 +145,7 @@ _Ignore `LegacySSTableTest` failure as it is not related to Linux on z systems, 
          wget https://issues.apache.org/jira/secure/attachment/12789190/11214-cassandra-3.0.txt        
          patch -p1 < 11214-cassandra-3.0.txt	
 ```
-*  In case of KeyCacheCqlTest failed due to key_cache size and memory issue, follow below steps add below content in `/<source_root>/cassandra/test/conf/cassandra.yaml` file.
+*  Add below content in `/<source_root>/cassandra/test/conf/cassandra.yaml` to change the key cache size as per requirement.
 ```
         key_cache_size_in_mb: 12
 ```
