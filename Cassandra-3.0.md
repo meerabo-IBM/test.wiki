@@ -13,7 +13,7 @@ The following build instructions have been tested with Apache Cassandra 3.0 on L
 
 ### Step 1: Install the dependencies
 
-* RHEL 7.1:
+* RHEL 7.2:
 ```
 sudo yum install -y git which java-1.8.0-openjdk-devel.s390x gcc-c++ make automake autoconf libtool libstdc++-static tar wget patch words libXt-devel libX11-devel
 
@@ -70,7 +70,7 @@ git checkout cassandra-3.0
 rm /<source_root>/cassandra/lib/snappy-java-1.1.1.7.jar
 cp /<source_root>/snappy-java/target/snappy-java-1.1.3-SNAPSHOT.jar /<source_root>/cassandra/lib/snappy-java-1.1.3.jar
 ```    
-* Build jna:
+* Build JNA:
 ```
 cd /<source_root>/
 git clone https://github.com/java-native-access/jna.git
@@ -88,18 +88,19 @@ ant
 
 _*Note:* The Apache Cassandra jar file is available under the bin folder._
 
-### Step 6: Run unit tests 
+### Step 6: Run unit tests
 
 **Set IBM java at run time (Optional)**
 
 _*Note:*_ 
-_Use below commands to install IBM Java 1.8 and set it to Java Runtime Environment. Setting IBM Java for tests will be needed if user needs speed in executing the test suite. User may get affected by lack of Oracle's GC functionality in IBM Java and may get additional test failures or issues while running Cassandra. Test case results shown below are executed using openjdk , results may vary if using IBM java_.
+_Use below commands to install IBM Java 1.8 and set it to Java Runtime Environment. Setting IBM Java for tests will be needed if user needs speed in executing the test suite. User may get affected by lack of Oracle's GC functionality in IBM Java and may get additional test failures. Test case results shown below are executed using openjdk , results may vary if using IBM java_.
 
-* RHEL 7.1:
+* RHEL 7.2:
 ```
 yum install java-1.8.0-ibm-devel.s390x
 export JAVA_HOME=/usr/lib/jvm/java-1.8.0-ibm-1.8.0.3.0-1jpp.1.el7.s390x/
 update-alternatives --config java    (Enter number to select IBM Java 1.8) 
+JVM_OPTS="$JVM_OPTS -Xloggc:${CASSANDRA_HOME}/logs/gc.log"
 ```
 * SLES 12 (SP1):
 ```
@@ -109,6 +110,7 @@ update-alternatives --config java   (Enter number to select IBM Java 1.8)
 ```
 
 **Run Cassandra test suite**
+
 ```
 cd /<source_root>/cassandra/
 ant test
@@ -136,4 +138,13 @@ _Ignore `LegacySSTableTest`, `ClientModeSSTableTest` failure as these are not re
 *  Add below content in `/<source_root>/cassandra/test/conf/cassandra.yaml` to change the key cache size as per requirement
 ```
         key_cache_size_in_mb: 12
+```
+
+### Step 7: Start Cassandra Database service
+
+Comment `JVM_OPTS="$JVM_OPTS -Xloggc:${CASSANDRA_HOME}/logs/gc.log"`line in `/<source_root>/casssandra/conf/cassandra-env.sh` file to execute Cassandra binary with run time IBM Java.
+
+```
+    nohup /<source_root>/bin/cassandra -f &
+    /<source_root>/bin/cqlsh
 ```
