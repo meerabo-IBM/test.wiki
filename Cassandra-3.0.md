@@ -142,7 +142,6 @@ _Ignore `LegacySSTableTest`, `ClientModeSSTableTest` failure as these are not re
 ### Step 7: Start Cassandra Database service
 
 _**Note:**_ To execute Cassandra binary with IBM Java (optional)  
-
 `Comment JVM_OPTS="$JVM_OPTS -Xloggc:${CASSANDRA_HOME}/logs/gc.log"` line in `/<source_root>/casssandra/conf/cassandra-env.sh` file.
 
 ```
