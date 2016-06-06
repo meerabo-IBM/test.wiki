@@ -9,9 +9,9 @@ ii) _A directory `/<source_root>/` will be referred to in these instructions, th
 
 ### Building Apache Cassandra 2.1.11 with OpenJDK
 
-The following build instructions have been tested with Apache Cassandra 2.1.11 on Linux on Z Systems with Java OpenJDK.
+The following build instructions have been tested with Apache Cassandra 2.1.11 on Linux on Z Systems with OpenJDK 1.8.
 
-### Step 1: Install the dependencies
+### Step 1: Install the dependencies:
 
 * RHEL 7.2:
 ```
@@ -21,13 +21,14 @@ sudo yum install -y git which java-1.8.0-openjdk-devel.s390x libstdc++-devel gcc
 ```
 sudo zypper install -y java-1_8_0-openjdk-devel git which gcc-c++ make automake autoconf libtool libstdc++-devel tar wget patch words
 ```
-### Step 2: Set environment variables
+
+### Step 2: Set environment variables:
 ```    
 unset JAVA_TOOL_OPTIONS
 export LANG="en_US.UTF-8"
 export JAVA_TOOL_OPTIONS="-Dfile.encoding=UTF8"
 ```        
-### Step 3: Install Ant
+### Step 3: Install Ant:
 ```
 cd /<source_root>/
 wget http://archive.apache.org/dist/ant/binaries/apache-ant-1.9.2-bin.tar.gz
@@ -37,7 +38,7 @@ export ANT_HOME=`pwd`
 cd bin
 export PATH=$PATH:`pwd`
 ```
-### Step 4: Install the latest version of Snappy-Java
+### Step 4: Install the latest version of Snappy-Java:
  ```
 
 cd /<source_root>/
@@ -48,7 +49,7 @@ export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk (Only for RHEL 7.2)
 export JAVA_HOME=/usr/lib64/jvm/java-1.8.0 (Only for SLES12 (SP1))
 make IBM_JDK_7=1 USE_GIT=1 GIT_SNAPPY_BRANCH=master GIT_REPO_URL=https://github.com/google/snappy.git
 ```        
-### Step 5: Build and install Apache Cassandra 2.1.11
+### Step 5: Build and install Apache Cassandra 2.1.11:
 ```
 cd /<source_root>/
 git clone https://github.com/apache/cassandra.git
@@ -57,20 +58,39 @@ git checkout cassandra-2.1.11
 ```        
 * Replace the original Snappy-Java jar file in the lib folder with installed Snappy-Java:
 ```
-rm /<source_root>/cassandra/lib/snappy-java-1.0.5.2.jar
-cp /<source_root>/snappy-java/target/snappy-java-1.1.3-SNAPSHOT.jar /<source_root>/cassandra/lib/snappy-java-1.1.3.jar
+    rm /<source_root>//cassandra/lib/snappy-java-1.0.5.2.jar
+    cp /<source_root>/snappy-java/target/snappy-java-1.1.3-SNAPSHOT.jar /<source_root>/cassandra/lib/snappy-java-1.1.3.jar
 ```    
 * Build Apache Cassandra:
 ```
-ant
-```
+    ant
+```  
+  
 _*Note:* The Apache Cassandra jar file is available under the bin folder._
-    
-### Step 6: Run the unit tests: (Optional) 
 
-Run the Cassandra test suite         
+### Step 6: Run unit tests
+
+**Set IBM java at run time (Optional)**
+
+_*Note:*_ 
+_Use below commands to install IBM Java 1.8 and set it to Java Runtime Environment. Setting IBM Java for tests will be needed if user needs speed in executing the test suite. User may get affected by lack of Oracle's GC functionality in IBM Java. Test case results shown below are executed using openjdk 1.8, results may vary if using IBM java_.
+
+* RHEL 7.2:
 ```
-cd /<source_root>/cassandra/
+    yum install java-1.8.0-ibm-devel.s390x
+    export JAVA_HOME=/usr/lib/jvm/java-1.8.0-ibm-1.8.0.3.0-1jpp.1.el7.s390x/
+    update-alternatives --config java    (Enter number to select IBM Java 1.8) 
+```
+* SLES 12 (SP1):
+```
+    zypper install java-1_8_0-ibm-devel
+    export JAVA_HOME=/usr/lib64/jvm/java-1.8.0-ibm-1.8.0/
+    update-alternatives --config java   (Enter number to select IBM Java 1.8)
+```
+
+**Run Cassandra test suite**
+
+```
 ant test
 ```        
 
@@ -92,4 +112,14 @@ __Ignore `LegacySSTableTest` failure as it is not related to system Z, also Scru
         <property name="test.timeout" value="1500000" />
         <property name="test.long.timeout" value="1500000" />
         <property name="test.burn.timeout" value="1500000" /> 
+```
+
+### Step 7: Start Cassandra Database service
+
+_**Note:**_ To execute Cassandra binary with IBM Java (optional)  
+Comment `JVM_OPTS="$JVM_OPTS -Xloggc:${CASSANDRA_HOME}/logs/gc.log"` line in `/<source_root>/casssandra/conf/cassandra-env.sh` file.
+
+```
+nohup /<source_root>/bin/cassandra -f &
+/<source_root>/bin/cqlsh
 ```
