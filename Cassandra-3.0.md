@@ -66,12 +66,12 @@ cd cassandra
 git checkout cassandra-3.0
 ```        
 * Replace the original Snappy-Java jar file in the lib folder with installed Snappy-Java:
-```
+        ```
         rm /<source_root>/cassandra/lib/snappy-java-1.1.1.7.jar
         cp /<source_root>/snappy-java/target/snappy-java-1.1.3-SNAPSHOT.jar /<source_root>/cassandra/lib/snappy-java-1.1.3.jar
-```    
+        ```    
 * Build JNA:
-```
+        ```
         cd /<source_root>/
         git clone https://github.com/java-native-access/jna.git
         cd jna
@@ -79,12 +79,12 @@ git checkout cassandra-3.0
         cp /<source_root>/jna/build/jna.jar /<source_root>/cassandra/lib/jna.jar
         rm /<source_root>/cassandra/lib/jna-4.0.0.jar
 
-```
+        ```
 * Build Apache Cassandra:
-```
+        ```
         cd /<source_root>/cassandra
         ant
-```  
+        ```  
 
 _*Note:* The Apache Cassandra jar file is available under the bin folder._
 
@@ -93,21 +93,21 @@ _*Note:* The Apache Cassandra jar file is available under the bin folder._
 **Set IBM java at run time (Optional)**
 
 _*Note:*_ 
-_Use below commands to install IBM Java 1.8 and set it to Java Runtime Environment. Setting IBM Java for tests will be needed if user needs speed in executing the test suite. User may get affected by lack of Oracle's GC functionality in IBM Java and may get additional test failures. Test case results shown below are executed using openjdk , results may vary if using IBM java_.
+_Use below commands to install IBM Java 1.8 and set it to Java Runtime Environment. Setting IBM Java for tests will be needed if user needs speed in executing the test suite. User may get affected by lack of Oracle's GC functionality in IBM Java. Test case results shown below are executed using openjdk 1.8, results may vary if using IBM java_.
 
 * RHEL 7.2:
-```
+        ```
         yum install java-1.8.0-ibm-devel.s390x
         export JAVA_HOME=/usr/lib/jvm/java-1.8.0-ibm-1.8.0.3.0-1jpp.1.el7.s390x/
         update-alternatives --config java    (Enter number to select IBM Java 1.8) 
         JVM_OPTS="$JVM_OPTS -Xloggc:${CASSANDRA_HOME}/logs/gc.log"
-```
+        ```
 * SLES 12 (SP1):
-```
+        ```
         zypper install java-1_8_0-ibm-devel
         export JAVA_HOME=/usr/lib64/jvm/java-1.8.0-ibm-1.8.0/
         update-alternatives --config java   (Enter number to select IBM Java 1.8)
-```
+        ```
 
 **Run Cassandra test suite**
 
@@ -119,7 +119,7 @@ _**Note:**_
 _Ignore `LegacySSTableTest`, `ClientModeSSTableTest` failure as these are not related to Linux on z system. Some test case may fail due to lack of enough resources. You may try to increase the value of timeout, per thread memory and key_cache as shown below to avoid test case failures._
 
 *  Replace time out value in build.xml file as shown below to avoid timeout error for multiple test cases.
-```
+        ```
         Older Value:
         <property name="test.timeout" value="240000" />
         <property name="test.long.timeout" value="600000" />
@@ -128,7 +128,7 @@ _Ignore `LegacySSTableTest`, `ClientModeSSTableTest` failure as these are not re
         <property name="test.timeout" value="600000" />
         <property name="test.long.timeout" value="600000" />
         <property name="test.burn.timeout" value="600000" /> 
-```
+        ```
   
 * Set per thread memory to higher value for cql-tests to execute smoothly or to avoid test case failure due to timeout and memory error 
 
@@ -136,14 +136,15 @@ _Ignore `LegacySSTableTest`, `ClientModeSSTableTest` failure as these are not re
     
     
 *  Add below content in `/<source_root>/cassandra/test/conf/cassandra.yaml` to change the key cache size as per requirement
-```
+        ```
         key_cache_size_in_mb: 12
-```
+        ```
 
 ### Step 7: Start Cassandra Database service
 
-_**Note:**_ Execute Cassandra binary with IBM Java (optional)
-Comment JVM_OPTS="$JVM_OPTS -Xloggc:${CASSANDRA_HOME}/logs/gc.log" line in `/<source_root>/casssandra/conf/cassandra-env.sh` file.
+_**Note:**_ To execute Cassandra binary with IBM Java (optional)  
+
+`Comment JVM_OPTS="$JVM_OPTS -Xloggc:${CASSANDRA_HOME}/logs/gc.log" line in `/<source_root>/casssandra/conf/cassandra-env.sh` file.`
 ```
 nohup /<source_root>/bin/cassandra -f &
 /<source_root>/bin/cqlsh
