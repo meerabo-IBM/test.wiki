@@ -9,7 +9,7 @@ ii) _A directory `/<source_root>/` will be referred to in these instructions, th
 
 ### Building Apache Cassandra 3.0 with OpenJDK
 
-The following build instructions have been tested with Apache Cassandra 3.0 on Linux on z Systems with Java OpenJDK.
+The following build instructions have been tested with Apache Cassandra 3.0 on Linux on z Systems with OpenJDK 8.
 
 ### Step 1: Install the dependencies
 
@@ -67,23 +67,23 @@ git checkout cassandra-3.0
 ```        
 * Replace the original Snappy-Java jar file in the lib folder with installed Snappy-Java:
 ```
-rm /<source_root>/cassandra/lib/snappy-java-1.1.1.7.jar
-cp /<source_root>/snappy-java/target/snappy-java-1.1.3-SNAPSHOT.jar /<source_root>/cassandra/lib/snappy-java-1.1.3.jar
+        rm /<source_root>/cassandra/lib/snappy-java-1.1.1.7.jar
+        cp /<source_root>/snappy-java/target/snappy-java-1.1.3-SNAPSHOT.jar /<source_root>/cassandra/lib/snappy-java-1.1.3.jar
 ```    
 * Build JNA:
 ```
-cd /<source_root>/
-git clone https://github.com/java-native-access/jna.git
-cd jna
-ant
-cp /<source_root>/jna/build/jna.jar /<source_root>/cassandra/lib/jna.jar
-rm /<source_root>/cassandra/lib/jna-4.0.0.jar
+        cd /<source_root>/
+        git clone https://github.com/java-native-access/jna.git
+        cd jna
+        ant
+        cp /<source_root>/jna/build/jna.jar /<source_root>/cassandra/lib/jna.jar
+        rm /<source_root>/cassandra/lib/jna-4.0.0.jar
 
 ```
 * Build Apache Cassandra:
 ```
-cd /<source_root>/cassandra
-ant
+        cd /<source_root>/cassandra
+        ant
 ```  
 
 _*Note:* The Apache Cassandra jar file is available under the bin folder._
@@ -97,16 +97,16 @@ _Use below commands to install IBM Java 1.8 and set it to Java Runtime Environme
 
 * RHEL 7.2:
 ```
-yum install java-1.8.0-ibm-devel.s390x
-export JAVA_HOME=/usr/lib/jvm/java-1.8.0-ibm-1.8.0.3.0-1jpp.1.el7.s390x/
-update-alternatives --config java    (Enter number to select IBM Java 1.8) 
-JVM_OPTS="$JVM_OPTS -Xloggc:${CASSANDRA_HOME}/logs/gc.log"
+        yum install java-1.8.0-ibm-devel.s390x
+        export JAVA_HOME=/usr/lib/jvm/java-1.8.0-ibm-1.8.0.3.0-1jpp.1.el7.s390x/
+        update-alternatives --config java    (Enter number to select IBM Java 1.8) 
+        JVM_OPTS="$JVM_OPTS -Xloggc:${CASSANDRA_HOME}/logs/gc.log"
 ```
 * SLES 12 (SP1):
 ```
-zypper install java-1_8_0-ibm-devel
-export JAVA_HOME=/usr/lib64/jvm/java-1.8.0-ibm-1.8.0/
-update-alternatives --config java   (Enter number to select IBM Java 1.8)
+        zypper install java-1_8_0-ibm-devel
+        export JAVA_HOME=/usr/lib64/jvm/java-1.8.0-ibm-1.8.0/
+        update-alternatives --config java   (Enter number to select IBM Java 1.8)
 ```
 
 **Run Cassandra test suite**
@@ -142,9 +142,9 @@ _Ignore `LegacySSTableTest`, `ClientModeSSTableTest` failure as these are not re
 
 ### Step 7: Start Cassandra Database service
 
-Comment `JVM_OPTS="$JVM_OPTS -Xloggc:${CASSANDRA_HOME}/logs/gc.log"`line in `/<source_root>/casssandra/conf/cassandra-env.sh` file to execute Cassandra binary with run time IBM Java.
-
+_**Note:**_ Execute Cassandra binary with IBM Java (optional)
+Comment JVM_OPTS="$JVM_OPTS -Xloggc:${CASSANDRA_HOME}/logs/gc.log" line in `/<source_root>/casssandra/conf/cassandra-env.sh` file.
 ```
-    nohup /<source_root>/bin/cassandra -f &
-    /<source_root>/bin/cqlsh
+nohup /<source_root>/bin/cassandra -f &
+/<source_root>/bin/cqlsh
 ```
