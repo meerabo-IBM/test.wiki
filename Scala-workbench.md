@@ -253,18 +253,19 @@ sudo npm install -g bower
 
 ```
 cd /<source_root>/
-python3 -m pip install ipykernel && python3 -m ipykernel install --user
+python3 -m pip install ipykernel 
+python3 -m ipykernel install --user
 sudo pip install notebook==4.2 
 sudo pip install jupyter_dashboards 
-jupyter-dashboards quick-setup
+sudo jupyter-dashboards quick-setup
 sudo pip install jupyter_declarativewidgets 
-jupyter declarativewidgets quick-setup
+sudo jupyter declarativewidgets quick-setup
 sudo pip install ipywidgets 
-jupyter nbextension enable --py widgetsnbextension
+sudo jupyter nbextension enable --py widgetsnbextension
 sudo pip install jupyter_cms 
-jupyter cms quick-setup
+sudo jupyter cms quick-setup
 sudo pip install jupyter_dashboards_bundlers 
-jupyter dashboards_bundlers quick-setup
+sudo jupyter dashboards_bundlers quick-setup
 sudo pip install pymongo
 ```
 
