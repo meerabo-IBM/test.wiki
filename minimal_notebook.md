@@ -11,7 +11,7 @@ ii) _A directory `/<source_root>/` will be referred to in these instructions, th
 
 The following build instructions have been tested on Ubuntu 16.04 Linux on z Systems.
 
-### Step 1: Install the dependencies
+### Step 1: Install dependencies
 
 ```
 sudo apt-get update
@@ -20,7 +20,7 @@ sudo apt-get clean
 sudo rm -rf /var/lib/apt/lists/* 
 ```
 
-### Step 2: Checkout docker stacks prerequisite to build Minimal notebook
+### Step 2: Checkout docker stacks, prerequisite to build Minimal notebook
 
 ```
 cd /<source_root>/
