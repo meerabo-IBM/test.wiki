@@ -52,12 +52,12 @@ sudo useradd -m -s /bin/bash -N -u $NB_UID $NB_USER
 sudo mkdir -p /opt/conda
 sudo chown jovyan /opt/conda 
 sudo chown jovyan -R /usr/
-chown jovyan -R /usr/local/lib/
-echo "en_US.UTF-8 UTF-8" > /etc/locale.gen
-echo "en_US.UTF-8 UTF-8" > locale-gen
-chown jovyan -R /usr/local/lib/python3.5/dist-packages/ 
+sudo chown jovyan -R /usr/local/lib/
+sudo chown jovyan -R /usr/local/lib/python3.5/dist-packages/ 
+``` 
 
-```
+* Add `en_US.UTF-8 UTF-8` to `/etc/locale.gen` and `locale-gen` files.
+
 
 * Setup jovyan home directory 
 
@@ -65,17 +65,17 @@ chown jovyan -R /usr/local/lib/python3.5/dist-packages/
 mkdir /home/$NB_USER/work
 mkdir /home/$NB_USER/.jupyter
 mkdir /home/$NB_USER/.local
-echo "cacert=/etc/ssl/certs/ca-certificates.crt" > /home/NB_USER/.curlrc
-```
+``` 
+
+* Add `cacert=/etc/ssl/certs/ca-certificates.crt` line to `/home/NB_USER/.curlrc` file.
+
 
 * Install Jupyter notebook 
 
 ```
 cd /tmp
 pip3 install --upgrade pip
-export PATH=$PATH:/home/$NB_USER/.local/bin
 sudo pip install 'notebook==4.2'
-
 ```
       
 * Install JupyterHub to get the jupyterhub-singleuser startup script
@@ -87,7 +87,7 @@ sudo pip install 'jupyterhub==0.5'
 
 ```
 cd /home/$NB_USER/work
-sh ./start-notebook.sh
+bash ./start-notebook.sh
 ```
 * Add local files as late as possible to avoid cache busting
 
