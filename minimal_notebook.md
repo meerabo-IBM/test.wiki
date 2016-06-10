@@ -104,33 +104,33 @@ git clone https://github.com/zos-spark/scala-workbench
 _**Note:**_ Download [IBM Java ](http://www.ibm.com/developerworks/java/jdk/linux/download.html), follow the instruction to download IBM JDK for 64-bit System Z and move to Linux system.
 	
 ```
-chmod +x ibm-java-s390x-sdk-8.0-3.0.bin
+sudo chmod +x ibm-java-s390x-sdk-8.0-3.0.bin
 ```
 
 ### Step 3: Setup Java Environment
 	
 ```
-mkdir -p /opt/ibm/java
-mv ibm-java-s390x-sdk-8.0-3.0.bin /opt/ibm/java/ibm-java-s390x-sdk-8.0-3.0.bin
-cp /<source_root>/scala-workbench/installer.properties /opt/ibm/java
-chmod -R 755 /opt/ibm/java
+sudo mkdir -p /opt/ibm/java
+sudo mv ibm-java-s390x-sdk-8.0-3.0.bin /opt/ibm/java/ibm-java-s390x-sdk-8.0-3.0.bin
+sudo cp /<source_root>/scala-workbench/installer.properties /opt/ibm/java
+sudo chmod -R 755 /opt/ibm/java
 cd /opt/ibm/java
-./ibm-java-s390x-sdk-8.0-3.0.bin -r installer.properties
-rm -Rf /usr/lib/jvm/default-java
-mkdir -p /usr/lib/jvm/default-java
-ln -s /opt/ibm/java/* /usr/lib/jvm/default-java
-update-alternatives --install "/usr/bin/javac" "javac" "/usr/lib/jvm/default-java/bin/javac" 9999
-update-alternatives --install "/usr/bin/java" "java" "/usr/lib/jvm/default-java/bin/java" 9999
-update-alternatives --set java /usr/lib/jvm/default-java/bin/java
+sudo ./ibm-java-s390x-sdk-8.0-3.0.bin -r installer.properties
+sudo rm -Rf /usr/lib/jvm/default-java
+sudo mkdir -p /usr/lib/jvm/default-java
+sudo ln -s /opt/ibm/java/* /usr/lib/jvm/default-java
+sudo update-alternatives --install "/usr/bin/javac" "javac" "/usr/lib/jvm/default-java/bin/javac" 9999
+sudo update-alternatives --install "/usr/bin/java" "java" "/usr/lib/jvm/default-java/bin/java" 9999
+sudo update-alternatives --set java /usr/lib/jvm/default-java/bin/java
 ```
 
 ### Step 4: Install the build dependencies
 	
 ```
-apt-get -y update
-apt-get install -y bzip2 ca-certificates sudo locales git vim jed emacs build-essential python-dev unzip libsm6 pandoc libxrender1 libsnappy-java
-apt-get clean 
-rm -rf /var/lib/apt/lists/*
+sudo apt-get -y update
+sudo apt-get install -y bzip2 ca-certificates sudo locales git vim jed emacs build-essential python-dev unzip libsm6 pandoc libxrender1 libsnappy-java
+sudo apt-get clean 
+sudo rm -rf /var/lib/apt/lists/*
 ```
  
 ### Step 5: Set following Environment Variables
@@ -148,26 +148,26 @@ export LD_LIBRARY_PATH=/usr/lib/s390x-linux-gnu/
         
 ```
 cd /<source_root>/
-wget -qO - http://d3kbcqa49mib13.cloudfront.net/spark-${APACHE_SPARK_VERSION}-bin-hadoop2.6.tgz | tar -xz -C /usr/local/
+wget -qO - http://d3kbcqa49mib13.cloudfront.net/spark-${APACHE_SPARK_VERSION}-bin-hadoop2.6.tgz | sudo tar -xz -C /usr/local/
 cd /usr/local 
-ln -s spark-${APACHE_SPARK_VERSION}-bin-hadoop2.6 spark
+sudo ln -s spark-${APACHE_SPARK_VERSION}-bin-hadoop2.6 spark
 
 ```
 
 ### Step 7: Compile mesos in a different directory and copy its library in /usr/local/lib/
         
 ```
-cp libmesos.so /usr/local/lib/libmesos.so
+sudo cp libmesos.so /usr/local/lib/libmesos.so
 ```
 
 ### Step 8: Prepare System-z Patch for Spark libs
 
 ```
-mkdir -p /opt/sparkkernel
-mkdir -p /opt/ibm/zspark_skmaster/
+sudo mkdir -p /opt/sparkkernel
+sudo mkdir -p /opt/ibm/zspark_skmaster/
 cd /<source_root>/
 wget -q https://github.com/zos-spark/scala-workbench/releases/download/v1.0.0/spark-kernel-0.1.5-SNAPSHOT_zOS.zip
-unzip spark-kernel-0.1.5-SNAPSHOT_zOS.zip -d /opt/ibm/zspark_skmaster/
+sudo unzip spark-kernel-0.1.5-SNAPSHOT_zOS.zip -d /opt/ibm/zspark_skmaster/
 rm spark-kernel-0.1.5-SNAPSHOT_zOS.zip 
 ```
 
@@ -196,36 +196,36 @@ rm -f IBM_Spark_DK_1.5.2.0_zOS_s390x.tar
 ### Step 10: Replace Spark stack w/Spark-Assembly jar files from zOS Build
         
 ```
-cp /<source_root>/spark-assembly-1.5.2-hadoop2.6.0.jar /usr/local/spark/lib/spark-assembly-1.5.2-hadoop2.6.0.jar
-cp /<source_root>/spark-assembly-1.5.2-hadoop2.6.0.jar /opt/ibm/zspark_skmaster/spark-kernel/lib/spark-assembly-1.5.2-hadoop2.6.0.jar
+sudo cp /<source_root>/spark-assembly-1.5.2-hadoop2.6.0.jar /usr/local/spark/lib/spark-assembly-1.5.2-hadoop2.6.0.jar
+sudo cp /<source_root>/spark-assembly-1.5.2-hadoop2.6.0.jar /opt/ibm/zspark_skmaster/spark-kernel/lib/spark-assembly-1.5.2-hadoop2.6.0.jar
 mv /opt/ibm/zspark_skmaster/spark-kernel/* /opt/sparkkernel/
-chmod +x /opt/sparkkernel
-chmod +x /opt/sparkkernel/bin/spark-kernel
+sudo chmod +x /opt/sparkkernel
+sudo chmod +x /opt/sparkkernel/bin/spark-kernel
 ```
 
 ### Step 11: Install some more dependencies
        
 ```
-apt-get install -y libfreetype6-dev libblas-dev liblapack-dev libatlas-base-dev gfortran libpng-dev libjpeg8-dev pkg-config
-apt-get clean 
-rm -rf /var/lib/apt/lists/*
+sudo apt-get install -y libfreetype6-dev libblas-dev liblapack-dev libatlas-base-dev gfortran libpng-dev libjpeg8-dev pkg-config
+sudo apt-get clean 
+sudo rm -rf /var/lib/apt/lists/*
 ```
 
 ### Step 12: Set some permissions for user Jovyan
         
 ```
-chown -R jovyan /usr/local/lib/python3.5/
-chmod +x /usr/local/lib/python3.5/
+sudo chown -R jovyan /usr/local/lib/python3.5/
+sudo chmod +x /usr/local/lib/python3.5/
 ```
 
 ### Step 13: Install Python 3 packages, Python 2 packages and kernel spec
 
 ```
-pip install ipywidgets pandas matplotlib scipy seaborn scikit-learn virtualenv
+sudo pip install ipywidgets pandas matplotlib scipy seaborn scikit-learn virtualenv
 mkdir -p $CONDA_DIR/envs 
 cd $CONDA_DIR/envs && virtualenv python2 
 virtualenv -p /usr/bin/python2.7 python2 
-pip install ipython ipywidgets pandas matplotlib scipy seaborn scikit-learn
+sudo pip install ipython ipywidgets pandas matplotlib scipy seaborn scikit-learn
 bash $CONDA_DIR/envs/python2/bin/activate
 ```
 
@@ -243,10 +243,10 @@ cp /<source_root>/scala-workbench/template/kernel.json.template /opt/conda/share
   
 ```
 cd /<source_root>/
-apt-get install -y curl npm 
+sudo apt-get install -y curl npm 
 curl --silent --location https://deb.nodesource.com/setup_0.12 | sudo bash - 
-apt-get install --yes nodejs 
-npm install -g bower
+sudo apt-get install --yes nodejs 
+sudo npm install -g bower
 ```
 
 ### Step 16: Install dashboard layout and preview within Jupyter Notebook
@@ -254,18 +254,18 @@ npm install -g bower
 ```
 cd /<source_root>/
 python3 -m pip install ipykernel && python3 -m ipykernel install --user
-pip install notebook==4.2 
-pip install jupyter_dashboards 
+sudo pip install notebook==4.2 
+sudo pip install jupyter_dashboards 
 jupyter-dashboards quick-setup
-pip install jupyter_declarativewidgets 
+sudo pip install jupyter_declarativewidgets 
 jupyter declarativewidgets quick-setup
-pip install ipywidgets 
+sudo pip install ipywidgets 
 jupyter nbextension enable --py widgetsnbextension
-pip install jupyter_cms 
+sudo pip install jupyter_cms 
 jupyter cms quick-setup
-pip install jupyter_dashboards_bundlers 
+sudo pip install jupyter_dashboards_bundlers 
 jupyter dashboards_bundlers quick-setup
-pip install pymongo
+sudo pip install pymongo
 ```
 
 ### Step 17: Start Scala-Notebook
