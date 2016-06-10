@@ -1,6 +1,6 @@
 # Building Scala-Workbench for Ubuntu 16.04
 
-Scala Workbench be built on Ubuntu 16.04 IBM Linux on z Systems as follows :-
+The following build instructions have been tested on Ubuntu 16.04 Linux on z Systems.
 
 _**General Notes:**_ 	 
 _i) When following the steps below please use a standard permission user unless otherwise specified._
@@ -8,8 +8,6 @@ _i) When following the steps below please use a standard permission user unless 
 _ii) A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._ 
 
 ### Part 1: Build Minimal Notebook
-
-The following build instructions have been tested on Ubuntu 16.04 Linux on z Systems.
 
 ### Step 1: Install dependencies
 
@@ -33,7 +31,7 @@ git clone https://github.com/jupyter/docker-stacks
 export CONDA_DIR=/opt/conda
 export PATH=$CONDA_DIR/bin:$PATH
 export SHELL=/bin/bash
-export NB_USER=jovyan
+export NB_USER=test
 export NB_UID=1000
 export LC_ALL=en_US.UTF-8
 export LANG=en_US.UTF-8
@@ -45,20 +43,20 @@ export PATH=$PATH:/home/$NB_USER/.local/bin
 
 ### Step 4: Install Notebook
 
-* Create jovyan user with UID=1000 and in the 'users' group
+* Create test user with UID=1000 and in the 'users' group
 
 ```
 sudo useradd -m -s /bin/bash -N -u $NB_UID $NB_USER
 sudo mkdir -p /opt/conda
-sudo chown jovyan /opt/conda 
-sudo chown jovyan -R /usr/
-sudo chown jovyan -R /usr/local/lib/
-sudo chown jovyan -R /usr/local/lib/python3.5/dist-packages/ 
+sudo chown test /opt/conda 
+sudo chown test -R /usr/
+sudo chown test -R /usr/local/lib/
+sudo chown test -R /usr/local/lib/python3.5/dist-packages/ 
 ``` 
 
 * Add `en_US.UTF-8 UTF-8` line to `/etc/locale.gen` and `locale-gen` files.
 
-* Setup jovyan home directory 
+* Setup test home directory 
 
 ```
 mkdir /home/$NB_USER/work
@@ -214,7 +212,7 @@ sudo rm -rf /var/lib/apt/lists/*
 ### Step 12: Set some permissions for user Jovyan
         
 ```
-sudo chown -R jovyan /usr/local/lib/python3.5/
+sudo chown -R test /usr/local/lib/python3.5/
 sudo chmod +x /usr/local/lib/python3.5/
 ```
 
