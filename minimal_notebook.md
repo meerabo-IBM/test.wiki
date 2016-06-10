@@ -1,6 +1,6 @@
 ### Building Minimal Notebook
 
-Minimal Notebook been built and tested on Ubuntu 16.04 Linux on z Systems.
+Minimal Notebook has been built and tested on Ubuntu 16.04 Linux on z Systems.
 
 _**General Notes:**_  
 i) _When following the steps below please use a standard permission user unless otherwise specified._
@@ -48,10 +48,10 @@ export PATH=$PATH:/home/$NB_USER/.local/bin
 * Create jovyan user with UID=1000 and in the 'users' group
 
 ```
-useradd -m -s /bin/bash -N -u $NB_UID $NB_USER
-mkdir -p /opt/conda
-chown jovyan /opt/conda 
-chown jovyan -R /usr/
+sudo useradd -m -s /bin/bash -N -u $NB_UID $NB_USER
+sudo mkdir -p /opt/conda
+sudo chown jovyan /opt/conda 
+sudo chown jovyan -R /usr/
 chown jovyan -R /usr/local/lib/
 echo "en_US.UTF-8 UTF-8" > /etc/locale.gen
 echo "en_US.UTF-8 UTF-8" > locale-gen
@@ -72,7 +72,6 @@ echo "cacert=/etc/ssl/certs/ca-certificates.crt" > /home/NB_USER/.curlrc
 
 ```
 cd /tmp
-mkdir -p $CONDA_DIR
 pip3 install --upgrade pip
 export PATH=$PATH:/home/$NB_USER/.local/bin
 sudo pip install 'notebook==4.2'
@@ -93,9 +92,9 @@ sh ./start-notebook.sh
 * Add local files as late as possible to avoid cache busting
 
 ```
-cp /<source_root>/start-notebook.sh /usr/local/bin/
-cp /<source_root>/start-singleuser.sh /usr/local/bin/
-cp /<source_root>/jupyter_notebook_config.py /home/$NB_USER/.jupyter/
-chown -R $NB_USER:users /home/$NB_USER/.jupyter
+sudo cp /<source_root>/start-notebook.sh /usr/local/bin/
+sudo cp /<source_root>/start-singleuser.sh /usr/local/bin/
+sudo cp /<source_root>/jupyter_notebook_config.py /home/$NB_USER/.jupyter/
+sudo chown -R $NB_USER:users /home/$NB_USER/.jupyter
 ```
 
