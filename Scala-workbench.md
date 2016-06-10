@@ -152,10 +152,35 @@ sudo ln -s spark-${APACHE_SPARK_VERSION}-bin-hadoop2.6 spark
 
 ```
 
-### Step 7: Compile mesos in a different directory and copy its library in /usr/local/lib/
+### Step 7: Build mesos and copy its library in /usr/local/lib/
         
 ```
-sudo cp libmesos.so /usr/local/lib/libmesos.so
+sudo apt-get install -y gcc g++ patch libzypp-dev libapr1 libapr1-dev subversion libsasl2-dev python-dev libclang-dev
+cd /<source_root>/
+wget http://www.apache.org/dist/mesos/0.28.0/mesos-0.28.0.tar.gz 
+tar -zxf mesos-0.28.0.tar.gz
+cd mesos-0.28.0
+mkdir build
+cd build
+../configure
+cd /<source_root>/mesos-0.28.0/3rdparty/libprocess/3rdparty
+git clone https://gist.github.com/BennettSmith/7111094
+cat 7111094/0001-Add-generic-GCC-support-for-atomic-operations.patch >> protobuf-2.5.0.patch
+cat 7111094/0001-Add-generic-gcc-header-to-Makefile.am.patch >>protobuf-2.5.0.patch
+cd /<source_root>/mesos-0.28.0/3rdparty
+wget https://issues.apache.org/jira/secure/attachment/12570030/mt_adaptor.c.patch 
+cat mt_adaptor.c.patch >> zookeeper-3.4.5.patch
+```
+
+* Replace the content of file `/<source_root>/mesos-0.28.0/3rdparty/leveldb-1.4.patch` by the content of this [link](https://github.com/meerabo-IBM/test/wiki/leveldb.patch)
+
+* Add the  include statement `#include <syscall.h>` in file mesos-0.28.0/src/linux/fs.cpp
+
+* Build mesos 
+```
+cd /<source_root>/mesos-0.28.0/build
+make
+cp /<source_root>/mesos-0.28.0/build/src/.libs/libmesos.so /usr/local/lib/
 ```
 
 ### Step 8: Prepare System-z Patch for Spark libs
