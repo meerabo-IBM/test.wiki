@@ -209,7 +209,7 @@ sudo apt-get clean
 sudo rm -rf /var/lib/apt/lists/*
 ```
 
-### Step 12: Set some permissions for user Jovyan
+### Step 12: Set some permissions for user test
         
 ```
 sudo chown -R test /usr/local/lib/python3.5/
