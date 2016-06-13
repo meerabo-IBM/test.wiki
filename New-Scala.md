@@ -30,6 +30,7 @@ _**Note:**_ Add `test` user to `/etc/sudoers` file.
 ### Step 3: Install dependencies
 
 ```
+sudo apt-get update
 sudo apt-get install -y python3-pip python3-dev wget git 
 ```
 
@@ -43,9 +44,9 @@ export LC_ALL=en_US.UTF-8
 export LANG=en_US.UTF-8
 export LANGUAGE=en_US.UTF-8
 export DEBIAN_FRONTEND noninteractive
-export PATH=$PATH:/home/$NB_USER/.local/bin
 export NB_USER=test
 export NB_UID=1000
+export PATH=$PATH:/home/$NB_USER/.local/bin
 ```
 ### Step 5: Checkout docker stacks, prerequisite to build Minimal notebook
 
@@ -78,24 +79,27 @@ mkdir /home/$NB_USER/.local
 
 ```
 cd /tmp
-sudo pip3 install --upgrade pip
-sudo pip install 'notebook==4.2'
+pip3 install --upgrade pip
+
+su - root
+pip install 'notebook==4.2'
 ```
       
 * Install JupyterHub to get the jupyterhub-singleuser startup script
 ``` 
-sudo pip install 'jupyterhub==0.5'
+pip install 'jupyterhub==0.5'
 ```
 
 * Add local files as late as possible to avoid cache busting
 
 ```
-sudo cp /<source_root>/docker-stacks/base-notebook/start-notebook.sh /usr/local/bin/
-sudo cp /<source_root>/docker-stacks/base-notebook/start-singleuser.sh /usr/local/bin/
-sudo cp /<source_root>/docker-stacks/base-notebook/jupyter_notebook_config.py /home/$NB_USER/.jupyter/
-sudo chown -R $NB_USER:users /home/$NB_USER/.jupyter
+cp /<source_root>/docker-stacks/base-notebook/start-notebook.sh /usr/local/bin/
+cp /<source_root>/docker-stacks/base-notebook/start-singleuser.sh /usr/local/bin/
+cp /<source_root>/docker-stacks/base-notebook/jupyter_notebook_config.py /home/$NB_USER/.jupyter/
+chown -R $NB_USER:users /home/$NB_USER/.jupyter
 ```
 
+su - jovyan
 
 ### Part 2: Build Scala Workbench
 
@@ -252,7 +256,7 @@ sudo chmod +x /usr/local/lib/python3.5/
 ### Step 13: Install Python 3 packages, Python 2 packages and kernel spec
 
 ```
-sudo pip install ipywidgets pandas matplotlib scipy seaborn scikit-learn virtualenv
+pip install ipywidgets pandas matplotlib scipy seaborn scikit-learn virtualenv
 sudo mkdir -p $CONDA_DIR/envs 
 cd $CONDA_DIR/envs && sudo virtualenv python2 
 sudo virtualenv -p /usr/bin/python2.7 python2 
