@@ -9,7 +9,7 @@ _ii) A directory `/<source_root>/` will be referred to in these instructions, th
 
 ### Part 1: Build Minimal Notebook
 
-### Step 2: Install dependencies
+### Step 1: Install dependencies
 
 ```
 apt-get update
@@ -17,57 +17,48 @@ apt-get install -y sudo locales-all vim
 apt-get clean
 rm -rf /var/lib/apt/lists/*
 ```
-
-
-### Step 1: Set environment variables 
+### Step 2: Set environment variables and add test user with UID=1000 and in the 'users' group
 
 ```    
+export NB_USER=test
+export NB_UID=1000
+useradd -m -s /bin/bash -N -u $NB_UID $NB_USER 
+su - test
+```        
+_**Note:**_ Add `test` user to `/etc/sudoers` file.
+
+### Step 3: Install dependencies
+
+```
+sudo apt-get install -y python3-pip python3-dev wget git 
+```
+
+### Step 4: Set environment variables on `test` user
+
+```
 export CONDA_DIR=/opt/conda
 export PATH=$CONDA_DIR/bin:$PATH
 export SHELL=/bin/bash
-export NB_USER=test
-export NB_UID=1000
 export LC_ALL=en_US.UTF-8
 export LANG=en_US.UTF-8
 export LANGUAGE=en_US.UTF-8
 export DEBIAN_FRONTEND noninteractive
 export PATH=$PATH:/home/$NB_USER/.local/bin
-
-```        
-
-### Step 2: Install dependencies
-
+export NB_USER=test
+export NB_UID=1000
 ```
-sudo apt-get update
-sudo apt-get install -y python3-pip python3-dev wget git 
-sudo apt-get clean
-sudo rm -rf /var/lib/apt/lists/*
-```
-### Step x: switch user to test.
-```
-useradd -m -s /bin/bash -N -u $NB_UID $NB_USER 
-sudo su - test
-```
-### Step 3: Checkout docker stacks, prerequisite to build Minimal notebook
+### Step 5: Checkout docker stacks, prerequisite to build Minimal notebook
 
 ```
 cd /<source_root>/
 git clone https://github.com/jupyter/docker-stacks
 ```
 
-### Step 4: Install Notebook
-
-* Create test user with UID=1000 and in the 'users' group
+### Step 6: Install Notebook
 
 ```
-sudo useradd -m -s /bin/bash -N -u $NB_UID $NB_USER
 sudo mkdir -p /opt/conda
 sudo chown test /opt/conda 
-
-
-
-sudo chown test -R /usr/
-sudo chown test -R /usr/local/lib/
 sudo chown test -R /usr/local/lib/python3.5/dist-packages/ 
 ``` 
 
@@ -143,7 +134,7 @@ sudo update-alternatives --set java /usr/lib/jvm/default-java/bin/java
 	
 ```
 sudo apt-get -y update
-sudo apt-get install -y bzip2 ca-certificates sudo locales git vim jed emacs build-essential python-dev unzip libsm6 pandoc libxrender1 libsnappy-java
+sudo apt-get install -y bzip2 ca-certificates sudo locales git vim jed emacs build-essential python-dev unzip libsm6 openjdk-8-jdk pandoc libxrender1 libsnappy-java
 sudo apt-get clean 
 sudo rm -rf /var/lib/apt/lists/*
 ```
@@ -172,7 +163,7 @@ sudo ln -s spark-${APACHE_SPARK_VERSION}-bin-hadoop2.6 spark
 ### Step 7: Build mesos and copy its library in /usr/local/lib/
         
 ```
-sudo apt-get install -y gcc g++ patch libzypp-dev libapr1 libapr1-dev subversion libsasl2-dev python-dev libclang-dev
+sudo apt-get install -y gcc g++ patch libzypp-dev libapr1 libapr1-dev subversion libsasl2-dev python-dev libclang-dev 
 cd /<source_root>/
 wget http://www.apache.org/dist/mesos/0.28.0/mesos-0.28.0.tar.gz 
 tar -zxf mesos-0.28.0.tar.gz
@@ -278,6 +269,9 @@ Change TMP_SPARK_HOST and TMP_SPARK_PORT mentioned in /<source_root>/scala-workb
 ```
 sudo mkdir -p /opt/conda/share/jupyter/kernels/scala
 sudo cp /<source_root>/scala-workbench/template/kernel.json.template /opt/conda/share/jupyter/kernels/scala/kernel.json
+sudo mkdir -p /home/$NB_USER/.ipython/kernels/scala/ 
+sudo cp /<source_root>/scala-workbench/template/kernel.json.template /home/jovyan/.ipython/kernels/scala/kernel.json
+
 ```
 
 ### Step 15: Install npm and bower
