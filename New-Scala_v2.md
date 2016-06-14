@@ -260,7 +260,7 @@ pip install ipywidgets pandas matplotlib scipy seaborn scikit-learn virtualenv
 sudo mkdir -p $CONDA_DIR/envs 
 cd $CONDA_DIR/envs && sudo virtualenv python2 
 sudo virtualenv -p /usr/bin/python2.7 python2 
-sudo pip install ipython ipywidgets pandas matplotlib scipy seaborn scikit-learn
+pip install ipython ipywidgets pandas matplotlib scipy seaborn scikit-learn
 bash $CONDA_DIR/envs/python2/bin/activate
 ```
 
@@ -274,7 +274,7 @@ Change TMP_SPARK_HOST and TMP_SPARK_PORT mentioned in /<source_root>/scala-workb
 sudo mkdir -p /opt/conda/share/jupyter/kernels/scala
 sudo cp /<source_root>/scala-workbench/template/kernel.json.template /opt/conda/share/jupyter/kernels/scala/kernel.json
 sudo mkdir -p /home/$NB_USER/.ipython/kernels/scala/ 
-sudo cp /<source_root>/scala-workbench/template/kernel.json.template /home/jovyan/.ipython/kernels/scala/kernel.json
+sudo cp /<source_root>/scala-workbench/template/kernel.json.template /home/$NB_USER/.ipython/kernels/scala/kernel.json
 
 ```
 
