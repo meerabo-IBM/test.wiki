@@ -349,6 +349,9 @@ CMD ["start-notebook.sh"]
 cd /<source_root>/
 git clone https://github.com/zos-spark/scala-workbench
 ```
+
+* docker-compose.yml
+
 ```shell
 # (c) Copyright IBM Corp. 2016.  All Rights Reserved.
 # Distributed under the terms of the Modified BSD License.
