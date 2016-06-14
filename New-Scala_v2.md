@@ -182,7 +182,6 @@ cd /<source_root>/mesos-0.28.0/3rdparty/libprocess/3rdparty
 git clone https://gist.github.com/BennettSmith/7111094
 cat 7111094/0001-Add-generic-GCC-support-for-atomic-operations.patch >> protobuf-2.5.0.patch
 cat 7111094/0001-Add-generic-gcc-header-to-Makefile.am.patch >>protobuf-2.5.0.patch
-
 cd /<source_root>/mesos-0.28.0/build/3rdparty/zookeeper-3.4.5/src/c
 wget https://issues.apache.org/jira/secure/attachment/12570030/mt_adaptor.c.patch
 patch src/mt_adaptor.c mt_adaptor.c.patch
