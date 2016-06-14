@@ -165,7 +165,7 @@ ln -s spark-${APACHE_SPARK_VERSION}-bin-hadoop2.6 spark
 ### Step 7: Build mesos and copy its library in /usr/local/lib/
         
 ```
-apt-get install -y gcc g++ patch libzypp-dev libapr1 libapr1-dev subversion libsasl2-dev python-dev libclang-dev 
+apt-get install -y tar wget git build-essential python-dev openjdk-8-jdk libcurl4-nss-dev libsasl2-dev libsasl2-modules maven libapr1-dev libsvn-dev zlib1g-dev libssl-dev
 cd /<source_root>/
 wget http://mirror.fibergrid.in/apache/maven/maven-3/3.3.9/binaries/apache-maven-3.3.9-bin.tar.gz
 tar zxvf apache-maven-3.3.9-bin.tar.gz
