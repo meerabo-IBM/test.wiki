@@ -307,10 +307,74 @@ jupyter cms quick-setup
 pip install jupyter_dashboards_bundlers 
 jupyter dashboards_bundlers quick-setup
 pip install pymongo
+su - test
 ```
 
-### Step 17: Start Scala-Notebook
-   
+### Part 3: Start scala-workbench in a docker container
+
+_**Note:**_ Below steps are performed on host.
+
+### Step 1: Commit docker container
+
 ```
-start-notebook.sh --port=8888
+docker commit <container_id> <Image_name>
+```
+
+### Step 2: Run below Dockerfile using following command
+
+```
+docker build --tag scala_workbench .
+```
+_**Note:**_  Use image_name with image generated from step 1.
+* Dockerfile
+
+```shell
+FROM <image_name>:latest
+USER jovyan
+
+ENV SPARK_HOME /usr/local/spark
+ENV R_LIBS_USER $SPARK_HOME/R/lib
+ENV PYTHONPATH $SPARK_HOME/python:$SPARK_HOME/python/lib/py4j-0.8.2.1-src.zip
+ENV MESOS_NATIVE_LIBRARY /usr/local/lib/libmesos.so
+
+EXPOSE 8888
+WORKDIR /home/jovyan/work
+ENTRYPOINT ["bash", "--"]
+CMD ["start-notebook.sh"]
+```
+
+### Step 3: Clone scala-workbench source and replace docker-compose.yml file with below content
+
+```
+cd /<source_root>/
+git clone https://github.com/zos-spark/scala-workbench
+```
+```shell
+# (c) Copyright IBM Corp. 2016.  All Rights Reserved.
+# Distributed under the terms of the Modified BSD License.
+
+version: "2"
+
+services:
+  notebook:
+    image: scala_workbench:latest
+    container_name: scala_container
+    command: >
+      start-notebook.sh
+      --port=${WORKBOOK_PORT}
+    network_mode: "host"
+    environment:
+      IBM_JAVA_OPTIONS: "-Dlog4j.configurationFile=/home/test/work/log4j.properties"
+    volumes:
+      - "work:/home/test/work"
+volumes:
+  work:
+```
+
+### Step 4: Set SPARK_HOST and start notebook in scala container
+_**Note:**_ Follow docker compose steps from [link](https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-compose-on-ubuntu-14-04) if it is not installed.
+```
+cd /<source_root>/scala-workbench/
+export SPARK_HOST=<spark_master_ip_address>
+./start.sh
 ```
