@@ -79,7 +79,7 @@ mkdir /home/$NB_USER/.local
 
 ```
 cd /tmp
-pip3 install --upgrade pip
+sudo pip3 install --upgrade pip
 
 su - root
 pip install 'notebook==4.2'
@@ -98,8 +98,6 @@ cp /<source_root>/docker-stacks/base-notebook/start-singleuser.sh /usr/local/bin
 cp /<source_root>/docker-stacks/base-notebook/jupyter_notebook_config.py /home/$NB_USER/.jupyter/
 chown -R $NB_USER:users /home/$NB_USER/.jupyter
 ```
-
-su - jovyan
 
 ### Part 2: Build Scala Workbench
 
