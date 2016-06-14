@@ -169,6 +169,9 @@ sudo ln -s spark-${APACHE_SPARK_VERSION}-bin-hadoop2.6 spark
 ```
 sudo apt-get install -y gcc g++ patch libzypp-dev libapr1 libapr1-dev subversion libsasl2-dev python-dev libclang-dev 
 cd /<source_root>/
+wget http://mirror.fibergrid.in/apache/maven/maven-3/3.3.9/binaries/apache-maven-3.3.9-bin.tar.gz
+tar zxvf apache-maven-3.3.9-bin.tar.gz
+export PATH=/<source_root>/apache-maven-3.3.9/bin:$PATH
 wget http://www.apache.org/dist/mesos/0.28.0/mesos-0.28.0.tar.gz 
 tar -zxf mesos-0.28.0.tar.gz
 cd mesos-0.28.0
@@ -179,9 +182,10 @@ cd /<source_root>/mesos-0.28.0/3rdparty/libprocess/3rdparty
 git clone https://gist.github.com/BennettSmith/7111094
 cat 7111094/0001-Add-generic-GCC-support-for-atomic-operations.patch >> protobuf-2.5.0.patch
 cat 7111094/0001-Add-generic-gcc-header-to-Makefile.am.patch >>protobuf-2.5.0.patch
-cd /<source_root>/mesos-0.28.0/3rdparty
-wget https://issues.apache.org/jira/secure/attachment/12570030/mt_adaptor.c.patch 
-cat mt_adaptor.c.patch >> zookeeper-3.4.5.patch
+
+cd /<source_root>/mesos-0.28.0/build/3rdparty/zookeeper-3.4.5/src/c
+wget https://issues.apache.org/jira/secure/attachment/12570030/mt_adaptor.c.patch
+patch src/mt_adaptor.c mt_adaptor.c.patch
 ```
 
 * Replace the content of file `/<source_root>/mesos-0.28.0/3rdparty/leveldb-1.4.patch` by the content of this [link](https://github.com/meerabo-IBM/test/wiki/leveldb.patch)
