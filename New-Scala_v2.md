@@ -34,7 +34,7 @@ sudo apt-get update
 sudo apt-get install -y python3-pip python3-dev wget git 
 ```
 
-### Step 4: Set environment variables on `test` user
+### Step 4: Set environment variables for logged in user (e.g. root, test)
 
 ```
 export CONDA_DIR=/opt/conda
