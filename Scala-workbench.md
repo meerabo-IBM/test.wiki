@@ -330,7 +330,7 @@ _**Note:**_  Use image_name with image generated from step 1.
 
 ```shell
 FROM <image_name>:latest
-USER jovyan
+USER test
 
 ENV SPARK_HOME /usr/local/spark
 ENV R_LIBS_USER $SPARK_HOME/R/lib
@@ -338,7 +338,7 @@ ENV PYTHONPATH $SPARK_HOME/python:$SPARK_HOME/python/lib/py4j-0.8.2.1-src.zip
 ENV MESOS_NATIVE_LIBRARY /usr/local/lib/libmesos.so
 
 EXPOSE 8888
-WORKDIR /home/jovyan/work
+WORKDIR /home/test/work
 ENTRYPOINT ["bash", "--"]
 CMD ["start-notebook.sh"]
 ```
