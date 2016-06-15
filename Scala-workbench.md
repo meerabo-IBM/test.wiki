@@ -165,6 +165,7 @@ ln -s spark-${APACHE_SPARK_VERSION}-bin-hadoop2.6 spark
 ### Step 7: Build mesos and copy its library in /usr/local/lib/
         
 ```
+export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-s390x/
 apt-get install -y tar wget git build-essential python-dev openjdk-8-jdk libcurl4-nss-dev libsasl2-dev libsasl2-modules maven libapr1-dev libsvn-dev zlib1g-dev libssl-dev
 cd /<source_root>/
 wget http://mirror.fibergrid.in/apache/maven/maven-3/3.3.9/binaries/apache-maven-3.3.9-bin.tar.gz
@@ -277,7 +278,7 @@ bash $CONDA_DIR/envs/python2/bin/activate
 ### Step 14: Create Scala Spark kernel spec
 
 _**Note:**_
-Change TMP_SPARK_HOST and TMP_SPARK_PORT mentioned in /<source_root>/scala-workbench/template/kernel.json.template to required spark master host IP address and it's port number.
+Change TMP_SPARK_HOST and TMP_SPARK_PORT mentioned in `/<source_root>/scala-workbench/template/kernel.json.template` to required spark master host IP address and it's port number. Also change user name jovyan to test mentioned in the kernel.json.template file.
  
 ```
 mkdir -p /opt/conda/share/jupyter/kernels/scala
