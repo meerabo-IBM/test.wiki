@@ -339,6 +339,9 @@ _**Note:**_  Use image_name with image generated from step 1.
 
 ```shell
 FROM <image_name>:latest
+USER root
+RUN chown -R test:users /home/test/.jupyter
+RUN chown -R test:users /home/test/.ipython
 USER test
 
 ENV SPARK_HOME /usr/local/spark
