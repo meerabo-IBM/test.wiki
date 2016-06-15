@@ -180,17 +180,24 @@ cd /<source_root>/mesos-0.28.0/3rdparty/libprocess/3rdparty
 git clone https://gist.github.com/BennettSmith/7111094
 cat 7111094/0001-Add-generic-GCC-support-for-atomic-operations.patch >> protobuf-2.5.0.patch
 cat 7111094/0001-Add-generic-gcc-header-to-Makefile.am.patch >>protobuf-2.5.0.patch
-cd /<source_root>/mesos-0.28.0/build/3rdparty/zookeeper-3.4.5/src/c
-wget https://issues.apache.org/jira/secure/attachment/12570030/mt_adaptor.c.patch
-patch src/mt_adaptor.c mt_adaptor.c.patch
 ```
 
 * Replace the content of file `/<source_root>/mesos-0.28.0/3rdparty/leveldb-1.4.patch` by the content of this [link](https://github.com/meerabo-IBM/test/wiki/leveldb.patch)
 
 * Add the  include statement `#include <syscall.h>` in file mesos-0.28.0/src/linux/fs.cpp
 
-* Build mesos 
+* Run make command
+_**Note:**_ This make command will fail and throw some error related to `zookeeper`.
 ```
+cd /<source_root>/mesos-0.28.0/build
+make
+```
+
+* Apply patch and build mesos again
+```
+cd /<source_root>/mesos-0.28.0/build/3rdparty/zookeeper-3.4.5/src/c
+wget https://issues.apache.org/jira/secure/attachment/12570030/mt_adaptor.c.patch 
+patch src/mt_adaptor.c mt_adaptor.c.patch
 cd /<source_root>/mesos-0.28.0/build
 make
 cp /<source_root>/mesos-0.28.0/build/src/.libs/libmesos.so /usr/local/lib/
