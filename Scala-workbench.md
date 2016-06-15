@@ -184,7 +184,7 @@ cat 7111094/0001-Add-generic-gcc-header-to-Makefile.am.patch >>protobuf-2.5.0.pa
 
 * Replace the content of file `/<source_root>/mesos-0.28.0/3rdparty/leveldb-1.4.patch` by the content of this [link](https://github.com/meerabo-IBM/test/wiki/leveldb.patch)
 
-* Add the  include statement `#include <syscall.h>` in file mesos-0.28.0/src/linux/fs.cpp
+* Add the  include statement `#include <syscall.h>` in file `/<source_root>/mesos-0.28.0/src/linux/fs.cpp`
 
 * Run make command
 
