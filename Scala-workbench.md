@@ -195,8 +195,6 @@ make
 ```
 
 * Apply patch and build mesos again
-
-_**Note:**_ If `libmesos.so` is a soft-link then copy its actual file where it is pointing to.  
 ```
 cd /<source_root>/mesos-0.28.0/build/3rdparty/zookeeper-3.4.5/src/c
 wget https://issues.apache.org/jira/secure/attachment/12570030/mt_adaptor.c.patch 
