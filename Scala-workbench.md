@@ -187,6 +187,7 @@ cat 7111094/0001-Add-generic-gcc-header-to-Makefile.am.patch >>protobuf-2.5.0.pa
 * Add the  include statement `#include <syscall.h>` in file mesos-0.28.0/src/linux/fs.cpp
 
 * Run make command
+
 _**Note:**_ This make command will fail and throw some error related to `zookeeper`.
 ```
 cd /<source_root>/mesos-0.28.0/build
