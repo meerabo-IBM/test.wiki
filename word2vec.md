@@ -8,7 +8,7 @@ i) When following the steps below please use a standard permission user unless o
 
 ii) A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it.
 
-### Building Doxygen
+### Building word2vec
 
 1. Install standard utilities, packages and platform specific dependencies
 
@@ -29,13 +29,7 @@ ii) A directory `/<source_root>/` will be referred to in these instructions, thi
     sudo apt-get install -y git gcc make wget tar unzip
     ```
  
-2. Set environment variables 
-
-   ```	
-    ENV PATH=$PATH:/<source_root>/word2vec/trunk/
-   ```
-
-3. Create a working directory and download word2vec source code 
+2. Create a working directory and download word2vec source code 
 
    ```
     mkdir /<source_root>/
@@ -44,22 +38,29 @@ ii) A directory `/<source_root>/` will be referred to in these instructions, thi
     unzip source-archive.zip
    ```
 
-4. Build word2vec 
+3. Build word2vec 
 
    ```
     cd word2vec/trunk
     make CFLAGS="-lm -pthread -O3 -Wall -funroll-loops"
    ```
-5. Test word2vec using demo scripts  
+
+4. Set environment variables 
+
+   ```	
+    export PATH=$PATH:/<source_root>/word2vec/trunk/
+   ```
+
+5. Test word2vec using demo scripts  (Enter test corpus as input and get word vectors as output, e.g. Input=france)
 
    ```
     ./demo-word.sh
     ./demo-phrases.sh
    ```
-9. Run word2vec binary
+9. Run word2vec binary (The word2vec tool takes a text corpus as input and produces the word vectors as output.)
 
    ```
-    ./word2vec
+    word2vec
    ```  
 
 ### References:
