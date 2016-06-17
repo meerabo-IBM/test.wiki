@@ -23,7 +23,7 @@ ii) A directory `/<source_root>/` will be referred to in these instructions, thi
     sudo zypper install -y git gcc make wget tar unzip
     ```
 
-    UBUNTU 16.04
+    Ubuntu 16.04
     ```
     sudo apt-get update
     sudo apt-get install -y git gcc make wget tar unzip
@@ -52,18 +52,19 @@ ii) A directory `/<source_root>/` will be referred to in these instructions, thi
    ```
 
 5. Test word2vec using demo scripts 
-
-    _**Note:**_ Enter test corpus as input and get word vectors as output, e.g. Input=france
+    
    ```
     ./demo-word.sh
     ./demo-phrases.sh
    ```
+    _**Note:**_ Enter test corpus as input and get word vectors as output, e.g. Input=france
 6. Run word2vec binary
 
-    _**Note:**_ The word2vec tool takes a text corpus as input and produces the word vectors as output.
+    
    ```
     word2vec
    ```  
+    _**Note:**_ The word2vec tool takes a text corpus as input and produces the word vectors as output.
 
 ### References:
 https://code.google.com/archive/p/word2vec/
