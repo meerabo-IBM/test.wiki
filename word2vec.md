@@ -48,17 +48,19 @@ ii) A directory `/<source_root>/` will be referred to in these instructions, thi
 4. Set environment variables 
 
    ```	
-    export PATH=$PATH:/<source_root>/word2vec/trunk/
+    export PATH=$PATH:/<source_root>/word2vec/trunk
    ```
 
-5. Test word2vec using demo scripts  (Enter test corpus as input and get word vectors as output, e.g. Input=france)
+5. Test word2vec using demo scripts 
 
+    _**Note:**_ Enter test corpus as input and get word vectors as output, e.g. Input=france
    ```
     ./demo-word.sh
     ./demo-phrases.sh
    ```
-9. Run word2vec binary (The word2vec tool takes a text corpus as input and produces the word vectors as output.)
+6. Run word2vec binary
 
+    _**Note:**_ The word2vec tool takes a text corpus as input and produces the word vectors as output.
    ```
     word2vec
    ```  
