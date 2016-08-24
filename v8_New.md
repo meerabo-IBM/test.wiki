@@ -254,12 +254,12 @@ _**General Notes:**_
     sudo cp -vR include/* /usr/include/
     ``` 
 
-    For V8 3.28 change following file permissions to 644
+    For V8 3.28 change the file permissions of the following files to 644
 
     *  /usr/include/libplatform/libplatform.h
     *  /usr/include/v8*h
 
-    For V8 3.14 change following file permissions to 644
+    For V8 3.14 change the file permissions of the following files to 644
 
     * /usr/include/v8*h
 
