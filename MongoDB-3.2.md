@@ -1,97 +1,128 @@
-# Building MongoDB 3.2
+[MongoDB](http://mongodb.org/) 3.2.0 has been ported to Linux on IBM z Systems. The following build instructions have been tested on RHEL 7.1 and SLES 12.
 
-MongoDB can be built for a Linux on z System running RHEL 7.1/6.6 and SLES 12/11 by following the instructions below. Note that V8z will also need to be built, as referenced below. These instructions have been used to successfully build version 3.2.0 of MongoDB.
+## Building MongoDB
 
-**NOTE:** When following the steps below please use a standard permission user unless otherwise specified. It's suggested that you create a new working directory from which to execute the instructions below (unless otherwise specified).
+1. Building MongoDB requires a lot of disk space. Before attempting the build, ensure that you have 30GB of free space. You will also need root access to perform some of the steps below, e.g. installing libraries into system locations.
 
-1.	Install the build time dependencies 
+2. Building MongoDB requires SCons. On RHEL 7, download scons-2.3.4-1.noarch.rpm from [SCons project page](http://prdownloads.sourceforge.net/scons/scons-2.3.4-1.noarch.rpm) and install it like this:
 
-		On RHEL systems:
+        rpm -i scons-2.3.4-1.noarch.rpm
 
-		yum install -y gcc gcc-c++ git make python subversion git tar python-setuptools.noarch wget
+   When building on SLES 12, SCons is included in the SLES 12 SDK, and can be installed from the DVD or online repository like this:
 
-		On SLES systems:
+        sudo zypper install scons
 
-		zypper install -y gcc gcc-c++ git make python subversion git tar python-setuptools wget
+3. Clone the latest MongoDB 3.2 branch from our GitHub repo, which includes the changes for big-endian platforms.
 
-2.	MongoDB includes V8 3.12 in its source tree, but that version does not support IBM z Systems, so it will need to be linked with a version of V8 that has been ported to z.Fetch the V8z code from the 3.14-s390 branch, build the 64-bit libv8.so, and install it into the normal system locations, usually under /usr/lib/ or /usr/lib64/.See this article for complete instructions: [Building V8 libraries](https://github.com/linux-on-ibm-z/docs/wiki/Building-V8-libraries).
-	   
+        git clone https://github.com/linux-on-ibm-z/mongo mongo
+        cd mongo
+        git checkout v3.2-s390
 
-3.	Building MongoDB requires SCons. Download scons-2.3.1-1.noarch.rpm from SCons 2.3.1 Downloads and install it like this:
+4. In the mongo/ directory, create a file named version.json with the following content:
 
-		wget -O scons-2.3.1-1.noarch.rpm  http://sourceforge.net/projects/scons/files/scons/2.3.1/scons-2.3.1-1.noarch.rpm/download 
-		rpm -i scons-2.3.1-1.noarch.rpm
+   ```json
+   { "version": "3.2.0", "githash": "b80311d7fcfaae95c434ade551949921925234e6" }
+   ```
 
-        
-4.	Install pip-6.1.1		
-		
-		wget -O pip-6.1.1.tar.gz https://pypi.python.org/packages/source/p/pip/pip-6.1.1.tar.gz && tar -xvf pip-6.1.1.tar.gz && cd pip-6.1.1 && python setup.py install
-		  
-		  
-5.	Clone the latest MongoDB port for Power, which includes the changes for big-endian platforms. Then change into the mongo directory.
+   This helps prevent a unit test from failing due to the introduction of [this upstream change](https://github.com/linux-on-ibm-z/mongo/commit/457246ef9b013b30cafa4bb45125dc2e4193d6c2).
 
-        cd /<mongo_src_root>/
-		git clone https://github.com/ibmsoe/mongo mongo
-		cd mongo
-		git fetch
-		git checkout v3.2.0
-		
-6.	In order to use the V8 APIs in libv8.so, MongoDB requires the corresponding V8 headers.If you did not install the V8 header files in a system location (e.g. /usr/include/ or /usr/local/include/), copy them from the v8z/include directory into mongo/src/.
-		
-		cp <v8z-path>/include/*.h /<mongo_src_root>/mongo/src/
+5. In the mongo/ directory, execute the following command to build MongoDB:
 
+        scons --opt --allocator=system all
 
+## Building MongoDB tools
 
-7.  In the mongo/ directory, execute the following to build:
-	(64-bit)
-		
-		cd /<mongo_src_root>/mongo
-		scons --64 --usev8 --use-system-v8 all
+1. Since version 3.0, tools such as mongodump, mongoexport, mongoimport and mongorestore have been rewritten in Go and moved to a different GitHub repository. Clone the source code and check out release master-branch:
 
-	You can replace "all" with specific targets you are interested in building, e.g. mongo, mongod, etc.
-		
-		
+        git clone https://github.com/mongodb/mongo-tools
+        cd mongo-tools
+        git checkout r3.2.0
 
-8.	The binaries will be output in the mongo directory. To install them properly, execute these commands:
+2. Install gccgo according to the instructions in [[Building gccgo]].
 
-		for i in bsondump mongo mongobridge mongod mongodump \
-			mongoexport mongofiles mongoimport mongooplog \
-			mongoperf mongorestore mongos mongostat mongotop ; do
-			strip $i
-			cp $i /usr/local/bin/
-			chmod 755 /usr/local/bin/$i
-		done
-		
-9.	General purpose smoke tests are available from MongoDB Tests and may be used to validate the MongoDB build as follows:
+3. Make sure the gccgo executables are in your search path:
 
-	  1.Clone a recent version of pymongo
+        export PATH=/opt/gccgo/bin:$PATH
+        export LD_LIBRARY_PATH=/opt/gccgo/lib64:$LD_LIBRARY_PATH
 
-			
-		git clone git://github.com/mongodb/mongo-python-driver.git pymongo
-		cd pymongo
-		git checkout v2.6
-			
+   (This will change your default GCC version to 6.0. If you need to build MongoDB again, the PATH variable needs to be changed back to pick up GCC 4.8.x to before re-building MongoDB.)
 
-	  2.Install pymongo by running the following command
+4. Edit the script mongo-tools/build.sh to insert a gccgo flag into the `go build` command on line 22:
 
-		python setup.py install
+    <pre>
+go build -o "bin/$i" <b><i>-gccgoflags '-static-libgo'</i></b> -ldflags ...
+</pre>
 
-	  3.To run all tests it's suggested that you create and run a shell script such as the following:
+5. Run the script to build MongoDB tools:
 
-		echo '#!/bin/bash' > run_smoke_tests.sh
-		echo 'mkdir -p smoke_logs' >> run_smoke_tests.sh
-		echo 'find jstests/core -name "*.js" | sort | \' >> run_smoke_tests.sh
-		echo 'while read -r line ; do' >> run_smoke_tests.sh
-		echo '    dname=`dirname $line`' >> run_smoke_tests.sh
-		echo '    fname=`basename $line`' >> run_smoke_tests.sh
-		echo '    echo `date` "$line" >> smoke_logs/smoke_list.log' >> run_smoke_tests.sh
-		echo '    rm -r /data/db/*' >> run_smoke_tests.sh
-		echo '    mkdir -p smoke_logs/$dname' >> run_smoke_tests.sh
-		echo '    python buildscripts/smoke.py --mode=files $dname/$fname &> smoke_logs/$dname/$fname.log' >> run_smoke_tests.sh
-		echo 'done' >> run_smoke_tests.sh
-		chmod +x run_smoke_tests.sh
-		./run_smoke_tests.sh &
+        cd mongo-tools
+        ./build.sh
 
-	The above script will write a log of each test into smoke_logs/jstests/core/ which will indicate whether the test succeeded. It assumes that you are using the default db directory /data/db which it clears between tests and it will log the start time for each test in smoke_logs/smoke_list.log.
+## Testing (Optional)
 
+1. To run self-verifying tests, two Python modules [PyMongo](http://api.mongodb.org/python/current/) and [PyYAML](http://pyyaml.org/wiki/PyYAML) must be installed.
 
+   To check if you have those two modules installed, run:
+
+        python -c "import pymongo; import yaml"
+
+   If both modules are installed already, nothing will be printed to the console. Otherwise, the console will print an error message, such as "No module named yaml" or "No module named pymongo".
+
+   To install PyMongo on RHEL 7 or SLES 12, build the driver from source:
+
+        git clone git://github.com/mongodb/mongo-python-driver.git pymongo
+        cd pymongo
+        python setup.py install
+
+   PyYAML should be included in RHEL 7 by default. In case you do not have PyYAML installed, install it with YUM:
+
+        sudo yum install PyYAML
+
+   To install PyYAML on SLES 12, build it from source:
+
+        git clone https://github.com/yaml/pyyaml.git
+        cd pyyaml
+        python setup.py install
+
+2. There are 3 main categories of tests:
+
+   * JavaScript integration tests
+   * "New-style" C++ unit tests
+   * "Old-style" (deprecating) C++ dbtests
+
+   To run JavaScript integeration tests:
+
+        cd mongo
+        python buildscripts/resmoke.py --suites=core
+
+   To run C++ unit tests:
+
+        cd mongo
+        python buildscripts/resmoke.py --suites=unittests
+
+   To run C++ dbtests:
+
+        cd mongo
+        ./dbtest
+
+   More details about testing can be found at [MongoDB Manual](https://docs.mongodb.org/manual/contributors/tutorial/test-the-mongodb-server/).
+
+## Installation
+
+The binaries will be output in the mongo/ and mongo-tools/bin/ directories. To install them properly, execute these commands:
+
+    for i in mongo mongobridge mongod mongoperf mongos ; do
+        cp mongo/$i /usr/local/bin/
+        chmod 755 /usr/local/bin/$i
+    done
+
+    for i in mongodump mongoexport mongofiles mongoimport \
+            mongooplog mongorestore mongostat mongotop ; do
+        cp mongo-tools/bin/$i /usr/local/bin/
+        chmod 755 /usr/local/bin/$i
+    done
+
+## References
+
+- [MongoDB 3.2 manual](http://docs.mongodb.org/manual/)
+- [More information on running MongoDB for the first time](http://docs.mongodb.org/manual/tutorial/install-mongodb-on-linux/#run-mongodb)
