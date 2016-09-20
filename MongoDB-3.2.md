@@ -23,6 +23,8 @@
         ./configure         --prefix="/opt/gcc"         --enable-shared --with-system-zlib --enable-threads=posix         --enable-__cxa_atexit --enable-checking --enable-gnu-indirect-function         --enable-languages="c,c++" --disable-bootstrap
         make
         sudo make install
+        sudo ln -sf /opt/gcc/bin/gcc /usr/bin/gcc
+        sudo ln -sf /opt/gcc/bin/g++ /usr/bin/g++
 
 
 3. Building MongoDB requires SCons. On RHEL 7, download scons-2.3.5-1.noarch.rpm from [SCons project page](http://superb-sea2.dl.sourceforge.net/project/scons/scons/2.3.5/scons-2.3.5-1.noarch.rpm) and install it like this:
