@@ -12,7 +12,7 @@
 
     **Install Build Dependencies on SLES12:**
         
-        sudo zypper install wget tar make flex gcc gcc-c++ binutils-devel bzip2 git subversion binutils-devel.s390x unzip zip texinfo openssl-devel.s390 libgcc.s390 glibc-devel.s390x
+        sudo zypper install wget tar make flex gcc gcc-c++ binutils-devel bzip2 git subversion binutils-devel.s390x unzip zip texinfo openssl-devel.s390 libgcc.s390 glibc-devel glibc-devel-32bit
 
     **Install GCC 5.3 on RHEL7/SLES12:**
 
