@@ -6,15 +6,15 @@
 
 2. Building MongoDB requires GCC 5.3:
 
-    ** Install Build Dependencies on RHEL7: **
+    **Install Build Dependencies on RHEL7:**
 
         sudo yum install wget tar make flex gcc gcc-c++ gcc-devel.s390 binutils-devel bzip2 glibc-devel.s390 git subversion libgcc.s390 glibc-devel.s390x binutils-devel.s390x unzip zip texinfo openssl-devel.s390
 
-    ** Install Build Dependencies on RHEL7: **
+    **Install Build Dependencies on SLES12:**
         
         sudo zypper install wget tar make flex gcc gcc-c++ binutils-devel bzip2 git subversion binutils-devel.s390x unzip zip texinfo openssl-devel.s390 libgcc.s390 glibc-devel.s390x
 
-    ** Install GCC 5.3 on RHEL7/SLES12: **
+    **Install GCC 5.3 on RHEL7/SLES12:**
 
         git clone https://github.com/gcc-mirror/gcc
         cd gcc
