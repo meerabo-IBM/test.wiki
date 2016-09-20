@@ -1,34 +1,38 @@
-[MongoDB](http://mongodb.org/) 3.2.0 has been ported to Linux on IBM z Systems. The following build instructions have been tested on RHEL 7.1 and SLES 12.
+[MongoDB](http://mongodb.org/) 3.3.12 has been ported to Linux on IBM z Systems. The following build instructions have been tested on RHEL 7.1 and SLES 12.
 
 ## Building MongoDB
 
 1. Building MongoDB requires a lot of disk space. Before attempting the build, ensure that you have 30GB of free space. You will also need root access to perform some of the steps below, e.g. installing libraries into system locations.
 
-2. Building MongoDB requires SCons. On RHEL 7, download scons-2.3.4-1.noarch.rpm from [SCons project page](http://prdownloads.sourceforge.net/scons/scons-2.3.4-1.noarch.rpm) and install it like this:
+2. Building MongoDB requires GCC 5.3:
 
-        rpm -i scons-2.3.4-1.noarch.rpm
+        sudo zypper install wget tar make flex gcc gcc-c++ binutils-devel bzip2 git subversion binutils-devel.s390x unzip zip texinfo openssl-devel.s390 libgcc.s390 glibc-devel.s390x
+        git clone https://github.com/gcc-mirror/gcc
+        cd gcc
+        git checkout gcc-5_3_0-release
+        ./contrib/download_prerequisites
+        ./configure         --prefix="/opt/gcc"         --enable-shared --with-system-zlib --enable-threads=posix         --enable-__cxa_atexit --enable-checking --enable-gnu-indirect-function         --enable-languages="c,c++" --disable-bootstrap
+        make
+        sudo make install
+
+
+3. Building MongoDB requires SCons. On RHEL 7, download scons-2.3.5-1.noarch.rpm from [SCons project page](http://superb-sea2.dl.sourceforge.net/project/scons/scons/2.3.5/scons-2.3.5-1.noarch.rpm) and install it like this:
+
+        rpm -i scons-2.3.5-1.noarch.rpm
 
    When building on SLES 12, SCons is included in the SLES 12 SDK, and can be installed from the DVD or online repository like this:
 
         sudo zypper install scons
 
-3. Clone the latest MongoDB 3.2 branch from our GitHub repo, which includes the changes for big-endian platforms.
+4. Clone the latest MongoDB 3.3.12 branch from our GitHub repo, which includes the changes for big-endian platforms.
 
-        git clone https://github.com/linux-on-ibm-z/mongo mongo
+        git clone https://github.com/mongodb/mongo
         cd mongo
-        git checkout v3.2-s390
-
-4. In the mongo/ directory, create a file named version.json with the following content:
-
-   ```json
-   { "version": "3.2.0", "githash": "b80311d7fcfaae95c434ade551949921925234e6" }
-   ```
-
-   This helps prevent a unit test from failing due to the introduction of [this upstream change](https://github.com/linux-on-ibm-z/mongo/commit/457246ef9b013b30cafa4bb45125dc2e4193d6c2).
+        git checkout r3.3.12
 
 5. In the mongo/ directory, execute the following command to build MongoDB:
 
-        scons --opt --allocator=system all
+        scons --opt --allocator=system all --use-s390x-crc32=off
 
 ## Building MongoDB tools
 
@@ -36,7 +40,7 @@
 
         git clone https://github.com/mongodb/mongo-tools
         cd mongo-tools
-        git checkout r3.2.0
+        git checkout r3.3.11
 
 2. Install gccgo according to the instructions in [[Building gccgo]].
 
@@ -47,13 +51,7 @@
 
    (This will change your default GCC version to 6.0. If you need to build MongoDB again, the PATH variable needs to be changed back to pick up GCC 4.8.x to before re-building MongoDB.)
 
-4. Edit the script mongo-tools/build.sh to insert a gccgo flag into the `go build` command on line 22:
-
-    <pre>
-go build -o "bin/$i" <b><i>-gccgoflags '-static-libgo'</i></b> -ldflags ...
-</pre>
-
-5. Run the script to build MongoDB tools:
+4. Run the script to build MongoDB tools:
 
         cd mongo-tools
         ./build.sh
