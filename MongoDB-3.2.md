@@ -12,10 +12,10 @@
 
     **Install Build Dependencies on SLES12:**
         
-        sudo zypper install wget tar make flex gcc gcc-c++ binutils-devel bzip2 git subversion binutils-devel.s390x unzip zip texinfo openssl-devel.s390 libgcc.s390 glibc-devel glibc-devel-32bit
+        sudo zypper install wget tar make flex gcc gcc-c++ binutils-devel bzip2 git subversion binutils-devel.s390x unzip zip texinfo openssl-devel.s390 libgcc.s390 glibc-devel glibc-devel-32bit python-xml python-devel
 
     **Install GCC 5.3 on RHEL7/SLES12:**
-
+        cd /<src_root>/
         git clone https://github.com/gcc-mirror/gcc
         cd gcc
         git checkout gcc-5_3_0-release
@@ -27,14 +27,10 @@
         sudo ln -sf /opt/gcc/bin/g++ /usr/bin/g++
 
 
-3. Building MongoDB requires SCons. On RHEL 7, download scons-2.3.5-1.noarch.rpm from [SCons project page](http://superb-sea2.dl.sourceforge.net/project/scons/scons/2.3.5/scons-2.3.5-1.noarch.rpm) and install it like this:
+3. Building MongoDB requires SCons-2.3.5.1. Download scons-2.3.5-1.noarch.rpm from [SCons project page](http://superb-sea2.dl.sourceforge.net/project/scons/scons/2.3.5/scons-2.3.5-1.noarch.rpm) and install it like this:
 
-        rpm -i scons-2.3.5-1.noarch.rpm
-
-   When building on SLES 12, SCons is included in the SLES 12 SDK, and can be installed from the DVD or online repository like this:
-
-        sudo zypper install scons
-
+        sudo rpm -i scons-2.3.5-1.noarch.rpm
+  
 4. Clone the latest MongoDB 3.3.12 branch from our GitHub repo, which includes the changes for big-endian platforms.
 
         git clone https://github.com/mongodb/mongo
@@ -53,7 +49,7 @@
         cd mongo-tools
         git checkout r3.3.11
 
-2. Install gccgo according to the instructions in [[Building gccgo]].
+2. Install gccgo according to the instructions in [Building gccgo] (https://github.com/linux-on-ibm-z/docs/wiki/Building-gccgo?cm_mc_uid=60971096199214062909410&cm_mc_sid_50200000=1438603503).
 
 3. Make sure the gccgo executables are in your search path:
 
@@ -133,5 +129,6 @@ The binaries will be output in the mongo/ and mongo-tools/bin/ directories. To i
 
 ## References
 
-- [MongoDB 3.2 manual](http://docs.mongodb.org/manual/)
+- [MongoDB manual](https://github.com/mongodb/mongo/wiki/Build-Mongodb-From-Source)
 - [More information on running MongoDB for the first time](http://docs.mongodb.org/manual/tutorial/install-mongodb-on-linux/#run-mongodb)
+
