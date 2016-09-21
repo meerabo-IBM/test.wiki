@@ -8,7 +8,7 @@
 
     **Install Build Dependencies on RHEL7:**
 
-        sudo yum install wget tar make flex gcc gcc-c++ gcc-devel.s390 binutils-devel bzip2 glibc-devel.s390 git subversion libgcc.s390 glibc-devel.s390x binutils-devel.s390x unzip zip texinfo openssl-devel.s390
+        sudo yum install wget tar make flex gcc gcc-c++ binutils-devel bzip2 glibc-devel.s390 git subversion glibc-devel.s390x binutils-devel.s390x unzip zip texinfo openssl-devel.s390
 
     **Install Build Dependencies on SLES12:**
         
