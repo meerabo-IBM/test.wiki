@@ -15,6 +15,7 @@
         sudo zypper install wget tar make flex gcc gcc-c++ binutils-devel bzip2 git subversion binutils-devel.s390x unzip zip texinfo openssl-devel.s390 libgcc.s390 glibc-devel glibc-devel-32bit python-xml python-devel
 
     **Install GCC 5.3 on RHEL7/SLES12:**
+
         cd /<src_root>/
         git clone https://github.com/gcc-mirror/gcc
         cd gcc
