@@ -16,12 +16,11 @@
 
     **Install GCC 5.3 on RHEL7/SLES12:**
 
-        cd /<src_root>/
         git clone https://github.com/gcc-mirror/gcc
         cd gcc
         git checkout gcc-5_3_0-release
         ./contrib/download_prerequisites
-        ./configure         --prefix="/opt/gcc"         --enable-shared --with-system-zlib --enable-threads=posix         --enable-__cxa_atexit --enable-checking --enable-gnu-indirect-function         --enable-languages="c,c++" --disable-bootstrap
+        ./configure --prefix="/opt/gcc"  --enable-shared --with-system-zlib --enable-threads=posix --enable-__cxa_atexit --enable-checking --enable-gnu-indirect-function --enable-languages="c,c++" --disable-bootstrap
         make
         sudo make install
         sudo ln -sf /opt/gcc/bin/gcc /usr/bin/gcc
@@ -57,7 +56,7 @@
         export PATH=/opt/gccgo/bin:$PATH
         export LD_LIBRARY_PATH=/opt/gccgo/lib64:$LD_LIBRARY_PATH
 
-   (This will change your default GCC version to 6.0. If you need to build MongoDB again, the PATH variable needs to be changed back to pick up GCC 4.8.x to before re-building MongoDB.)
+   (This will change your default GCC version to 6.0. If you need to build MongoDB again, the PATH variable needs to be changed back to pick up GCC 5.3 to before re-building MongoDB.)
 
 4. Run the script to build MongoDB tools:
 
