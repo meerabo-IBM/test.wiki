@@ -1,4 +1,4 @@
-# Building Kubernetes
+# Building Pause
 
 The instructions provided below specify the steps to build Pause Version v1.3.7 on Linux on the IBM z Systems for RHEL 7, SLES 12 and Ubuntu 16.04.
 
@@ -25,7 +25,7 @@ ii) _A directory /\<source_root\>/ will be referred to in these instructions, th
     ```
    For Ubuntu 16.04
     ```
-        $ sudo apt-get install -y git make gcc wget tar flex subversion binutils-dev bzip2 build-essential vim golang-go
+        $ sudo apt-get install -y git make gcc
     ```
 
 
@@ -41,8 +41,7 @@ ii) _A directory /\<source_root\>/ will be referred to in these instructions, th
 3. Build Pause
 
     ```
-        $ mkdir bin
-        $ gcc -o bin/pause-s390x pause.c
+        $ gcc -o pause-s390x pause.c
     ```
 
 
@@ -60,7 +59,7 @@ ii) _A directory /\<source_root\>/ will be referred to in these instructions, th
    **Dockerfile for docker version below 1.9**
    ```
    #Dockerfile to create pause image
-   FROM scratch
-   ADD bin/pause-s390x /pause
+   FROM rhel7/sles12/Ubuntu/scratch
+   COPY pause-s390x /pause
    ENTRYPOINT ["/pause"]
    ```
