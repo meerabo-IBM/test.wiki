@@ -1,20 +1,26 @@
 [MongoDB](http://mongodb.org/) 3.3.12 has been ported to Linux on IBM z Systems. The following build instructions have been tested on RHEL 7.1 and SLES 12.
 
+_**General Notes:**_  
+i) _When following the steps below please use a standard permission user unless otherwise specified._
+
+ii) _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
+
 ## Building MongoDB
 
 1. Building MongoDB requires a lot of disk space. Before attempting the build, ensure that you have 30GB of free space. You will also need root access to perform some of the steps below, e.g. installing libraries into system locations.
 
-2. Building MongoDB requires GCC 5.3:
+2. Install the dependencies
 
-    **Install Build Dependencies on RHEL7:**
+
+    **RHEL7:**
 
         sudo yum install wget tar make flex gcc gcc-c++ binutils-devel bzip2 glibc-devel.s390 git subversion glibc-devel.s390x binutils-devel.s390x unzip zip texinfo openssl-devel.s390
 
-    **Install Build Dependencies on SLES12:**
+    **SLES12:**
         
         sudo zypper install wget tar make flex gcc gcc-c++ binutils-devel bzip2 git subversion binutils-devel.s390x unzip zip texinfo glibc-devel glibc-devel-32bit python-xml python-devel
 
-    **Install GCC 5.3 on RHEL7/SLES12:**
+    **Install GCC 5.3 on RHEL7/SLES12: (MongoDB 3.3.12 requires GCC 5.3:)**
 
         git clone https://github.com/gcc-mirror/gcc
         cd gcc
@@ -73,7 +79,7 @@
 
    If both modules are installed already, nothing will be printed to the console. Otherwise, the console will print an error message, such as "No module named yaml" or "No module named pymongo".
 
-   To install PyMongo on RHEL 7 or SLES 12, build the driver from source:
+   To install PyMongo on RHEL 7.1 or SLES 12, build the driver from source:
 
         git clone git://github.com/mongodb/mongo-python-driver.git pymongo
         cd pymongo
@@ -131,4 +137,3 @@ The binaries will be output in the mongo/ and mongo-tools/bin/ directories. To i
 
 - [MongoDB manual](https://github.com/mongodb/mongo/wiki/Build-Mongodb-From-Source)
 - [More information on running MongoDB for the first time](http://docs.mongodb.org/manual/tutorial/install-mongodb-on-linux/#run-mongodb)
-
