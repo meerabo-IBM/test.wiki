@@ -48,7 +48,11 @@ ii) _A directory /\<source_root\>/ will be referred to in these instructions, th
 
 4. Create `gcr.io/google_containers/pause-s390x:3.0` image using `kubernetes/build/pause/Dockerfile` if docker version is 1.9 or above and Use below Dockerfile if docker version is below 1.9.
 
-   **Command To create Pause Image**
+   **Command To create Pause Image with Dockerfile from repository**
+   ```
+        $ docker build --build-arg ARCH=s390x --tag gcr.io/google_containers/pause-s390x:3.0 .
+   ```
+   **Command To create Pause Image with manually created Dockerfile**
    ```
         $ docker build --tag gcr.io/google_containers/pause-s390x:3.0 .
         
