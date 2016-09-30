@@ -312,6 +312,6 @@ Run any keystone command and check if it succeeds.For example
         keystone token-get
         
 ### References:
-http://docs.openstack.org/kilo/install-guide/install/apt/content/ch_keystone.html
 https://fosskb.wordpress.com/2014/09/09/installing-openstack-keystone-juno-on-freebsd-10-0/
 http://docs.openstack.org/developer/keystone/installing.html
+http://docs.openstack.org/liberty/install-guide-ubuntu/keystone-install.html
