@@ -7,7 +7,7 @@ i)  _When following the steps below please use a standard permission user unless
 
 ii) _A directory /\<source_root\>/ will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-### Building Pause
+### Building Mesos
 1. Install following dependencies
    
    For RHEL 7.2
