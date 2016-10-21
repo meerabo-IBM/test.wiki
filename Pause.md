@@ -1,6 +1,6 @@
 # Building Pause
 
-The instructions provided below specify the steps to build Pause Version v1.3.7 on Linux on the IBM z Systems for RHEL 7.2 and Ubuntu 16.04.
+The instructions provided below specify the steps to build Pause Version v1.3.7 on Linux on the IBM z Systems for RHEL 7, SLES12-SP1 and Ubuntu 16.04.
 
 
 ### Prerequisites:
@@ -12,14 +12,19 @@ i)  _When following the steps below please use a standard permission user unless
 
 ii) _A directory /\<source_root\>/ will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
+iii) _Run below steps on a single host machine._
+
 ### Building Pause
 1. Install following dependencies
    
-   For RHEL 7.2
+   For RHEL7
     ```
         $ sudo yum install --nogpgcheck -y git gcc gcc-c++ which make
     ```
-   
+   For SLES12-SP1
+    ```
+        $ sudo zypper install -y git gcc gcc-c++ which make
+    ```
    For Ubuntu 16.04
     ```
         $ sudo apt-get install -y git make gcc
@@ -40,7 +45,6 @@ ii) _A directory /\<source_root\>/ will be referred to in these instructions, th
     ```
         $ gcc -o pause-s390x pause.c
     ```
-
 
 4. Create `gcr.io/google_containers/pause-s390x:3.0` image using below Dockerfile.
 
