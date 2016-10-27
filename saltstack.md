@@ -24,7 +24,7 @@ Following are the build dependencies for saltstack project. This guide follows d
         cd /<src_root>/
         git clone https://github.com/saltstack/salt
         cd salt        
-        git checkou v2016.3.3
+        git checkout v2016.3.3
         cd ..
         pip install -e ./salt
                or 
@@ -35,7 +35,8 @@ Following are the build dependencies for saltstack project. This guide follows d
 
        mkdir -p /<src_root>/etc/salt/
        cd /<src_root>/
-       cp ./salt/conf/master ./salt/conf/minion /<src_root>/etc/salt/ 
+       cp ./salt/conf/master ./salt/conf/minion /<src_root>/etc/salt/
+       cd /src_root/etc/salt/ 
 
 **Edit master Conf File**  
 
@@ -64,6 +65,7 @@ Following are the build dependencies for saltstack project. This guide follows d
 ## Step 4 : Running Unit and Integration test ( optional )
 _Ignore few test cases failures as these are not related to Linux on z system_ 
     
+        cd /<src_root>/salt
         pip install git+https://github.com/saltstack/salt-testing.git#egg=SaltTesting	
         ./setup.py test
 
