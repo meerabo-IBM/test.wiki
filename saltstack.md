@@ -15,7 +15,7 @@ Following are the build dependencies for saltstack project. This guide follows d
 
 * Few packages that are missing from yum repo can be install using pip.
 
-        pip install paramiko httplib2 passlib nose mock mercurial six patch django call coverage==3.7.1 coveralls funcsigs pycrypt pyzmq PyYAML pycrypto msgpack-python jinja2 psutil futures tornado
+        pip install paramiko httplib2 passlib nose mock mercurial six patch django call coverage==3.7.1 coveralls funcsigs pyzmq PyYAML pycrypto msgpack-python jinja2 psutil futures tornado
 
 
 ## Step 2 : Cloning the repos and Installing saltstack
