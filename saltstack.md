@@ -12,15 +12,15 @@ Following are the build dependencies for saltstack project. This guide follows d
 
 **RHEL 7.2**
         
-		yum install git wget tar python-virtualenv.noarch make which svn bzip2 unzip gcc gcc-c++ python-devel make autoconf net-tools ssh python-setuptools python-lxml python-ldap sqlite-devel openldap-devel libxslt-devel openssl-devel libffi-devel openssl libtool 
+		sudo yum install git wget tar python-virtualenv.noarch make which svn bzip2 unzip gcc gcc-c++ python-devel make autoconf net-tools ssh python-setuptools python-lxml python-ldap sqlite-devel openldap-devel libxslt-devel openssl-devel libffi-devel openssl libtool 
 
 * Install ```pip``` using below command.
 
-        easy_install pip
+        sudo easy_install pip
 
 * Few packages that are missing from yum repo can be install using pip.
 
-        pip install paramiko httplib2 passlib nose mock mercurial six patch django call coverage==3.7.1 coveralls funcsigs pyzmq PyYAML pycrypto msgpack-python jinja2 psutil futures tornado
+        sudo pip install paramiko httplib2 passlib nose mock mercurial six patch django call coverage==3.7.1 coveralls funcsigs pyzmq PyYAML pycrypto msgpack-python jinja2 psutil futures tornado
 
 
 ## Step 2 : Cloning the repos and Installing saltstack
@@ -31,9 +31,9 @@ Following are the build dependencies for saltstack project. This guide follows d
         cd salt        
         git checkout v2016.3.3
         cd ..
-        pip install -e ./salt
+        sudo pip install -e ./salt
                or 
-        USE_SETUPTOOLS=1 easy_install salt
+        USE_SETUPTOOLS=1 sudo easy_install salt
 
 ### Step 3 : Configure saltstack to run self-contained version.
 
@@ -45,13 +45,13 @@ Following are the build dependencies for saltstack project. This guide follows d
 
 **Edit master Conf File**  
 
-* Uncomment and change the `user: root` value to your own user
+* Uncomment and change the `user: root` value to your own user (e.g. user: test)
 * Uncomment and change the `root_dir: /` value to point to `/<source_root>/`
 * Change the publish_port and ret_port values if required
 
 **Edit minion Conf File**  
 
-* Uncomment and change the `user: root` value to your own user
+* Uncomment and change the `user: root` value to your own user (e.g. user: test)
 * Uncomment and change the `root_dir: /` value to point to `/<source_root>/`
 * Uncomment and change the master: salt value to point at localhost
 * If you changed the ret_port value in the master config because you are also running a non-development version of Salt, then you will have to change the master_port value in the minion config to match
@@ -71,8 +71,8 @@ Following are the build dependencies for saltstack project. This guide follows d
 _Ignore few test cases failures as these are not related to Linux on z system_ 
     
         cd /<source_root>/salt
-        pip install git+https://github.com/saltstack/salt-testing.git#egg=SaltTesting	
-        ./setup.py test
+        sudo pip install git+https://github.com/saltstack/salt-testing.git#egg=SaltTesting	
+        sudo ./setup.py test
 
   
 ### References: 
