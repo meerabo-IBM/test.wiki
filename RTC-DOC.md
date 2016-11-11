@@ -6,8 +6,9 @@
 * **Dockerfile Format**
 * **Changes.txt format**
 * **Recipe update**
+* **Currency Optimization (PPT contents)**
 
-# Currency work process
+# Currency work process  
   * Currency work is the task where you need to build and verify a package on Linux on z System for its **Latest stable version**.
   * Here we design recipes which support various distributions like RHEL 6.6, RHEL 7.1, SLES 11, SLES 12 and Ubuntu 16.04 on Linux on z Systems. The existing recipes are kept on [IBM community](https://www.ibm.com/developerworks/community/forums/html/topic?id=5dee144a-7c64-4bfe-884f-751d6308dbdf). We usually work to make this table updated with the latest versions of packages. 
   * To know the latest version of package assigned to you, refer **Latest Stable Version** column of 'Community Packages' tab of [Jenkins Status sheet](http://kportal.persistent.co.in/sites/IBMC/OEPower/Project%20Specific%20Documents/SystemZ_tracking/Jenkins%20Jobs%20Status.xls). Also good to refer **Latest stable version â€“ Reference links** column. The link will take you to the official website of that package. Check latest stable version again before starting work on it.
@@ -40,6 +41,9 @@
        5. **Is Poll SCM option set for Jenkins job: Yes/No**
        6. **Removed Developers from Mail recipients: Yes/No**
        7. **Test reports created: Yes/No**
+       8. **Removed ROMAN numerals from recipe:** Yes/No 
+       9. **Recipe updated for RH(7.1,7.2,RHEL7.3), SL(12,SP1), RH(6.8), SL(11-SP4) & Ub(16.04,16.10):** Yes/No  
+       10. **Took changes from Published Recipes folder:** Yes/No
 
 * Once above task is created, add 6 sub tasks under this task following same procedure as above:
   1. **Analysis of changes required for latest stable version**
@@ -187,5 +191,56 @@ Changes:
   ************************************************************  
   This line should be followed by General Notes section and rest of the recipe is as same as we do.
 
+
+# Currency Optimization (PPT contents)
+Agenda –  
+  1. Starting a service in jenkins job
+  2. Including all test cases in jenkins job
+  3. Task Complexity
+  4. Currency automation  
+  5. New jenkins setup : ecos0023
+
+  **Starting a service in jenkins job**  
+    Categories:    
+      a. **Package as a Binary**  
+         e.g. doxygen -v  
+      b. **Package as a Service**  
+          * Start a service e.g. $CATALINA_HOME/bin/startup.sh  
+          * Check its response e.g. ps –aef | grep tomcat OR curl/wget http://localhost:<port>  
+      c. **Package as a Database Service**  
+	  * Start a database server e.g. /usr/bin/mysqld_safe –user=mysql &  
+	  * Check few basic queries like insert, select, etc. e.g. show databases  
+
+      Note: Sleep() should be added for services which take time to start. 
+
+  **Including all test cases in jenkins job**  
+        * Include all test cases in jenkins job.  
+        * Exclude those are intermittent, equivalent to X86, known, etc.  
+        * For timeout related test cases, increase timeout value.  
+        * Compulsorily keep a note in jenkins job itself with the reason for excluded test cases.  
+
+  **Complexity**  
+       * Once currency item is assigned to a developer, at max 1 day he/she should spend on analyzing the complexity.   
+       * Refer Complexity mapping section of Definitions tab in [Currency tracker sheet](http://kportal.persistent.co.in/sites/IBMC/OEPower/Project%20Specific%20Documents/SystemZ_tracking/Jenkins%20Jobs%20Status.xls)  
+       * Depending upon complexity, developer must add no. of hours in his analysis ticket.  
+       * The total number of hours is an addition of three tickets i.e. analysis, update recipe & update Jenkins jobs  
+       * Anytime when a developer feels the complexity needs to be corrected, raise a flag with proper justification.  
+
+  **Currency automation**
+       * Automation of porting ofnpackage with the help of Jenkins job  
+       * Starting point should be Jenkins itself.  
+       * Only 3 RTC children tickets will be created: Analysis of latest version, Update recipe & Update jenkins job  
+       * Put 'Automation' tag in main ticket. eg. 31722. Docker Compose - 1.8.0(Automation)  
+       * Update changes.txt accordingly.  
+       * Total efforts ideally be 4 hours. This effort is an addition of analysis, update recipe and update Jenkins job.  
+       * No technical and formatting review will be needed.  
+
+  **New jenkins setup: ecos0023**  
+       * http://ecos0023.pok.stglabs.ibm.com:8080/jenkins  
+       * This Jenkins should be used by currency team for automation.  
+       * Privates nodes should be used to run the jobs.  
+       * Also can be used for any Adhoc tasks, debugging, etc.  
+       * Read/write permissions are given to everyone in the team.  
+       * Ecos0017 will be just for continuous integration. All permissions are revoked. Only read access to all.  
 
 
