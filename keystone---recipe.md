@@ -1,49 +1,40 @@
 # Building Openstack-Keystone [Openstack - Mitaka Release ]
 
-The following build instructions have been tested with Keystone Project of Openstack Kilo release on RHEL7 and Ubuntu 16.04 on IBM z Systems.
+The following build instructions have been tested with Keystone Project of Openstack Mitaka release on RHEL 7.2, SLES12-SP1 and Ubuntu 16.04 and Ubuntu 16.10 on IBM z Systems.
+
 
 ### Step 1 : Install the Dependencies
-Following are the build dependencies for Openstack-Keystone project. This guide follows deployment instructions of Kilo release.
+Following are the build dependencies for Openstack-Keystone project. This guide follows deployment instructions of Mitaka release.
 
-**RHEL7**
-        
-		yum install gcc git python-setuptools python-lxml curl python-ldap sqlite-devel openldap-devel python-devel libxslt-devel openssl-devel MySQL-python net-tools libffi-devel which openssl httpd memcached python-memcached mod_wsgi apache2-devel python-xml
+**RHEL 7.2**
+
+		yum install gcc git python-setuptools python-lxml curl python-ldap sqlite-devel openldap-devel python-devel libxslt-devel openssl-devel MySQL-python net-tools libffi-devel which openssl httpd memcached python-memcached mod_wsgi apache2-devel python-xml mariadb mariadb-server
+
+**SLES12-SP1:**
+
+		zypper install gcc git-core python-setuptools python-lxml curl python-ldap sqlite-devel openldap2-devel python-devel libxslt-devel openssl-devel python-mysql net-tools libffi-devel which openssl apache2 apache2-devel python-xml mariadb
+
+**Ubuntu 16.04:**
+
+    apt-get update 
+    apt-get install -y build-essential libncurses-dev git wget cmake gcc make tar libpcre3-dev bison scons libboost-dev libboost-program-options-dev openssl dh-autoreconf libssl-dev python-setuptools python-lxml curl python-ldap python-dev libxslt-dev net-tools libffi-dev apache2-dev python-mysqldb apache2 libapache2-mod-wsgi mysql-server
 
 * Install ```pip``` using below command.
 
         easy_install pip
 
+#### For Ubuntu 16.04/SLES 12-SP1 only
 
-**ubuntu 16.04:**
-
-    apt-get install -y build-essential libncurses-dev git wget cmake gcc make tar libpcre3-dev bison scons libboost-dev libboost-program-options-dev openssl dh-autoreconf libssl-dev python-setuptools python-lxml curl python-ldap python-dev libxslt-dev net-tools libffi-dev apache2-dev python-mysqldb apache2 libapache2-mod-wsgi
-
-* Install ```pip``` using below command.
-
-        easy_install pip
-        
-
-* But few packages that are missing from ubuntu 16.04 repo, which are mod_wsgi, python-memcached, functools32 can be installed using pip.
+* Few packages that are missing from Ubuntu 16.04/SLES 12-SP1 repo, which are mod_wsgi, python-memcached, functools32 can be installed using pip.
 
         pip install mod_wsgi python-memcached functools32
 
-
-#### Note:   
-*   ```<KEYSTONE_HOST_IP>```- IP of your machine where you are installing Keystone Service.
-*   ```<DB_HOST> ``` - IP or HostName of machine,where the MariaDB service is running.
-*   ```<KEYSTONE_DBPASS>``` -  database password for keystone.
-*   ```<PASSWORD>``` - database password for root user.
-
-*   This Guide assumes that MariaDB service is installed and available for root user to  access. If not installed, for installation steps you can refer [MariaDB Recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-MariaDB).
-
-*   You should have MariaDB client (or) Mysql Client on your machine to access the MariaDB service.
-
-### Step 2 : Configure MariaDB
+### Step 2 : Configure and start MariaDB server
 Below are the instructions to configure MariaDB to support OpenStack 
 
 **Edit Conf File**  
 
-* Add the following content to **/etc/my.cnf** file of MariaDB. In the [mysqld] section, set the following keys to enable useful options and the UTF-8 character set (Only for RHEL7):
+* Add the following content to **/etc/my.cnf** file of MariaDB. In the [mysqld] section, set the following keys to enable useful options and the UTF-8 character set (Only for RHEL 7.2):
 
         [mysqld]
         default-storage-engine = innodb
@@ -52,9 +43,33 @@ Below are the instructions to configure MariaDB to support OpenStack
         init-connect = 'SET NAMES utf8'
         character-set-server = utf8
 
-* Restart MariaDB service.
+* Initialize MariaDB server
+
+RHEL 7.2/SLES 12-SP1 
+```
+/usr/bin/mysql_install_db --user=mysql
+```
+
+Ubuntu 16.04
+```
+/usr/sbin/mysqld --initialize --user=mysql --datadir=/var/lib/mysql/data
+```
+
+* Start MariaDB/MySql service.
+
+```
+mkdir -p  /var/log/mysql(For SLES 12-SP1)
+/usr/bin/mysqld_safe --user=mysql & 
+```
 
 ## Step 3 : Create Databases and Grant Privileges
+
+#### Note:   
+*   ```<KEYSTONE_HOST_IP>```- IP of your machine where you are installing Keystone Service.
+*   ```<DB_HOST> ``` - IP or HostName of machine,where the MariaDB service is running.
+*   ```<KEYSTONE_DBPASS>``` -  database password for keystone.
+*   ```<PASSWORD>``` - database password for root user.
+
 Follow below instruction to create keystone database and grant required privileges.
 
 * Connect to mysql using your credentials. Below is the sample instruction to connect to database.
@@ -69,7 +84,7 @@ Follow below instruction to create keystone database and grant required privileg
 	    exit
 
 ## Step 4 : Cloning the repos and Installing Keystone
-* Clone Keystone repository and checkout the branch - stable/kilo.
+* Clone Keystone repository and checkout the branch - stable/mitaka.
 
         git clone --branch stable/mitaka https://github.com/openstack/keystone.git
 
@@ -96,14 +111,14 @@ Follow below instruction to create keystone database and grant required privileg
     	admin_token=ADMIN
     	
     	[revoke]
-    	driver = keystone.contrib.revoke.backends.sql.Revoke
+    	driver = sql
     
     	[database]
     	connection = mysql://keystone:<KEYSTONE_DBPASS>@<DB_HOST>/keystone
     
     	[token]
-    	provider = keystone.token.providers.uuid.Provider
-    	driver = keystone.token.persistence.backends.sql.Token
+    	provider = uuid
+    	driver = sql
     	
     	[memcache]
         servers = <KEYSTONE_HOST_IP>:11211
@@ -117,14 +132,14 @@ Value of **admin_token** in [default] section can be any random string which is 
         
 ## Step 6 : Start Keystone Service
 
-In Kilo, the keystone project deprecates Eventlet in favor of a WSGI server. This guide uses the Apache HTTP server with mod_wsgi to serve keystone requests on ports 5000 and 35357. 
+In Mitaka, the keystone project deprecates Eventlet in favor of a WSGI server. This guide uses the Apache HTTP server with mod_wsgi to serve keystone requests on ports 5000 and 35357. 
 Follow below instructions to enable wsgi to serve keystone requests.
 
 #### Edit httpd.conf:
 
-Conf  locations and content to be added is different on RHEL7 and Ubuntu 16.04.
+Conf  locations and content to be added is different on RHEL 7.2, SLES 12-SP1 and Ubuntu 16.04.
 
-**RHEL7:**
+**RHEL 7.2:**
 
         vi /etc/httpd/conf/httpd.conf
 
@@ -133,24 +148,34 @@ Add following Content at the end of file
 	    ServerName <KEYSTONE_HOST_IP>
         Include /etc/httpd/sites-enabled/
 
+**SLES12-SP1:**
+
+        vi /etc/apache2/httpd.conf
+        
+Add following Content at the end of file
+
+	    ServerName <KEYSTONE_HOST_IP>
+	    Include /etc/apache2/sites-enabled/
+        LoadModule wsgi_module /usr/lib64/python2.7/site-packages/mod_wsgi/server/mod_wsgi-py27.so
+
+
+Comment out the following line if exist
+
+        Include /etc/apache2/sysconfig.d/include.conf
+
+
 **Ubuntu 16.04:**
 
         vi /etc/apache2/apache2.conf
         
 Add following Content at the end of file
 
-	    ServerName 127.0.0.1
-	    Include /etc/apache2/sites-enabled/
-        LoadModule wsgi_module /usr/lib64/python2.7/site-packages/mod_wsgi/server/mod_wsgi-py27.so
-
-Comment out the following line if exist
-
-        Include /etc/apache2/sysconfig.d/include.conf
+	    ServerName <KEYSTONE_HOST_IP>
 
 #### Add wsgi-keystone.conf
-wsgi-keystone.conf content is different on RHEL7 and Ubuntu 16.04 due to difference in apache installation.
+wsgi-keystone.conf content is different on RHEL 7.2, SLES12-SP1 and Ubuntu 16.04 due to difference in apache installation.
 
-**RHEL7:**
+**RHEL 7.2:**
 
         cd /etc/httpd/
         mkdir sites-available
@@ -160,37 +185,83 @@ wsgi-keystone.conf content is different on RHEL7 and Ubuntu 16.04 due to differe
 
 
 Add following Content to the file
-
+```
 		Listen 5000
 		Listen 35357
-		<VirtualHost *:5000>
-			WSGIDaemonProcess keystone-public processes=5 threads=1
-			WSGIProcessGroup keystone-public
-			WSGIScriptAlias / /var/www/cgi-bin/keystone/main
-			WSGIApplicationGroup %{GLOBAL}
-			WSGIPassAuthorization On
-			<IfVersion >= 2.4>
-			  ErrorLogFormat "%{cu}t %M"
-			</IfVersion>
-			LogLevel info
-			ErrorLog /var/log/httpd/keystone-error.log
-			CustomLog /var/log/httpd/keystone-access.log combined
-		</VirtualHost>
+<VirtualHost *:5000>  
+	WSGIDaemonProcess keystone-public processes=5 threads=1  
+	WSGIProcessGroup keystone-public  
+	WSGIScriptAlias / /var/www/cgi-bin/keystone/main  
+	WSGIApplicationGroup %{GLOBAL}  
+	WSGIPassAuthorization On  
+	<IfVersion >= 2.4>  
+	  ErrorLogFormat "%{cu}t %M"  
+	</IfVersion>  
+	LogLevel info  
+	ErrorLog /var/log/httpd/keystone-error.log  
+	CustomLog /var/log/httpd/keystone-access.log combined  
+</VirtualHost>  
 
-		<VirtualHost *:35357>
-			WSGIDaemonProcess keystone-admin processes=5 threads=1
-			WSGIProcessGroup keystone-admin
-			WSGIScriptAlias / /var/www/cgi-bin/keystone/admin
-			WSGIApplicationGroup %{GLOBAL}
-			WSGIPassAuthorization On
-			<IfVersion >= 2.4>
-			  ErrorLogFormat "%{cu}t %M"
-			</IfVersion>
-			LogLevel info
-			ErrorLog /var/log/httpd/keystone-error.log
-			CustomLog /var/log/httpd/keystone-access.log combined
-		</VirtualHost>
-		
+<VirtualHost *:35357>
+	WSGIDaemonProcess keystone-admin processes=5 threads=1  
+	WSGIProcessGroup keystone-admin  
+	WSGIScriptAlias / /var/www/cgi-bin/keystone/admin  
+	WSGIApplicationGroup %{GLOBAL}  
+	WSGIPassAuthorization On  
+	<IfVersion >= 2.4>  
+	  ErrorLogFormat "%{cu}t %M"  
+	</IfVersion>  
+	LogLevel info  
+	ErrorLog /var/log/httpd/keystone-error.log  
+	CustomLog /var/log/httpd/keystone-access.log combined  
+</VirtualHost>		
+```
+**SLES12-SP1:**
+
+            cd /etc/apache2/
+            mkdir sites-available
+            mkdir sites-enabled
+            cd sites-available/
+            vi wsgi-keystone.conf
+
+Add following Content to the file
+```
+		Listen 5000
+		Listen 35357
+<VirtualHost *:5000>  
+	WSGIDaemonProcess keystone-public processes=5 threads=1  
+	WSGIProcessGroup keystone-public  
+	WSGIScriptAlias / /var/www/cgi-bin/keystone/main  
+	WSGIApplicationGroup %{GLOBAL}  
+	WSGIPassAuthorization On  
+	LogLevel info  
+	ErrorLog /var/log/apache2/keystone-error.log  
+	CustomLog /var/log/apache2/keystone-access.log combined  
+			
+	<Directory /var/www/cgi-bin/keystone>  
+		Options Indexes FollowSymLinks MultiViews  
+		AllowOverride all  
+		Require all granted  
+	</Directory>  
+</VirtualHost>  
+
+<VirtualHost *:35357>  
+	WSGIDaemonProcess keystone-admin processes=5 threads=1  
+	WSGIProcessGroup keystone-admin  
+	WSGIScriptAlias / /var/www/cgi-bin/keystone/admin  
+	WSGIApplicationGroup %{GLOBAL}  
+	WSGIPassAuthorization On  
+	LogLevel info  
+	ErrorLog /var/log/apache2/keystone-error.log  
+	CustomLog /var/log/apache2/keystone-access.log combined  
+				
+	<Directory /var/www/cgi-bin/keystone>  
+		Options Indexes FollowSymLinks MultiViews  
+		AllowOverride all  
+		Require all granted  
+	</Directory>  
+</VirtualHost>
+```
 **ubuntu 16.04:**
 
             cd /etc/apache2/
@@ -200,50 +271,45 @@ Add following Content to the file
             vi wsgi-keystone.conf
 
 Add following Content to the file
+```
+          Listen 5000
+          Listen 35357
 
-		Listen 5000
-		Listen 35357
-		<VirtualHost *:5000>
-				WSGIDaemonProcess keystone-public processes=5 threads=1
-				WSGIProcessGroup keystone-public
-				WSGIScriptAlias / /var/www/cgi-bin/keystone/main
-				WSGIApplicationGroup %{GLOBAL}
-				WSGIPassAuthorization On
-				LogLevel info
-				ErrorLog /var/log/apache2/keystone-error.log
-				CustomLog /var/log/apache2/keystone-access.log combined
-				
-				<Directory /var/www/cgi-bin/keystone>
-				Options Indexes FollowSymLinks MultiViews
-				AllowOverride all
-				Require all granted
-			</Directory>
-		</VirtualHost>
+<VirtualHost *:5000>
+    WSGIDaemonProcess keystone-public processes=5 threads=1  
+    WSGIProcessGroup keystone-public  
+    WSGIScriptAlias / /var/www/cgi-bin/keystone/main  
+    WSGIApplicationGroup %{GLOBAL}  
+    WSGIPassAuthorization On  
+    <IfVersion >= 2.4>  
+      ErrorLogFormat "%{cu}t %M"  
+    </IfVersion>  
+    LogLevel info  
+    ErrorLog /var/log/apache2/keystone-error.log  
+    CustomLog /var/log/apache2/keystone-access.log combined  
+</VirtualHost>  
 
-		<VirtualHost *:35357>
-				WSGIDaemonProcess keystone-admin processes=5 threads=1
-				WSGIProcessGroup keystone-admin
-				WSGIScriptAlias / /var/www/cgi-bin/keystone/admin
-				WSGIApplicationGroup %{GLOBAL}
-				WSGIPassAuthorization On
-				LogLevel info
-				ErrorLog /var/log/apache2/keystone-error.log
-				CustomLog /var/log/apache2/keystone-access.log combined
-				
-				<Directory /var/www/cgi-bin/keystone>
-				Options Indexes FollowSymLinks MultiViews
-				AllowOverride all
-				Require all granted
-				</Directory>
-		</VirtualHost>
-		
+<VirtualHost *:35357>
+    WSGIDaemonProcess keystone-admin processes=5 threads=1  
+    WSGIProcessGroup keystone-admin  
+    WSGIScriptAlias / /var/www/cgi-bin/keystone/admin  
+    WSGIApplicationGroup %{GLOBAL}  
+    WSGIPassAuthorization On  
+    <IfVersion >= 2.4>  
+      ErrorLogFormat "%{cu}t %M"  
+    </IfVersion>  
+    LogLevel info  
+    ErrorLog /var/log/apache2/keystone-error.log  
+    CustomLog /var/log/apache2/keystone-access.log combined  
+</VirtualHost>  
+```		
 #### Enable the Identity service virtual host
 
-**RHEL7:**
+**RHEL 7.2:**
 
         ln -s /etc/httpd/sites-available/wsgi-keystone.conf /etc/httpd/sites-enabled
 
-**ubuntu 16.04:**
+**SLES12-SP1/Ubuntu 16.04:**
 
         ln -s /etc/apache2/sites-available/wsgi-keystone.conf /etc/apache2/sites-enabled
 
@@ -262,13 +328,13 @@ Add following Content to the file
 #### Start apache service
 This command internally starts keystone service.
 
-**RHEl7**:
+**RHEl 7.2/SLES 12-SP1**:
 
         /usr/sbin/httpd
         
-**ubuntu 16.04:**:
+**Ubuntu 16.04**:
 
-        service apache2 restart
+        service apache2 start
 
 **Note**:   
 apache2 requires change in ulimit, if ulimit is not changeble then comment ulimit section in `/usr/sbin/apache2ctl` file and restart apache.
@@ -312,6 +378,7 @@ Run any keystone command and check if it succeeds.For example
         keystone token-get
         
 ### References:
-https://fosskb.wordpress.com/2014/09/09/installing-openstack-keystone-juno-on-freebsd-10-0/
-http://docs.openstack.org/developer/keystone/installing.html
-http://docs.openstack.org/liberty/install-guide-ubuntu/keystone-install.html
+http://docs.openstack.org/kilo/install-guide/install/apt/content/ch_keystone.html  
+https://fosskb.wordpress.com/2014/09/09/installing-openstack-keystone-juno-on-freebsd-10-0/  
+http://docs.openstack.org/developer/keystone/installing.html  
+https://ask.openstack.org/en/question/91592/mitaka-on-1604-xenial-and-mysqls-new-default-utf8mb4-charset/
