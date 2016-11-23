@@ -58,7 +58,7 @@ _**General notes:**_
 
            `sudo easy_install pip`
 
-     * Few packages that are missing from distribution repo can be installed using pip
+     * Few packages that are missing from distribution repo can be installed using pip 
 
             sudo pip install paramiko httplib2 passlib nose mock mercurial six patch django call coverage==3.7.1 coveralls funcsigs pyzmq PyYAML pycrypto msgpack-python jinja2 psutil futures tornado
 
@@ -68,13 +68,14 @@ _**General notes:**_
 		sudo apt-get install git wget tar make bzip2 unzip gcc python python-dev python-setuptools python-lxml python-ldap libxslt1-dev libffi-dev openssl libtool g++ libssl-dev 
 
     * Install ```pip``` using below command
-
-           `sudo easy_install pip`
+    ```
+    sudo easy_install pip
+    ```
 
     * Few packages that are missing from distribution repo can be installed using pip
-
-           sudo pip install paramiko httplib2 passlib nose mock mercurial six patch django call coverage==3.7.1 coveralls funcsigs pyzmq PyYAML pycrypto msgpack-python jinja2 psutil futures tornado
-
+    ```
+    sudo pip install paramiko httplib2 passlib nose mock mercurial six patch django call coverage==3.7.1 coveralls funcsigs pyzmq PyYAML pycrypto msgpack-python jinja2 psutil futures tornado`
+    ```
            
 ### Step 2: Clone the repository and install SaltStack
 
@@ -93,7 +94,7 @@ _**General notes:**_
        cp ./salt/conf/master ./salt/conf/minion /<source_root>/etc/salt/
        cd /<source_root>/etc/salt/ 
 
-   * Edit master config file as shown diff 
+   * Edit config file `master` as shown below 
 
     ```diff
     -	    #user: root
@@ -102,9 +103,9 @@ _**General notes:**_
     +	    root_dir: /<src_root>/
 
     ```
-    *  Change the publish_port and ret_port values if required  
+    _**Note**_: Change the publish_port and ret_port values if required  
 
-   * Edit minion config file as shown diff  
+   * Edit config file `minion` as shown below  
 
     ```diff
     -	    #master: salt
@@ -115,7 +116,7 @@ _**General notes:**_
     +	    root_dir: /<src_root>/
 
     ```
-      * If the ret_port value in the master config file is changed than, set the same value to master_port value in the minion config file
+    _**Note**_: If the ret_port value in the master config file is changed than, set the same value to master_port value in the minion config file
 
    * Start the master and minion, accept the minion's key, and verify your local Salt installation is working
 
