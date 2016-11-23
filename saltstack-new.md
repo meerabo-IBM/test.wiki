@@ -1,7 +1,12 @@
-# Building SaltStack [v2016.3.3]
+# Building SaltStack
 
-The following build instructions have been tested with SaltStack v2016.3.3 on RHEL 6.8/7.1/7.2, SLES 11-SP3/12/12-SP1 and Ubuntu 16.04/16.10 on IBM z Systems.
+The following build instructions have been tested with SaltStack v2016.3.3 on RHEL 6.8, RHEL 7.1/7.2, SLES 11-SP3, SLES 12/12-SP1 and Ubuntu 16.04/16.10 on IBM z Systems.
 
+Below versions of SaltStack are available in respective distributions at the time of this recipe creation:  
+
+* Ubuntu 16.04 has  2015.8.8  
+* Ubuntu 16.10 has  2016.3.1
+ 
 _**General notes:**_ 
 
 * When following the steps below please use a standard permission user unless otherwise specified.  
@@ -9,10 +14,11 @@ _**General notes:**_
 
 ### Prerequisites 
 
-* RHEL 6.8/ SLES 11-SP3
+* RHEL 6.8/SLES 11-SP3
 
-    * Python >=2.7.X
-      -- Instructions for building Python can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-2.7.x)
+    * Python >= 2.7.x
+      
+	  Instructions for building Python can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-2.7.x)
 
     * Configure pip2.7 as pip:
       ```
@@ -23,7 +29,7 @@ _**General notes:**_
 
 ### Step 1 : Install the Dependencies
 
-* RHEL 6.8/7.1/7.2
+* RHEL 6.8, RHEL 7.1/7.2
         
 		sudo yum install git wget tar python-virtualenv.noarch make which svn bzip2 unzip gcc gcc-c++ python-devel make autoconf net-tools ssh python-setuptools python-lxml python-ldap sqlite-devel openldap-devel libxslt-devel openssl-devel libffi-devel openssl libtool libbz2-devel
 
@@ -33,7 +39,7 @@ _**General notes:**_
 
      * Few packages that are missing from distribution repo can be installed using pip
 
-             sudo pip install paramiko httplib2 passlib nose mock mercurial six patch django call coverage==3.7.1 coveralls funcsigs pyzmq PyYAML pycrypto msgpack-python jinja2 psutil futures tornado
+            sudo pip install paramiko httplib2 passlib nose mock mercurial six patch django call coverage==3.7.1 coveralls funcsigs pyzmq PyYAML pycrypto msgpack-python jinja2 psutil futures tornado
 
 * SLES 11-SP3
 
@@ -41,8 +47,8 @@ _**General notes:**_
 
      * Few packages that are missing from distribution repo can be installed using pip
 
-             sudo pip install 'cryptography==1.4'
-             sudo pip install paramiko httplib2 passlib nose mock mercurial six patch django call coverage==3.7.1 coveralls funcsigs pyzmq PyYAML pycrypto msgpack-python jinja2 psutil futures tornado
+            sudo pip install 'cryptography==1.4'
+            sudo pip install paramiko httplib2 passlib nose mock mercurial six patch django call coverage==3.7.1 coveralls funcsigs pyzmq PyYAML pycrypto msgpack-python jinja2 psutil futures tornado
 
 * SLES 12/12-SP1
 
@@ -54,7 +60,7 @@ _**General notes:**_
 
      * Few packages that are missing from distribution repo can be installed using pip
 
-             sudo pip install paramiko httplib2 passlib nose mock mercurial six patch django call coverage==3.7.1 coveralls funcsigs pyzmq PyYAML pycrypto msgpack-python jinja2 psutil futures tornado
+            sudo pip install paramiko httplib2 passlib nose mock mercurial six patch django call coverage==3.7.1 coveralls funcsigs pyzmq PyYAML pycrypto msgpack-python jinja2 psutil futures tornado
 
 
 * Ubuntu 16.04/16.10
@@ -67,7 +73,7 @@ _**General notes:**_
 
     * Few packages that are missing from distribution repo can be installed using pip
 
-             sudo pip install paramiko httplib2 passlib nose mock mercurial six patch django call coverage==3.7.1 coveralls funcsigs pyzmq PyYAML pycrypto msgpack-python jinja2 psutil futures tornado 
+           sudo pip install paramiko httplib2 passlib nose mock mercurial six patch django call coverage==3.7.1 coveralls funcsigs pyzmq PyYAML pycrypto msgpack-python jinja2 psutil futures tornado
 
            
 ### Step 2 : Clone the repository and Install SaltStack
@@ -88,12 +94,12 @@ _**General notes:**_
        cd /<source_root>/etc/salt/ 
 
    * Edit master Conf File  
-      * Uncomment `user: root` value (non-privileged user e.g `user: test` requires extra configuration and are not advisable)
+      * Uncomment `user: root` value
       * Uncomment and change the `root_dir: /` value to point to `root_dir: /<source_root>/`
       * Change the publish_port and ret_port values if required
 
    * Edit minion Conf File  
-      * Uncomment `user: root` value (non-privileged user e.g `user: test` requires extra configuration and are not advisable)
+      * Uncomment `user: root` value
       * Uncomment and change the `root_dir: /` value to point to `root_dir: /<source_root>/`
       * Uncomment and change the master: salt value to point at localhost
       * If the ret_port value in the master config file is changed than, set the same value to master_port value in the minion config file
@@ -114,7 +120,7 @@ _**General notes:**_
        sudo pip install -r requirements/dev_python27.txt (Only for RHEL6 and SLES11)
        sudo ./setup.py test
 
-_**Note:** Test failures are seen in the below listed modules and can be ignore as these are not related to Linux on z system._ 
+_**Note:** Test failures seen in the following modules can be ignore as these are not related to Linux on z Systems:_ 
            _Module Tests, State Tests, Shell Tests, NetAPI Tests, Salt Unit Test_
   
 ### References: 
