@@ -69,32 +69,34 @@ _**General notes:**_
 
     * Install ```pip``` using below command
     ```
-    sudo easy_install pip
+        sudo easy_install pip
     ```
 
     * Few packages that are missing from distribution repo can be installed using pip
     ```
-    sudo pip install paramiko httplib2 passlib nose mock mercurial six patch django call coverage==3.7.1 coveralls funcsigs pyzmq PyYAML pycrypto msgpack-python jinja2 psutil futures tornado`
+        sudo pip install paramiko httplib2 passlib nose mock mercurial six patch django call coverage==3.7.1 coveralls funcsigs pyzmq PyYAML pycrypto msgpack-python jinja2 psutil futures tornado`
     ```
            
-### Step 2: Clone the repository and install SaltStack
+### Step 2: Clone the repository and install SaltStack 
 
-       cd /<source_root>/
-       git clone https://github.com/saltstack/salt
-       cd salt        
-       git checkout v2016.3.3
-       cd ..
-       sudo pip install -e ./salt  
-       USE_SETUPTOOLS=1 sudo easy_install salt
+        cd /<source_root>/
+        git clone https://github.com/saltstack/salt
+        cd salt        
+        git checkout v2016.3.3
+        cd ..
+        sudo pip install -e ./salt  
+        USE_SETUPTOOLS=1 sudo easy_install salt
+  
 
-### Step 3: Configure SaltStack to run self-contained version
+### Step 3: Configure SaltStack to run self-contained version 
 
-       mkdir -p /<source_root>/etc/salt/
-       cd /<source_root>/
-       cp ./salt/conf/master ./salt/conf/minion /<source_root>/etc/salt/
-       cd /<source_root>/etc/salt/ 
-
-   * Edit config file `master` as shown below 
+  
+        mkdir -p /<source_root>/etc/salt/
+        cd /<source_root>/
+        cp ./salt/conf/master ./salt/conf/minion /<source_root>/etc/salt/
+        cd /<source_root>/etc/salt/ 
+  
+   * Edit master config file as shown diff 
 
     ```diff
     -	    #user: root
@@ -103,9 +105,9 @@ _**General notes:**_
     +	    root_dir: /<src_root>/
 
     ```
-    _**Note**_: Change the publish_port and ret_port values if required  
+    *  Change the publish_port and ret_port values if required  
 
-   * Edit config file `minion` as shown below  
+   * Edit minion config file as shown diff  
 
     ```diff
     -	    #master: salt
@@ -116,23 +118,25 @@ _**General notes:**_
     +	    root_dir: /<src_root>/
 
     ```
-    _**Note**_: If the ret_port value in the master config file is changed than, set the same value to master_port value in the minion config file
+      * If the ret_port value in the master config file is changed than, set the same value to master_port value in the minion config file
 
-   * Start the master and minion, accept the minion's key, and verify your local Salt installation is working
+   * Start the master and minion, accept the minion's key, and verify your local Salt installation is working 
 
+  
         cd /<source_root>/
         sudo salt-master -c ./etc/salt -d 
         sudo salt-minion -c ./etc/salt -d 
         sudo salt-key -c ./etc/salt -L 
         sudo salt-key -c ./etc/salt -A 
         sudo salt -c ./etc/salt '*' test.ping  
+  
       
 ### Step 4: Unit and integration tests (optional)
     
-       cd /<source_root>/salt
-       sudo pip install git+https://github.com/saltstack/salt-testing.git#egg=SaltTesting
-       sudo pip install -r requirements/dev_python27.txt (Only for RHEL6 and SLES11)
-       sudo ./setup.py test
+        cd /<source_root>/salt
+        sudo pip install git+https://github.com/saltstack/salt-testing.git#egg=SaltTesting
+        sudo pip install -r requirements/dev_python27.txt (Only for RHEL6 and SLES11)
+        sudo ./setup.py test
 
 _**Note:** Test failures seen in the following modules can be ignore as these are not related to IBM z Systems:_ 
            _Module Tests, State Tests, Shell Tests, NetAPI Tests, Salt Unit Test_
