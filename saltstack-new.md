@@ -5,7 +5,7 @@ Below versions of SaltStack are available in respective distributions at the tim
 * Ubuntu 16.04 has  2015.8.8  
 * Ubuntu 16.10 has  2016.3.1
 
-The following build instructions have been tested with SaltStack v2016.3.3 on RHEL 6.8, RHEL 7.1/7.2, SLES 11-SP3, SLES 12/12-SP1 and Ubuntu 16.04/16.10 on IBM z Systems.
+The instructions provided below specify the steps to build SaltStack v2016.3.3 on IBM z Systems for RHEL 6.8, RHEL 7.1/7.2, SLES 11-SP3, SLES 12/12-SP1 and Ubuntu 16.04/16.10.
 
 _**General notes:**_ 
 
@@ -27,7 +27,7 @@ _**General notes:**_
       sudo /usr/local/bin/easy_install-2.7 pip 
       ```
 
-### Step 1: Install the Dependencies
+### Step 1: Install the dependencies
 
 * RHEL 6.8, RHEL 7.1/7.2
         
@@ -94,36 +94,27 @@ _**General notes:**_
        cd /<source_root>/etc/salt/ 
 
    * Edit master Conf File 
-    ```diff
-    28c28
-    < #user: root
-    ---
-    > user: root
-    40c40
-    < #root_dir: /
-    ---
-    > root_dir: /home/test/src_root/
- ```   
 
-        * Change the publish_port and ret_port values if required  
+    ```diff
+    -	    #user: root
+    +	    user: root
+    -	    #root_dir: /
+    +	    root_dir: /<src_root>/
+
+    ```
+    *  Change the publish_port and ret_port values if required  
 
    * Edit minion Conf File  
 
     ```diff
-    16c16
-    < #master: salt
-    ---
-    > master: localhost
-    71c71
-    < #user: root
-    ---
-    > user: root
-    88c88
-    < #root_dir: /
-    ---
-    > root_dir: /home/test/src_root
-``` 
+    -	    #master: salt
+    +	    master: localhost
+    -	    #user: root
+    +	    user: root
+    -	    #root_dir: /
+    +	    root_dir: /<src_root>/
 
+    ```
       * If the ret_port value in the master config file is changed than, set the same value to master_port value in the minion config file
 
    * Start the master and minion, accept the minion's key, and verify your local Salt installation is working
