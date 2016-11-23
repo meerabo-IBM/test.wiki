@@ -76,7 +76,7 @@ _**General notes:**_
            sudo pip install paramiko httplib2 passlib nose mock mercurial six patch django call coverage==3.7.1 coveralls funcsigs pyzmq PyYAML pycrypto msgpack-python jinja2 psutil futures tornado
 
            
-### Step 2: Clone the repository and Install SaltStack
+### Step 2: Clone the repository and install SaltStack
 
        cd /<source_root>/
        git clone https://github.com/saltstack/salt
@@ -93,7 +93,7 @@ _**General notes:**_
        cp ./salt/conf/master ./salt/conf/minion /<source_root>/etc/salt/
        cd /<source_root>/etc/salt/ 
 
-   * Edit master Conf File 
+   * Edit master config file as shown diff 
 
     ```diff
     -	    #user: root
@@ -104,7 +104,7 @@ _**General notes:**_
     ```
     *  Change the publish_port and ret_port values if required  
 
-   * Edit minion Conf File  
+   * Edit minion config file as shown diff  
 
     ```diff
     -	    #master: salt
@@ -126,7 +126,7 @@ _**General notes:**_
         sudo salt-key -c ./etc/salt -A 
         sudo salt -c ./etc/salt '*' test.ping  
       
-### Step 4: Unit and Integration tests (optional)
+### Step 4: Unit and integration tests (optional)
     
        cd /<source_root>/salt
        sudo pip install git+https://github.com/saltstack/salt-testing.git#egg=SaltTesting
