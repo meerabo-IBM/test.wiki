@@ -1,6 +1,6 @@
 # Building Pause
 
-The instructions provided below specify the steps to build Pause Version v1.3.7 on Linux on the IBM z Systems for RHEL 7, SLES12-SP1 and Ubuntu 16.04.
+The instructions provided below specify the steps to build Pause Version v1.3.7 on IBM z Systems for RHEL 7, SLES 12-SP1 and Ubuntu 16.04.
 
 
 ### Prerequisites:
@@ -8,30 +8,34 @@ The instructions provided below specify the steps to build Pause Version v1.3.7 
   -- Instructions for installing Docker can be found [here](https://www.ibm.com/developerworks/linux/linux390/docker.html).
 
 ### _**General Note:**_
-i)  _When following the steps below please use a standard permission user unless otherwise specified._
 
-ii) _A directory /\<source_root\>/ will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
+* When following the steps below please use a standard permission user unless otherwise specified.
 
-iii) _Run below steps on a single host machine._
+* A directory /\<source_root\>/ will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it.
 
-### Building Pause
-1. Install following dependencies
+* Run below steps on a single host machine.
+
+
+### Step 1: Install the dependencies
+
+Following are the build dependencies for Pause. This guide follows deployment instructions of Pause v1.3.7.
    
-   For RHEL7
+* RHEL 7.2
     ```
         $ sudo yum install --nogpgcheck -y git gcc gcc-c++ which make
     ```
-   For SLES12-SP1
+* SLES 12-SP1
     ```
         $ sudo zypper install -y git gcc gcc-c++ which make
     ```
-   For Ubuntu 16.04
+* Ubuntu 16.04
     ```
         $ sudo apt-get install -y git make gcc
     ```
 
 
-2. Clone the source code for kubernetes
+### Step 2: Clone the source code for kubernetes
+
     ``` 
         $ cd /<source_root>/
         $ git clone https://github.com/kubernetes/kubernetes.git
@@ -40,13 +44,13 @@ iii) _Run below steps on a single host machine._
         $ cd /<source_root>/kubernetes/build/pause 
     ```
  
-3. Build Pause
+### Step 3: Build Pause
 
     ```
         $ gcc -o pause-s390x pause.c
     ```
 
-4. Create `gcr.io/google_containers/pause-s390x:3.0` image using below Dockerfile.
+### Step 4: Create `gcr.io/google_containers/pause-s390x:3.0` image using below Dockerfile.
 
    **Command To create Pause Image with manually created Dockerfile**
    ```
