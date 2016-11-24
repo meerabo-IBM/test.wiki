@@ -65,7 +65,7 @@ Start MariaDB/MySql service
     sudo mkdir -p  /var/log/mysql(For SLES 12-SP1)    
     sudo /usr/bin/mysqld_safe --user=mysql & 
 
-## Step 3: Create database and grant privileges
+## Step 3: Create user and grant privileges on Keystone database
 
 _**Note**_:   
 *   ```<KEYSTONE_HOST_IP>```- IP of your machine where you are installing Keystone Service
@@ -75,31 +75,29 @@ _**Note**_:
 
 Follow below instruction to create keystone database and grant required privileges
 
-* Connect to MySQL using your credentials. Below is the sample instruction to connect to database
+* Connect to MySQL using your credentials
 
-        mysql -u root  -p <PASSWORD> -h <DB_HOST> 
+        mysql -u root  -p<PASSWORD> -h <DB_HOST> 
 
-*  Create database, grant privileges and exit
+*  Create database, grant privileges to keystone user and exit
 
         CREATE DATABASE keystone;
         GRANT ALL PRIVILEGES ON keystone.* TO 'keystone'@'%' IDENTIFIED BY '<KEYSTONE_DBPASS>';
         GRANT ALL PRIVILEGES ON keystone.* TO 'keystone'@'localhost' IDENTIFIED BY '<KEYSTONE_DBPASS>';
 	    exit
 
-## Step 4: Cloning the repos and installing Keystone
-* Clone Keystone repository and checkout the branch - stable/mitaka
+## Step 4: Download keystone source code
 
         git clone --branch stable/mitaka https://github.com/openstack/keystone.git
 
-* Install Keystone 
+## Step 5: Install Keystone
 
         cd keystone/
         sudo pip install -r requirements.txt
         sudo pip install -r test-requirements.txt 
         sudo python setup.py install
       
-## Step 5: Configure Keystone
-* Configure Keystone by following below instructions
+## Step 6: Configure Keystone
 
         sudo cp -r etc/ /etc/keystone
         cd /etc/keystone/
@@ -170,10 +168,9 @@ Follow below instruction to create keystone database and grant required privileg
         
 _**Note**_: Value of `admin_token` in [default] section can be any random string which is used later
         
-## Step 6: Start Keystone service
+## Step 7: Start Keystone service
 
-In Mitaka, the keystone project deprecates Eventlet in favor of a WSGI server. This guide uses the Apache HTTP server with mod_wsgi to serve keystone requests on ports 5000 and 35357
-Follow below instructions to enable wsgi to serve keystone requests
+In Mitaka, the Keystone project deprecates Eventlet in favor of a WSGI server. This guide uses the Apache HTTP server with mod_wsgi to serve Keystone requests on ports 5000 and 35357. Follow below instructions to enable wsgi to serve Keystone requests
 
 #### Edit httpd.conf
 
@@ -365,8 +362,6 @@ Adjust permissions on this directory and the files in it
 
 Start apache service 
 
-_**Note**_: This command internally starts keystone service
-
 * RHEL 7.2/SLES 12-SP1 
 
         sudo /usr/sbin/httpd
@@ -375,23 +370,26 @@ _**Note**_: This command internally starts keystone service
 
         sudo service apache2 start
 
-_**Note**_: apache2 requires change in ulimit, if ulimit is not changeble then comment ulimit section in `/usr/sbin/apache2ctl` file and restart apache
-        
-## Step 7: Create the service entity and API endpoint
-1. Export **os-token**(which is nothing but admin_token,set in keystone.conf), **os-endpoint**
+_**Note**_: 
+
+* This command internally starts Keystone service  
+* Comment ulimit section if required, in file `/usr/sbin/apache2ctl` and restart apache
+       
+## Step 8: Create the service entity and API endpoint
+1. Export **os-token** (which is nothing but admin_token, set in keystone.conf), **os-endpoint**
         
 
         export OS_SERVICE_TOKEN=ADMIN
         export OS_SERVICE_ENDPOINT=http://<KEYSTONE_HOST_IP>:35357/v2.0/
 
 
-2. The identity service manages a catalog of services in your OpenStack environment. Services use this catalog to determine the other services available in your environment. Follow below steps to create endpoints and service
+2. Follow below steps to create endpoints and service
 
         keystone service-create --name=keystone --type=identity --description="Keystone Identity Service"
         
         keystone endpoint-create --service=keystone --publicurl=http://<KEYSTONE_HOST_IP>:5000/v2.0 --internalurl=http://<KEYSTONE_HOST_IP>:5000/v2.0 --adminurl=http://<KEYSTONE_HOST_IP>:35357/v2.0
 
-## Step 8: Create projects, users, and roles
+## Step 9: Create projects, users, and roles
 
 The identity service provides authentication services for each OpenStack service. The authentication service uses a combination of tenants, users, and roles
 
@@ -401,7 +399,7 @@ The identity service provides authentication services for each OpenStack service
         keystone role-create --name=admin
         keystone user-role-add --user=admin --tenant=admin --role=admin
 
-### Step 9: Verify installation
+### Step 10: Verify installation
 
 You can verify Installation of Keystone by following below steps
 
@@ -411,7 +409,7 @@ You can verify Installation of Keystone by following below steps
         export OS_TENANT_NAME=admin
         export OS_AUTH_URL=http://<KEYSTONE_HOST_IP>:5000/v2.0
 
-Run any keystone command and check if it succeeds.For example
+Run any Keystone command and check if it succeeds.For example
     
         keystone token-get
         
