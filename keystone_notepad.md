@@ -373,24 +373,24 @@ Enable the Identity service virtual host
 	```
 	sudo ln -s /etc/apache2/sites-available/wsgi-keystone.conf /etc/apache2/sites-enabled
 	```
-	
+
 Create the directory structure for the WSGI components 
 
-	```
-	sudo mkdir -p /var/www/cgi-bin/keystone
-	```
+```
+sudo mkdir -p /var/www/cgi-bin/keystone
+```
 	
 Copy the WSGI components from the upstream repository into this directory 
 
-	```
-	curl http://git.openstack.org/cgit/openstack/keystone/plain/httpd/keystone.py?h=stable/mitaka | sudo tee /var/www/cgi-bin/keystone/main /var/www/cgi-bin/keystone/admin 
-	```
+```
+curl http://git.openstack.org/cgit/openstack/keystone/plain/httpd/keystone.py?h=stable/mitaka | sudo tee /var/www/cgi-bin/keystone/main /var/www/cgi-bin/keystone/admin 
+```
 	
 Adjust permissions on this directory and the files in it 
 
-	```
-	sudo chmod 755 /var/www/cgi-bin/keystone/* 
-	```
+```
+sudo chmod 755 /var/www/cgi-bin/keystone/* 
+```
 	
 Start apache service 
 
@@ -430,29 +430,29 @@ _**Note**_:
 
 The identity service provides authentication services for each OpenStack service. The authentication service uses a combination of tenants, users, and roles 
 
-	```
-	keystone tenant-create --name=admin
-	keystone tenant-create --name=service --description="Service Tenant"
-	keystone user-create --name=admin --tenant=admin --pass=ADMIN
-	keystone role-create --name=admin
-	keystone user-role-add --user=admin --tenant=admin --role=admin
-	```
+```
+keystone tenant-create --name=admin
+keystone tenant-create --name=service --description="Service Tenant"
+keystone user-create --name=admin --tenant=admin --pass=ADMIN
+keystone role-create --name=admin
+keystone user-role-add --user=admin --tenant=admin --role=admin
+```
 	
 ### Step 10: Verify Keystone installation  
 
-	```
-	unset OS_SERVICE_TOKEN OS_SERVICE_ENDPOINT
-	export OS_USERNAME=admin
-	export OS_PASSWORD=ADMIN
-	export OS_TENANT_NAME=admin
-	export OS_AUTH_URL=http://<KEYSTONE_HOST_IP>:5000/v2.0
-	```
+```
+unset OS_SERVICE_TOKEN OS_SERVICE_ENDPOINT
+export OS_USERNAME=admin
+export OS_PASSWORD=ADMIN
+export OS_TENANT_NAME=admin
+export OS_AUTH_URL=http://<KEYSTONE_HOST_IP>:5000/v2.0
+```
 	
 Run any Keystone command and check if it succeeds.For example 
 
-	```
-	keystone token-get
-	```
+```
+keystone token-get
+```
 
 ### References:
 http://docs.openstack.org/kilo/install-guide/install/apt/content/ch_keystone.html  
