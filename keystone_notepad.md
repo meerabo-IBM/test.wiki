@@ -144,7 +144,7 @@ sudo vi keystone.conf
 	# Deprecated group/name - [DATABASE]/sql_connection
 	# Deprecated group/name - [sql]/connection
 	#connection = <None>
-	+    connection = mysql://keystone:keystone@127.0.0.1/keystone
+	+    connection = mysql://keystone:<KEYSTONE_DBPASS>@<DB_HOST>/keystone
 
 	# The SQLAlchemy connection string to use to connect to the slave database.
 	# (string value)
