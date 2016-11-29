@@ -17,13 +17,13 @@ _**General notes:**_
 * RHEL 7.2/7.3  
 
 	```
-	sudo yum install gcc git python-setuptools python-lxml curl python-ldap sqlite-devel openldap-devel python-devel libxslt-devel openssl-devel MySQL-python net-tools libffi-devel which openssl httpd memcached python-memcached mod_wsgi mariadb mariadb-server    
+	sudo yum install gcc git wget python-setuptools python-lxml curl python-ldap sqlite-devel openldap-devel python-devel libxslt-devel openssl-devel MySQL-python net-tools libffi-devel which openssl httpd memcached python-memcached mod_wsgi mariadb mariadb-server    
     sudo easy_install pip
 	```
 * SLES 12-SP1/12-SP2  
 
 	```
-	sudo zypper install gcc git-core python-setuptools python-lxml curl python-ldap openldap2-devel python-devel libxslt-devel python-mysql net-tools which openssl apache2 apache2-devel python-xml mariadb    
+	sudo zypper install gcc wget git-core python-setuptools python-lxml curl python-ldap openldap2-devel python-devel libxslt-devel python-mysql net-tools which openssl apache2 apache2-devel python-xml mariadb    
     sudo easy_install pip    
     sudo pip install mod_wsgi python-memcached functools32
 	```
@@ -92,10 +92,12 @@ Follow below instruction to create Keystone database and grant required privileg
 ## Step 4: Download Keystone source code
 	
 	git clone --branch stable/mitaka https://github.com/openstack/keystone.git
+        wget https://github.com/openstack/keystone/archive/9.0.0.tar.gz
+        tar -xvzf 9.0.0.tar.gz 
 
 ## Step 5: Install Keystone 
 
-    cd keystone/
+    cd keystone-9.0.0/
     sudo pip install -r requirements.txt
     sudo pip install -r test-requirements.txt 
     sudo python setup.py install
