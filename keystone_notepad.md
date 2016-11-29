@@ -17,13 +17,13 @@ _**General notes:**_
 * RHEL 7.2/7.3  
 
 	```
-	sudo yum install gcc git wget python-setuptools python-lxml curl python-ldap sqlite-devel openldap-devel python-devel libxslt-devel openssl-devel MySQL-python net-tools libffi-devel which openssl httpd memcached python-memcached mod_wsgi mariadb mariadb-server    
+	sudo yum install gcc git python-setuptools python-lxml curl python-ldap sqlite-devel openldap-devel python-devel libxslt-devel openssl-devel MySQL-python net-tools libffi-devel which openssl httpd memcached python-memcached mod_wsgi mariadb mariadb-server    
     sudo easy_install pip
 	```
 * SLES 12-SP1/12-SP2  
 
 	```
-	sudo zypper install gcc wget git-core python-setuptools python-lxml curl python-ldap openldap2-devel python-devel libxslt-devel python-mysql net-tools which openssl apache2 apache2-devel python-xml mariadb    
+	sudo zypper install gcc git-core python-setuptools python-lxml curl python-ldap openldap2-devel libffi-devel openssl-devel python-devel libxslt-devel python-mysql net-tools which openssl apache2 apache2-devel python-xml mariadb    
     sudo easy_install pip    
     sudo pip install mod_wsgi python-memcached functools32
 	```
@@ -91,15 +91,47 @@ Follow below instruction to create Keystone database and grant required privileg
 	
 ## Step 4: Download Keystone source code
 	
-        git clone https://github.com/openstack/keystone.git
-        cd keystone/
-        git checkout 9.0.0
+	git clone https://github.com/openstack/keystone.git
 
 ## Step 5: Install Keystone 
 
-    sudo pip install -r requirements.txt
-    sudo pip install -r test-requirements.txt 
-    sudo python setup.py install
+
+    cd keystone/
+    git checkout 9.0.0 	
+
+* Edit `requirements.txt` and `test-requirements.txt` file as shown below
+
+	```diff	
+	@@ -16,7 +16,7 @@ SQLAlchemy<1.1.0,>=1.0.10 # MIT 
+	 sqlalchemy-migrate>=0.9.6 # Apache-2.0 
+	 stevedore>=1.5.0 # Apache-2.0 
+	 passlib>=1.6 # BSD 
+	-python-keystoneclient!=1.8.0,!=2.1.0,>=1.6.0 # Apache-2.0 
+	+python-keystoneclient!=1.8.0,!=2.1.0,<3.0.0,>=1.6.0 # Apache-2.0 
+	 keystonemiddleware!=4.1.0,>=4.0.0 # Apache-2.0 
+	 oslo.cache>=1.5.0 # Apache-2.0 
+	 oslo.concurrency>=3.5.0 # Apache-2.0 
+	```
+
+* Edit `requirements.txt` and `test-requirements.txt` file as shown below 
+
+	```diff	
+	@@ -11,7 +11,7 @@ os-testr>=0.4.1 # Apache-2.0 
+	 # computes code coverage percentages 
+	 coverage>=3.6 # Apache-2.0 
+	 # fixture stubbing 
+	-fixtures>=1.3.1 # Apache-2.0/BSD 
+	+fixtures<2.0,>=1.3.1 # Apache-2.0/BSD 
+	 # xml parsing 
+	 lxml>=2.3 # BSD 
+	 # mock object framework 
+	```      
+
+```
+sudo pip install -r requirements.txt 
+sudo pip install -r test-requirements.txt 
+sudo python setup.py install
+```
 	
 ## Step 6: Configure Keystone  
 
