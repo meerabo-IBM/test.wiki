@@ -91,13 +91,12 @@ Follow below instruction to create Keystone database and grant required privileg
 	
 ## Step 4: Download Keystone source code
 	
-	git clone --branch stable/mitaka https://github.com/openstack/keystone.git
-        wget https://github.com/openstack/keystone/archive/9.0.0.tar.gz
-        tar -xvzf 9.0.0.tar.gz 
+        git clone https://github.com/openstack/keystone.git
+        cd keystone/
+        git checkout 9.0.0
 
 ## Step 5: Install Keystone 
 
-    cd keystone-9.0.0/
     sudo pip install -r requirements.txt
     sudo pip install -r test-requirements.txt 
     sudo python setup.py install
