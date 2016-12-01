@@ -83,7 +83,6 @@ To compile, test and generate configuration files for a particular Beat use the 
     make integration-tests
     make update (Run for filebeat, packetbeat, metricbeat only)
   ```
-_**Note:**_ libbeat is used as a base for customized beats development
 
 For example, for Packetbeat:
    ```
@@ -94,6 +93,7 @@ For example, for Packetbeat:
    make integration-tests
    make update
    ```
+_**Note:**_ libbeat is used as a base for customized beats development
 
 ### Step 4 : To start individual Beats
 Use below command to start filebeat, packetbeat, metricbeat:
