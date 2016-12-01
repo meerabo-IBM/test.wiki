@@ -96,7 +96,7 @@ For example, for Packetbeat:
    ```
 
 ### Step 4 : To start individual Beats
-To run a Beat use the command as shown below (Run for filebeat, packetbeat, metricbeat only):
+Use below command to start filebeat, packetbeat, metricbeat:
   ```
   cd $GOPATH/src/github.com/elastic/beats/<beat_name>
   sudo ./<beat_name> -e -c <beat_name>.yml -d "publish" 
