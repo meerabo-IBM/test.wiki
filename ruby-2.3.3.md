@@ -100,6 +100,6 @@ _ii) A directory `/<source_root>/` will be referred to in these instructions, th
 ```
    _**Note:** Rubygems support is contained as part of this build, so `gem env` should work_
 
-### References
+### 7.    References
 
 https://github.com/ruby/ruby
