@@ -15,9 +15,9 @@ Below versions of Ruby are available in respective distributions at the time of 
 *    SLES 12 has `2.1.2p95`
 *    SLES 12-SP1/12-SP2 has `2.1-1.6`
 *    SLES 11.4 has `1.8.7p357`
-*	 UBUNTU 16.04/16.10 has `2.3.1p112`
+*    Ubuntu 16.04/16.10 has `2.3.1p112`
 
-The instructions provided below specify the steps to build Ruby version 2.3.3 on Linux on the IBM z Systems for RHEL 6.8, RHEL 7.1/7.2/7.3, SLES 12/12-SP1/12-SP2, SLES 11-SP4 UBUNTU 16.04/16.10.
+The instructions provided below specify the steps to build Ruby version 2.3.3 on Linux on the IBM z Systems for RHEL 6.8, RHEL 7.1/7.2/7.3, SLES 12/12-SP1/12-SP2, SLES 11-SP4 Ubuntu 16.04/16.10.
 
 Packages that use ruby may require a specific version, in particular, having [RubyGems](http://en.wikipedia.org/wikiRubyGems) is essential for large packages using Ruby (Ruby version >= 1.9) The authoritative source for most things "ruby" is [here](http://www.ruby-lang.org) for the latest "stable" Ruby version see [download link](http://www.ruby-lang.org/en/downloads)
 
@@ -51,7 +51,7 @@ _ii) A directory `/<source_root>/` will be referred to in these instructions, th
 ```
     sudo zypper install bison flex libopenssl-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel tcl-devel tk-devel sqlite3-devel gcc make wget tar bzip2 subversion
 ```
-#### UBUNTU 16.04/16.10
+#### Ubuntu 16.04/16.10
 
 ```
 	sudo apt-get install -y gcc make wget tar bzip2 subversion bison flex openssl
