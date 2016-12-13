@@ -15,7 +15,7 @@ Below versions of Ruby are available in respective distributions at the time of 
 *    SLES 12 has `2.1.2p95`
 *    SLES 12-SP1/12-SP2 has `2.1-1.6`
 *    SLES 11.4 has `1.8.7p357`
-*    Ubuntu 16.04/16.10 has `2.3.1p112`
+*    UBUNTU 16.04/16.10 has `2.3.1p112`
 
 The instructions provided below specify the steps to build Ruby version 2.3.3 on Linux on the IBM z Systems for RHEL 6.8, RHEL 7.1/7.2/7.3, SLES 12/12-SP1/12-SP2, SLES 11-SP4 Ubuntu 16.04/16.10.
 
@@ -100,3 +100,6 @@ _ii) A directory `/<source_root>/` will be referred to in these instructions, th
 ```
    _**Note:** Rubygems support is contained as part of this build, so `gem env` should work_
 
+### References
+
+https://github.com/ruby/ruby
