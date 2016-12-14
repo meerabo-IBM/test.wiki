@@ -80,7 +80,7 @@ make
 ```sh
 sudo -E make install
 ```
-   _**Note:** Set PATH varoiable to `/usr/local/bin` while installing Ruby from source_
+   _**Note:** Set PATH variable to `/usr/local/bin` while installing Ruby from source_
 
 ### 5. Test the results (optional) 
 ```sh
