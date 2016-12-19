@@ -24,7 +24,7 @@ _**General notes:**_
 * SLES 11-SP4
 
 	```
-	sudo zypper install git tar bzip2 unzip python-devel make autoconf net-tools wget python-setuptools python-lxml python-ldap libxslt-devel gcc openssl libopenssl-devel libffi-devel python-xml gcc-c++ libbz2-devel
+	sudo zypper install git tar bzip2 unzip python-devel make autoconf net-tools wget python-setuptools python-lxml python-ldap libxslt-devel gcc openssl libopenssl-devel libffi-devel python-xml gcc-c++ libbz2-devel awk libbz2-devel xz
     sudo easy_install pip
     sudo pip install 'cryptography==1.4'
 	```
@@ -117,8 +117,11 @@ _**Note**_: If the ret_port value in the master config file is changed than, set
       sudo /usr/local/bin/python2.7 ez_setup.py   
       sudo /usr/local/bin/easy_install-2.7 pip
       export PATH=/usr/local/bin:$PATH 
-      ```
-* Install Python dependencies from step 1 (Install the dependencies) with newly installed Python 2.7
+      ``` 
+
+    * Install Python dependencies from step 1 (Install the dependencies) with newly installed Python 2.7 
+
+    * Use pip install `--index-url=http://pypi.python.org/simple/ --trusted-host pypi.python.org <PackageName>` on SLES 11-SP4 to overcome SSL related issue.
 
 * Test SaltStack
 
