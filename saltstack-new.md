@@ -118,6 +118,7 @@ _**Note**_: If the ret_port value in the master config file is changed than, set
       sudo /usr/local/bin/easy_install-2.7 pip
       export PATH=/usr/local/bin:$PATH 
       ```
+* Install dependencies from first step with newly installed Python 2.7.
 
 * Test SaltStack
 
